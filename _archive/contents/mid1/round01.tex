@@ -1,0 +1,474 @@
+﻿% ========================================================================
+%  contents/mid1/round01.tex — 수작성 회차 (생성기가 덮어쓰지 않음: HAND_ROUNDS)
+%  Breakthrough(브레이크스루) 모의고사 17문항으로 구성.
+%  문제 17문항을 이 파일에 직접 수록.
+%  ※ 각 문항의 범위는 시험지에는 표시하지 않고 해설에만 적는다.
+% ========================================================================
+% ==========================================================================
+%  monthly01.tex — Breakthrough(브레이크스루) 모의고사 17문항
+%  (시험지 순서대로 나열. 문제 사이는 problem 환경으로 구분된다.)
+% ==========================================================================
+
+% 추가 문항 (에라토스테네스의 체, 1~64)
+\begin{problem}{}
+고대 그리스의 수학자 에라토스테네스는 자연수에서 소수를 차례로 걸러 내는 방법인
+`에라토스테네스의 체'를 고안하였다. 다음 방법을 이용하여 표의 $1$부터 $64$까지의
+자연수 중에서 소수를 모두 찾으려고 한다.
+\begin{conditionbox}
+\small
+\begin{minipage}[c]{0.5\linewidth}
+\setlength{\parskip}{3pt}%
+\circnum{1}\ 소수가 아닌 $1$을 지운다.\par
+\circnum{2}\ 남은 수 중 가장 작은 수 $2$를 남기고 $2$의 배수를 모두 지운다.\par
+\circnum{3}\ 남은 수 중 가장 작은 수 $3$을 남기고 $3$의 배수를 모두 지운다.\par
+\circnum{4}\ 이와 같은 방법으로 남은 수 중 가장 작은 수를 남기고 그 수의 배수를 모두
+지우는 과정을 반복한다.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
+\centering
+\renewcommand{\arraystretch}{1.05}%
+\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\ \hline
+$9$ & $10$ & $11$ & $12$ & $13$ & $14$ & $15$ & $16$ \\ \hline
+$17$ & $18$ & $19$ & $20$ & $21$ & $22$ & $23$ & $24$ \\ \hline
+$25$ & $26$ & $27$ & $28$ & $29$ & $30$ & $31$ & $32$ \\ \hline
+$33$ & $34$ & $35$ & $36$ & $37$ & $38$ & $39$ & $40$ \\ \hline
+$41$ & $42$ & $43$ & $44$ & $45$ & $46$ & $47$ & $48$ \\ \hline
+$49$ & $50$ & $51$ & $52$ & $53$ & $54$ & $55$ & $56$ \\ \hline
+$57$ & $58$ & $59$ & $60$ & $61$ & $62$ & $63$ & $64$ \\ \hline
+\end{tabular}
+\end{minipage}
+\end{conditionbox}
+$1$부터 $64$까지의 자연수 중 소수의 개수는?
+\vfill
+\answerline
+\Answer{$18$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 수와 연산(소수, 에라토스테네스의 체)\par
+\textbf{정답풀이 : } 체로 걸러 내면 남는 수는
+$2$, $3$, $5$, $7$, $11$, $13$, $17$, $19$, $23$, $29$, $31$, $37$, $41$, $43$, $47$, $53$, $59$, $61$이므로
+$64$ 이하의 소수는 모두 $18$개이다.\par
+\begin{flushright}정답 $18$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 1번) (원문의 ㉠, ㉡ 기호는 폰트 문제로 A, B로 바꿔 실음)
+\begin{problem}{}
+다음 표는 $A$와 $B$ 사이의 어떤 대응 관계를 나타낸 것이다. 이때, $6$에 대응되는 값 $x$는 무엇인가?
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c||c|c|c|c|c|c|}
+\hline
+$A$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\ \hline
+$B$ & $9$ & $16$ & $23$ & $30$ & $37$ & $x$ \\ \hline
+\end{tabular}
+\end{center}
+\vfill
+\answerline
+\Answer{$44$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 좌표평면과 그래프(대응 관계와 규칙 찾기)\par
+\textbf{정답풀이 : } $B$의 값이 $7$씩 커지므로 $B=7A+2$. 따라서 $x=7\times6+2=44$.\par
+\begin{flushright}정답 $44$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 2번)
+\begin{problem}{}
+지우네 자동차의 지금까지의 주행 거리는 $58697\,\mathrm{km}$이고, 자동차의 거리 기록 장치에
+\fbox{0}\,\fbox{5}\,\fbox{8}\,\fbox{6}\,\fbox{9}\,\fbox{7}\,로 표시되어 있다.
+이 수에 사용된 여섯 개의 숫자 $0$, $5$, $8$, $6$, $9$, $7$은 모두 서로 다르다.
+바로 다음으로 자동차의 거리 기록 장치에 나타난 여섯 개의 숫자가 모두 서로 다른 것은
+지금부터 몇 $\mathrm{km}$를 더 달린 후인가?
+\vfill
+\answerline
+\Answer{$15$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 수와 연산(자연수의 성질)\par
+\textbf{정답풀이 : } $058698$($8$ 중복), $058699$($9$ 중복)는 안 되고,
+$058700\sim058709$는 $0$이 중복, $058710$은 $0$, $058711$은 $1$이 중복된다.
+$058712$는 $0,5,8,7,1,2$가 모두 달라 처음으로 조건을 만족한다.
+따라서 $58712-58697=15\,(\mathrm{km})$.\par
+\begin{flushright}정답 $15$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 3번)
+\begin{problem}{}
+다음 식 \ $3\ \square\ 3\ \square\ 5\ \square\ 5$ \ 의 $\square$에 $+$, $-$, $\times$, $\div$
+기호 중에서 서로 다른 세 개를 넣어서 계산한 값이 자연수인 식을 만들려고 한다.
+이때, 계산한 값이 될 수 있는 서로 다른 자연수는 모두 몇 개인가?
+\vfill
+\answerline
+\Answer{$9$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 정수와 유리수(혼합 계산)\par
+\textbf{정답풀이 : } 서로 다른 세 기호를 넣는 $24$가지 경우를 모두 계산하면 자연수가 되는 값은
+$3-3+5\div5=1$, $3+3-5\div5=5$, $3+3\times5\div5=6$, $3\times3-5\div5=8$,
+$3\times3+5-5=9$, $3\times3+5\div5=10$, $3+3\times5-5=13$, $3-3+5\times5=25$,
+$3\div3+5\times5=26$의 $9$개이다.\par
+\begin{flushright}정답 $9$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 4번)
+\begin{problem}{}
+어떤 노선을 운행하는 전철은 평균 시속 $60\,\mathrm{km}$로 달리고, 각 역마다 $2$분씩 정차한다고 한다.
+이 노선의 전체 길이는 $72\,\mathrm{km}$이고 출발역을 출발하여 도착역에 도착할 때까지 총 $3$시간 $10$분이
+걸린다고 할 때, 출발역과 도착역을 포함하여 이 노선에 있는 역은 모두 몇 개인가?
+\vfill
+\answerline
+\Answer{$61$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 일차방정식의 활용(거리·속력·시간)\par
+\textbf{정답풀이 : } 달린 시간은 $\dfrac{72}{60}$시간 $=72$분이므로 정차한 시간은
+$190-72=118$분이다. 정차는 출발역과 도착역을 제외한 중간 역에서만 하므로 중간 역은
+$118\div2=59$개, 따라서 역은 모두 $59+2=61$개이다.\par
+\begin{flushright}정답 $61$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 5번)
+\begin{problem}{}
+자리 숫자가 모두 서로 다른 다섯 자리 자연수 중에서 $2$, $3$, $4$, $5$, $6$으로 나누었을 때
+모두 나누어떨어지는 가장 작은 자연수를 $1000$으로 나눈 나머지는 얼마인가?
+\vfill
+\answerline
+\Answer{$360$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 수와 연산(최소공배수)\par
+\textbf{정답풀이 : } $2,3,4,5,6$의 최소공배수는 $60$이므로 구하는 수는 $60$의 배수이고
+일의 자리는 $0$이다. $1\square\square\square0$ 꼴에서 백의 자리부터 작게 채우면
+자리 숫자가 모두 다르면서 $60$의 배수인 가장 작은 수는 $12360$ ($12360=60\times206$)이다.
+따라서 나머지는 $360$.\par
+\begin{flushright}정답 $360$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 6번)
+\begin{problem}{}
+다음 그림과 같이 네 점 ㄱ, ㄴ, ㄷ, ㄹ이 한 선분 위에 순서대로 놓여 있는데,
+(선분 ㄱㄴ의 길이) : (선분 ㄴㄷ의 길이)$\,=2:5$,
+(선분 ㄴㄷ의 길이) : (선분 ㄷㄹ의 길이)$\,=4:3$이다.
+선분 ㄱㄹ의 길이가 $215\,\mathrm{cm}$일 때, 선분 ㄱㄴ의 길이는 몇 $\mathrm{cm}$인가?
+
+\begin{center}
+\begin{tikzpicture}[x=1.5mm, y=1.5mm]
+  \draw[line width=0.8pt] (0,0) -- (60,0);
+  \foreach \x/\n in {0/ㄱ, 11/ㄴ, 39/ㄷ, 60/ㄹ}{
+    \fill (\x,0) circle (0.6);
+    \node[below=1.5mm] at (\x,0) {\n};
+  }
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$40$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 비와 비례(연비)\par
+\textbf{정답풀이 : } ㄱㄴ$:$ㄴㄷ$=2:5=8:20$, ㄴㄷ$:$ㄷㄹ$=4:3=20:15$이므로
+ㄱㄴ$:$ㄴㄷ$:$ㄷㄹ$=8:20:15$. 전체가 $43$이므로
+ㄱㄴ$=215\times\dfrac{8}{43}=40\,(\mathrm{cm})$.\par
+\begin{flushright}정답 $40$\end{flushright}
+}
+\end{problem}
+
+% 추가 문항 (절댓값 조건 순서쌍)
+\begin{problem}{}
+부호가 서로 다른 두 정수 $a$, $b$가 다음 두 조건을 모두 만족시킨다.
+\begin{conditionbox}
+(가)\ $|a|$는 $|b|$의 약수이다.\par
+(나)\ 수직선에서 $a$, $b$를 나타내는 두 점 사이의 거리는 $15$이다.
+\end{conditionbox}
+이러한 두 정수를 순서쌍 $(a,\,b)$로 나타낼 때, $(a,\,b)$의 개수는?
+\vfill
+\answerline
+\Answer{$6$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 정수와 유리수(절댓값)\par
+\textbf{정답풀이 : } $a$, $b$의 부호가 다르므로 두 점 사이의 거리는 $|a|+|b|=15$.
+$|a|$가 $|b|$의 약수이면 $|a|$는 $|a|+|b|=15$의 약수이므로 $|a|\in\{1,3,5\}$
+($|a|=15$이면 $|b|=0$이 되어 부호가 없으므로 제외).
+절댓값의 쌍은 $(1,14)$, $(3,12)$, $(5,10)$의 $3$가지이고, 각 쌍마다
+$(+,-)$와 $(-,+)$의 $2$가지 부호 배치가 가능하므로 $(a,\,b)$의 개수는 $3\times2=6$.\par
+\begin{flushright}정답 $6$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 11번)
+\begin{problem}{}
+$1\,\mathrm{L}$ 들이의 물통 $\mathrm{A}$에 가득 차 있는 물을 두 통에 $3:5$의 비로 나누어 담고,
+물이 많이 들어 있는 통의 물을 다시 $2:3$의 비로 나누어 이 중에서 적은 양의 물에는 소금을 넣고
+많은 양의 물에는 설탕을 넣었다. 소금물의 양을 $x\,\mathrm{mL}$라 하고 설탕물의 양은 물통
+$\mathrm{A}$에 있던 물의 양의 $y\,\%$라 할 때, $x+10y$의 값은 얼마인가?
+(단, 물에 넣는 소금과 설탕의 양은 생각하지 않는다.)
+\vfill
+\answerline
+\Answer{$625$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 비와 비례(비율과 백분율)\par
+\textbf{정답풀이 : } $1000\,\mathrm{mL}$를 $3:5$로 나누면 $375$와 $625$.
+많은 쪽 $625$를 $2:3$으로 나누면 $250$과 $375$이므로 소금물은 $x=250$,
+설탕물은 $375\,\mathrm{mL}$로 물통 $\mathrm{A}$의 $\dfrac{375}{1000}\times100=37.5\,\%$, 즉 $y=37.5$.
+따라서 $x+10y=250+375=625$.\par
+\begin{flushright}정답 $625$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 15번)
+\begin{problem}{}
+다음과 같이 어떤 규칙에 따라 수를 나열한다. $11$이 처음 나타날 때까지 수를 나열할 때,
+$5$는 모두 몇 번 나타나는가?
+\par\vspace{0.4em}
+$1$, $1$, $2$, $1$, $1$, $2$, $3$, $2$, $1$, $1$, $2$, $3$, $4$, $3$, $2$, $1$, $1$, $2$, $3$, $4$, $5$, $4$, $\cdots$\par
+\vfill
+\answerline
+\Answer{$12$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 규칙 찾기(수의 나열)\par
+\textbf{정답풀이 : } 수는 $1$부터 $k$까지 올라갔다가 다시 $1$로 내려오는 묶음
+$(1,2,\cdots,k,\cdots,2,1)$이 $k=1,2,3,\cdots$ 순으로 이어진다.
+$11$은 $k=11$인 묶음의 꼭대기에서 처음 나타난다.
+$5$는 $k=5$인 묶음에서 $1$번, $k=6,7,8,9,10$인 묶음에서 각각 $2$번씩 $10$번,
+그리고 $k=11$인 묶음의 올라가는 부분($1,2,3,4,5,\cdots,11$)에서 $1$번 나타나므로
+모두 $1+10+1=12$번이다.\par
+\begin{flushright}정답 $12$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 16번)
+\begin{problem}{}
+다음 그림의 삼각형 $\mathrm{ABC}$에서 변 $\mathrm{BC}$ 위의 두 점 $\mathrm{D}$와 $\mathrm{E}$에 대하여
+$\angle\mathrm{C}=32^\circ$, $\angle\mathrm{EAD}=35^\circ$, $\angle\mathrm{AED}=69^\circ$이다.
+$\angle\mathrm{CAE}=\angle\mathrm{BAD}+13^\circ$일 때, $\angle\mathrm{B}$의 크기는 몇 도($^\circ$)인가?
+
+
+\begin{center}
+\begin{tikzpicture}[x=1.1mm, y=1.1mm, line width=1pt]
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (65,0);
+  \coordinate (A) at (16,24);
+  \coordinate (D) at (11,0);
+  \coordinate (E) at (25,0);
+  \draw (B) -- (C) -- (A) -- cycle;
+  \draw (A) -- (D);
+  \draw (A) -- (E);
+  \node[above] at (A) {$\mathrm{A}$};
+  \node[below left] at (B) {$\mathrm{B}$};
+  \node[below right] at (C) {$\mathrm{C}$};
+  \node[below] at (D) {$\mathrm{D}$};
+  \node[below] at (E) {$\mathrm{E}$};
+  % 각도 호 표시
+  \draw pic[draw, angle radius=4.5mm] {angle = D--A--E};
+  \draw pic[draw, angle radius=3mm] {angle = A--E--D};
+  \draw pic[draw, angle radius=4.5mm]   {angle = A--C--B};
+  \node[font=\normalsize] at (16.7,14.5) {$35^\circ$};
+  \node[font=\normalsize] at (18.9,2.5) {$69^\circ$};
+  \node[font=\normalsize] at (55,2.5) {$32^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$52$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 기본 도형(삼각형의 내각과 외각)\par
+\textbf{정답풀이 : } $\angle\mathrm{AEC}=180^\circ-69^\circ=111^\circ$이므로 삼각형 $\mathrm{AEC}$에서
+$\angle\mathrm{CAE}=180^\circ-111^\circ-32^\circ=37^\circ$. 조건에서
+$\angle\mathrm{BAD}=37^\circ-13^\circ=24^\circ$.
+또 $\angle\mathrm{ADE}=180^\circ-35^\circ-69^\circ=76^\circ$이므로 $\angle\mathrm{ADB}=104^\circ$.
+삼각형 $\mathrm{ABD}$에서 $\angle\mathrm{B}=180^\circ-104^\circ-24^\circ=52^\circ$.\par
+\begin{flushright}정답 $52$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 17번)
+\begin{problem}{}
+$5$로 나누었을 때 나머지가 $3$이고 $3$으로 나누었을 때 나머지가 $2$인 자연수 $N$을 구하려고 한다.
+$N$이 $2024$보다 클 때, 가장 작은 자연수 $N$을 $1000$으로 나누었을 때의 나머지는 얼마인가?
+
+\vfill
+\answerline
+\Answer{$33$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 수와 연산(나머지와 공배수)\par
+\textbf{정답풀이 : } 조건을 만족하는 수는 $8,\ 23,\ 38,\ \cdots$처럼 $15$로 나누었을 때 나머지가
+$8$인 수이다. $2024=15\times134+14$이므로 $2024$보다 큰 가장 작은 수는
+$15\times135+8=2033$. 따라서 나머지는 $33$.\par
+\begin{flushright}정답 $33$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 18번)
+\begin{problem}{}
+$1$부터 $2024$까지 자연수를 모두 곱한 값을 $M$이라 하자. 자연수 $k$에 대하여
+$\dfrac{M}{10^k}$이 자연수가 되는 $k$의 최댓값은 얼마인가?
+\vfill
+\answerline
+\Answer{$503$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 수와 연산(소인수분해)\par
+\textbf{정답풀이 : } $k$의 최댓값은 $M$의 소인수 $5$의 개수와 같다($2$는 그보다 많다).
+$5$의 배수 $404$개, $25$의 배수 $80$개, $125$의 배수 $16$개, $625$의 배수 $3$개이므로
+$404+80+16+3=503$.\par
+\begin{flushright}정답 $503$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 19번)
+\begin{problem}{}
+$1331$ 또는 $23432$와 같이 자리 숫자들을 거꾸로 써도 원래의 수와 똑같은 수를 `대칭수'라고 하자.
+$101$의 배수인 다섯 자리 대칭수 중에서 가장 큰 수를 $1000$으로 나눈 나머지는 얼마인가?
+
+\vfill
+\answerline
+\Answer{$894$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 수와 연산(배수 판정)\par
+\textbf{정답풀이 : } 다섯 자리 대칭수는 $\overline{abcba}=10001a+1010b+100c$이다.
+$10001=101\times99+2$, $1010=101\times10$, $100=101-1$이므로
+$\overline{abcba}$를 $101$로 나눈 나머지는 $2a-c$를 $101$로 나눈 나머지와 같다.
+$-7\leq 2a-c\leq 18$이므로 $2a-c=0$, 즉 $c=2a$. 가장 크려면 $a=4$, $c=8$, $b=9$로
+$49894=101\times494$. 따라서 나머지는 $894$.\par
+\begin{flushright}정답 $894$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 20번)
+\begin{problem}{}
+다음을 만족시키는 세 자리 자연수 $n$의 최솟값은 얼마인가?
+\begin{conditionbox}
+$n$을 $261,\ 262,\ 263,\ \cdots,\ 269$로 나눈 나머지 $9$개 중에서 $265$가 가장 크고 $1$이 가장 작다.
+\end{conditionbox}
+\vfill
+\answerline
+\Answer{$531$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 수와 연산(나눗셈과 나머지)\par
+\textbf{정답풀이 : } 나머지 $265$가 나오려면 어떤 $m$($261\leq m\leq269$)에 대하여
+$n=m+265$ 또는 $n=2m+265,\cdots$ 꼴이어야 하므로 세 자리 수에서는 $n\geq526$이다.
+$n=526,527,528,529,530$은 나머지에 $0$이 생기거나 최댓값이 $265$가 되지 못한다.
+$n=531$이면 나머지가 차례로 $9,7,5,3,1,265,264,263,262$가 되어
+가장 큰 나머지는 $531-266=265$, 가장 작은 나머지는 $531-2\times265=1$이므로 조건을 만족한다.
+따라서 최솟값은 $531$.\par
+\begin{flushright}정답 $531$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 23번)
+\begin{problem}{}
+다음을 만족시키는 서로 다른 자연수 아홉 개의 합을 구할 때, 가장 작은 합은 얼마인가?
+
+\begin{conditionbox}
+아홉 개의 자연수 중에서 서로 다른 세 수를 택하면 그중 한 수는 다른 한 수의 배수이다.
+\end{conditionbox}
+\vfill
+\answerline
+\Answer{$76$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 수와 연산(약수와 배수)\par
+\textbf{정답풀이 : } 어느 세 수를 골라도 배수 관계인 두 수가 있으려면, 아홉 수를
+`앞의 수가 뒤의 수의 약수'가 되도록 이어지는 두 묶음(사슬)으로 나눌 수 있어야 한다.
+그러면 어떤 세 수를 골라도 두 수는 같은 묶음에 속해 배수 관계가 된다.
+합을 가장 작게 하려면 각 수가 바로 앞 수의 $2$배가 되게 하여
+$\{1,2,4,8,16\}$과 $\{3,6,12,24\}$로 잡으면 되고, 이때 합은 $31+45=76$이다.\par
+\begin{flushright}정답 $76$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 24번)
+\begin{problem}{}
+다음 그림의 도형 ㄱㄴㄷㄹㅁㅂㅅㅇ은 정사각형 ㄱㄴㄷㅇ과 직사각형 ㄹㅁㅂㅅ을 붙여 놓은 모양이고,
+정사각형과 직사각형의 각 변의 길이는 $\mathrm{cm}$ 단위로 자연수이다.
+정사각형 ㄱㄴㄷㅇ의 넓이는 직사각형 ㄹㅁㅂㅅ의 넓이보다 크고 이 정사각형과 직사각형의 넓이의 곱은
+$72$이다. 이때, 도형 ㄱㄴㄷㄹㅁㅂㅅㅇ의 둘레는 몇 $\mathrm{cm}$인가?
+(단, 선분 ㅁㅂ의 길이는 선분 ㄹㅁ의 길이보다 길고 선분 ㄱㄴ의 길이보다 짧다.)
+
+
+\begin{center}
+\begin{tikzpicture}[x=1.3mm, y=1.3mm, line width=0.6pt]
+  \draw (0,0) -- (30,0) -- (30,12) -- (35,12) -- (35,22) -- (30,22) -- (30,30) -- (0,30) -- cycle;
+  \draw[dashed] (30,12) -- (30,22);
+  \node[above left]  at (0,30)  {ㄱ};
+  \node[below left]  at (0,0)   {ㄴ};
+  \node[below right] at (30,0)  {ㄷ};
+  \node[right]       at (30,11) {ㄹ};
+  \node[right]       at (35,12) {ㅁ};
+  \node[right]       at (35,22) {ㅂ};
+  \node[right]       at (30,23) {ㅅ};
+  \node[above right] at (30,30) {ㅇ};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$26$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 평면도형(둘레)와 소인수분해의 활용\par
+\textbf{정답풀이 : } 정사각형의 넓이는 제곱수이고 두 넓이의 곱이 $72$이므로
+(정사각형, 직사각형)의 넓이는 $(36,2)$ 또는 $(9,8)$ 또는 $(4,18)$이다.
+정사각형이 더 크므로 $(36,2)$ 또는 $(9,8)$.
+$(9,8)$이면 한 변이 $3$인데 직사각형 $2\times4$는 ㅁㅂ$=4>3=$ㄱㄴ이 되어 조건에 어긋난다.
+따라서 정사각형은 한 변 $6$, 직사각형은 $1\times2$ (ㄹㅁ$=1$, ㅁㅂ$=2$)이다.
+둘레는 정사각형 둘레 $24$에 직사각형이 밖으로 튀어나온 가로 $1$이 위아래로 두 번 더해져
+$24+2\times1=26\,(\mathrm{cm})$.\par
+\begin{flushright}정답 $26$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 25번)
+\begin{problem}{}
+다음 식의 값을 기약분수 $\dfrac{q}{p}$로 나타낼 때, $p-q$의 값은 얼마인가?
+\begin{center}
+$\dfrac{1}{1\times2\times3}+\dfrac{1}{2\times3\times4}+\dfrac{1}{3\times4\times5}+\cdots{}+\dfrac{1}{18\times19\times20}$
+\end{center}
+\vfill
+\answerline
+\Answer{$571$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 수와 연산(분수의 계산·부분분수)\par
+\textbf{정답풀이 : } $\dfrac{1}{n(n+1)(n+2)}=\dfrac{1}{2}\left\{\dfrac{1}{n(n+1)}-\dfrac{1}{(n+1)(n+2)}\right\}$이므로
+식의 값은 $\dfrac{1}{2}\left(\dfrac{1}{1\times2}-\dfrac{1}{19\times20}\right)
+=\dfrac{1}{2}\times\dfrac{189}{380}=\dfrac{189}{760}$.
+$189=3^3\times7$, $760=2^3\times5\times19$는 서로소이므로 $q=189$, $p=760$.
+따라서 $p-q=760-189=571$.\par
+\begin{flushright}정답 $571$\end{flushright}
+}
+\end{problem}
+
+% Breakthrough 모의고사 문항 (원 26번)
+\begin{problem}{}
+두 자리 수 $A$를 쓰고 그 오른쪽에 다른 두 자리 수 $B$를 써서 네 자리 수를 만들었다.
+이 네 자리 수에서 $A$와 $B$의 차를 뺀 값이 $5796$일 때, $A$와 $B$의 합은 얼마인가?
+
+\vfill
+\answerline
+\Answer{$85$}
+\Solution{%
+\textbf{범위 : } 중1 \textperiodcentered\ 문자와 식(자리 수와 방정식)\par
+\textbf{정답풀이 : } 네 자리 수는 $100A+B$이다.
+$A>B$이면 $100A+B-(A-B)=99A+2B=5796$. $99A$는 $5796-2B$이므로 $A$는 짝수이고
+$A=58$일 때 $2B=5796-5742=54$, $B=27$로 조건($A>B$, 두 자리)을 만족한다.
+$A<B$이면 $100A+B-(B-A)=101A=5796$이 되어 자연수 해가 없다.
+따라서 $A+B=58+27=85$. (검산: $5827-31=5796$)\par
+\begin{flushright}정답 $85$\end{flushright}
+}
+\end{problem}
+
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{3.5pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    정답 & $18$ & $44$ & $15$ & $9$ & $61$ & $360$ & $40$ & $6$ & $625$ & $12$ \\ \hline\hline
+    문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & \multicolumn{1}{c|}{} \\ \hline
+    정답 & $52$ & $33$ & $503$ & $894$ & $531$ & $76$ & $26$ & $571$ & $85$ & \multicolumn{1}{c|}{} \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions

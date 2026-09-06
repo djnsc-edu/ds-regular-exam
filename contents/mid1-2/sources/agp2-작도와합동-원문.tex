@@ -1,0 +1,789 @@
+% ========================================================================
+%  contents/mid1-2/sources/agp2-작도와합동-원문.tex
+%  「에이급수학 중등 수학 1-하 · II. 작도와 합동」 원문 문항 — 9문항
+%
+%  ※ 출판사 이용 허락에 따라 원문 문항을 그대로 옮긴 것이다.
+%     출처(책 쪽수·단계·번호)는 problem 첫 인자에 명기했고,
+%     시험지에는 인쇄되지 않고 해설지의 「출처 : 」 줄로만 나온다.
+%  ※ 해설편이 없으므로 정답과 풀이는 직접 풀어서 작성했다.
+%  ※ 판독이 확정된 문항만 수록했다. 진행 상황은 agp-판독노트.md 참고.
+% ========================================================================
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 68쪽 A단계 01번> (발전)}
+다음 그림의 직사각형 $\mathrm{ABCD}$에서 $\angle\mathrm{FAE}=\angle\mathrm{FGH}=90^\circ$,
+$\overline{\mathrm{FA}}=\overline{\mathrm{AE}}$, $\overline{\mathrm{EC}}=\overline{\mathrm{CD}}$일 때,
+$\overline{\mathrm{FG}}$의 길이는 몇 cm인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \coordinate (B) at (0,0); \coordinate (C) at (11,0);
+  \coordinate (A) at (0,3);  \coordinate (D) at (11,3);
+  \coordinate (E) at (8,0);  \coordinate (F) at (3,11);
+  \coordinate (G) at (3,3);
+  \draw (B) -- (C) -- (D) -- (A) -- cycle;
+  \draw (A) -- (E) -- (F) -- (A);
+  \draw (F) -- (G);
+  \draw (E) -- (D);
+  \node[left] at (A) {$\mathrm{A}$};  \node[right] at (D) {$\mathrm{D}$};
+  \node[below left] at (B) {$\mathrm{B}$}; \node[right] at (C) {$\mathrm{C}$};
+  \node[below] at (E) {$\mathrm{E}$}; \node[above] at (F) {$\mathrm{F}$};
+  \node[above left] at (G) {$\mathrm{G}$};
+  \node[above] at (5.2,3) {$\mathrm{H}$};
+  \node[left] at (0,1.5) {$3\,$cm};
+  \node[below] at (5.5,-0.7) {$11\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$8$}
+\Solution{%
+\textbf{출제의도 : } 직각과 변의 길이가 같다는 조건에서 합동인 삼각형을 찾을 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{CD}}=\overline{\mathrm{AB}}=3$이므로
+$\overline{\mathrm{EC}}=3$이고 $\overline{\mathrm{BE}}=11-3=8$이다.\\
+$\angle\mathrm{FGA}=\angle\mathrm{ABE}=90^\circ$, $\overline{\mathrm{FA}}=\overline{\mathrm{AE}}$이고
+$\angle\mathrm{GFA}+\angle\mathrm{GAF}=90^\circ$, $\angle\mathrm{GAF}+\angle\mathrm{BAE}=90^\circ$에서
+$\angle\mathrm{GFA}=\angle\mathrm{BAE}$이므로
+$$\triangle\mathrm{FGA}\equiv\triangle\mathrm{ABE}\quad(\mathrm{ASA})$$
+이때 $\overline{\mathrm{FG}}$의 대응변은 $\overline{\mathrm{AB}}$가 아니라 $\overline{\mathrm{BE}}$이므로
+$$\overline{\mathrm{FG}}=\overline{\mathrm{BE}}=8\ (\mathrm{cm})$$
+(검산: $\overline{\mathrm{GA}}=\overline{\mathrm{AB}}=3$도 대응변으로 맞는다.)\par
+\begin{flushright}정답 $8$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 68쪽 A단계 02번> (발전)}
+다음 그림의 $\triangle\mathrm{ABC}$는 $\angle\mathrm{A}=90^\circ$인 직각이등변삼각형이고,
+$\overline{\mathrm{BD}}$는 $\angle\mathrm{B}$의 이등분선이며 $\overline{\mathrm{DE}}\perp\overline{\mathrm{BC}}$이다.
+$\overline{\mathrm{AD}}=10\,$cm일 때, $\triangle\mathrm{DEC}$의 넓이는 몇 $\mathrm{cm}^2$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \coordinate (B) at (0,0); \coordinate (C) at (4.4,0); \coordinate (A) at (1.35,2.1);
+  \coordinate (D) at (2.7,1.1); \coordinate (E) at (2.7,0);
+  \draw (B) -- (C) -- (A) -- cycle;
+  \draw (B) -- (D); \draw (D) -- (E);
+  \draw (2.7,0.22) -- (2.92,0.22) -- (2.92,0);
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[right] at (C) {$\mathrm{C}$}; \node[right] at (D) {$\mathrm{D}$};
+  \node[below] at (E) {$\mathrm{E}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$50$}
+\Solution{%
+\textbf{출제의도 : } 각의 이등분선이 만드는 합동과 직각이등변삼각형의 성질을 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{A}=\angle\mathrm{DEB}=90^\circ$,
+$\overline{\mathrm{BD}}$는 공통, $\angle\mathrm{ABD}=\angle\mathrm{EBD}$이므로
+$\triangle\mathrm{ABD}\equiv\triangle\mathrm{EBD}$(RHA)이고 $\overline{\mathrm{ED}}=\overline{\mathrm{AD}}=10$이다.\\
+또 $\angle\mathrm{C}=45^\circ$, $\angle\mathrm{DEC}=90^\circ$이므로
+$\triangle\mathrm{DEC}$는 직각이등변삼각형이고 $\overline{\mathrm{EC}}=\overline{\mathrm{ED}}=10$이다.\\
+따라서 $\triangle\mathrm{DEC}=\dfrac{1}{2}\times10\times10=50\ (\mathrm{cm}^2)$.\par
+\begin{flushright}정답 $50$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 68쪽 A단계 03번> (발전)}
+다음 그림에서 사각형 $\mathrm{ABCD}$는 평행사변형이고
+$\triangle\mathrm{ABF}$, $\triangle\mathrm{ADE}$가 정삼각형일 때,
+$\angle\mathrm{FEC}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (-0.5,-1.5);
+  \coordinate (D) at (2,0);  \coordinate (C) at (1.5,-1.5);
+  \coordinate (F) at (-1.549,-0.317); \coordinate (E) at (1,1.732);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (B) -- (F) -- (A);
+  \draw (A) -- (D) -- (E) -- (A);
+  \draw (E) -- (F); \draw (E) -- (C); \draw (F) -- (C);
+  \node[above right] at (A) {$\mathrm{A}$}; \node[below] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[right] at (D) {$\mathrm{D}$};
+  \node[above] at (E) {$\mathrm{E}$}; \node[left] at (F) {$\mathrm{F}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 여러 합동을 이어 붙여 삼각형이 정삼각형임을 밝힐 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{FAE}=360^\circ-60^\circ-60^\circ-\angle\mathrm{BAD}
+=240^\circ-\angle\mathrm{BAD}$이고, 평행사변형이므로
+$\angle\mathrm{ABC}=180^\circ-\angle\mathrm{BAD}$, $\angle\mathrm{ADC}=180^\circ-\angle\mathrm{BAD}$이다.
+따라서
+$$\angle\mathrm{FBC}=60^\circ+\angle\mathrm{ABC}=240^\circ-\angle\mathrm{BAD}=\angle\mathrm{FAE},\qquad
+\angle\mathrm{EDC}=60^\circ+\angle\mathrm{ADC}=\angle\mathrm{FAE}$$
+$\overline{\mathrm{AF}}=\overline{\mathrm{AB}}=\overline{\mathrm{DC}}$,
+$\overline{\mathrm{AE}}=\overline{\mathrm{AD}}=\overline{\mathrm{BC}}$이므로
+$$\triangle\mathrm{FAE}\equiv\triangle\mathrm{FBC}\equiv\triangle\mathrm{EDC}\quad(\mathrm{SAS})$$
+세 대응변이 모두 같으므로 $\overline{\mathrm{FE}}=\overline{\mathrm{FC}}=\overline{\mathrm{EC}}$,
+즉 $\triangle\mathrm{FEC}$는 정삼각형이다.
+따라서 $\angle\mathrm{FEC}=60^\circ$.\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 69쪽 A단계 04번> (발전)}
+다음 그림에서 $\triangle\mathrm{ABC}$는 정삼각형이고 점 $\mathrm{E}$는 $\overline{\mathrm{BA}}$의 연장선 위에,
+점 $\mathrm{D}$는 $\overline{\mathrm{BC}}$의 연장선 위에 있다.
+$\overline{\mathrm{AE}}=\overline{\mathrm{BD}}$이고 $\angle\mathrm{EDB}=83^\circ$일 때,
+$\angle\mathrm{AEC}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (B) at (0,0); \coordinate (C) at (1,0);
+  \coordinate (A) at (0.5,0.866);
+  \coordinate (D) at (1.54,0); \coordinate (E) at (1.27,2.2);
+  \draw (B) -- (D); \draw (B) -- (E);
+  \draw (A) -- (C); \draw (E) -- (C); \draw (E) -- (D);
+  \node[left] at (B) {$\mathrm{B}$}; \node[below] at (C) {$\mathrm{C}$};
+  \node[below right] at (D) {$\mathrm{D}$};
+  \node[left] at (A) {$\mathrm{A}$}; \node[above] at (E) {$\mathrm{E}$};
+  \node at (1.36,0.19) {$83^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$23$}
+\Solution{%
+\textbf{출제의도 : } 주어진 길이 조건에서 이등변삼각형을 찾아 외각의 성질로 연결할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{BE}}=\overline{\mathrm{BA}}+\overline{\mathrm{AE}}
+=\overline{\mathrm{BC}}+\overline{\mathrm{BD}}$이다.
+점 $\mathrm{E}$에서 직선 $\mathrm{BD}$에 내린 수선의 발을 $\mathrm{H}$라 하면
+$\angle\mathrm{EBD}=60^\circ$이므로
+$$\overline{\mathrm{BH}}=\overline{\mathrm{BE}}\cos60^\circ=\frac{\overline{\mathrm{BC}}+\overline{\mathrm{BD}}}{2}$$
+이고, 이는 $\overline{\mathrm{CD}}$의 중점의 위치와 같다.
+즉 $\mathrm{E}$는 $\overline{\mathrm{CD}}$의 수직이등분선 위에 있으므로
+$\overline{\mathrm{EC}}=\overline{\mathrm{ED}}$이고 $\angle\mathrm{ECD}=\angle\mathrm{EDC}=83^\circ$이다.\\
+$\angle\mathrm{ECD}$는 $\triangle\mathrm{BEC}$의 외각이므로
+$$\angle\mathrm{ECD}=\angle\mathrm{EBC}+\angle\mathrm{BEC},\qquad
+83^\circ=60^\circ+\angle\mathrm{BEC}$$
+따라서 $\angle\mathrm{AEC}=\angle\mathrm{BEC}=23^\circ$.\par
+\begin{flushright}정답 $23$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 69쪽 A단계 05번> (표준)}
+다음 그림과 같이 $\overline{\mathrm{AD}}\parallel\overline{\mathrm{BC}}$인 사다리꼴 $\mathrm{ABCD}$의
+변 $\mathrm{CD}$의 중점이 $\mathrm{M}$이고 $\triangle\mathrm{ABM}$의 넓이가 $23\,\mathrm{cm}^2$일 때,
+$\triangle\mathrm{ADM}$과 $\triangle\mathrm{BCM}$의 넓이의 합은 몇 $\mathrm{cm}^2$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (A) at (0.8,1.9); \coordinate (D) at (2.9,1.9);
+  \coordinate (B) at (0,0);     \coordinate (C) at (3.4,0);
+  \coordinate (M) at (3.15,0.95);
+  \draw (A) -- (D) -- (C) -- (B) -- cycle;
+  \draw (A) -- (M) -- (B);
+  \node[above] at (A) {$\mathrm{A}$}; \node[above] at (D) {$\mathrm{D}$};
+  \node[below] at (B) {$\mathrm{B}$}; \node[below] at (C) {$\mathrm{C}$};
+  \node[right] at (M) {$\mathrm{M}$};
+  \node at (1.6,0.9) {\small $23\,\mathrm{cm}^2$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$23$}
+\Solution{%
+\textbf{출제의도 : } 중점이 넓이를 반으로 나눈다는 사실로 전체를 나누어 볼 수 있는가?\par
+\textbf{정답풀이 : } 사다리꼴의 높이를 $h$, $\overline{\mathrm{AD}}=a$, $\overline{\mathrm{BC}}=b$라 하자.
+$\mathrm{M}$이 $\overline{\mathrm{CD}}$의 중점이므로 $\mathrm{M}$과 두 밑변 사이의 거리는 모두 $\dfrac{h}{2}$이다.
+$$\triangle\mathrm{ADM}=\frac{1}{2}\cdot a\cdot\frac{h}{2}=\frac{ah}{4},\qquad
+\triangle\mathrm{BCM}=\frac{1}{2}\cdot b\cdot\frac{h}{2}=\frac{bh}{4}$$
+이므로 두 넓이의 합은 $\dfrac{(a+b)h}{4}$이고, 사다리꼴의 넓이는 $\dfrac{(a+b)h}{2}$이다.
+즉 두 삼각형의 넓이의 합은 사다리꼴의 넓이의 절반이므로
+$\triangle\mathrm{ABM}$의 넓이와 같다.
+따라서 $23\,\mathrm{cm}^2$.\par
+\begin{flushright}정답 $23$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 70쪽 A단계 07번> (발전)}
+다음 그림은 정사각형 $\mathrm{ABCD}$의 대각선 $\mathrm{AC}$ 위에 점 $\mathrm{E}$를 잡아
+$\overline{\mathrm{DE}}$의 연장선과 $\overline{\mathrm{BC}}$의 연장선의 교점을 $\mathrm{F}$라 한 것이다.
+$\angle\mathrm{DFC}=30^\circ$일 때, $\angle\mathrm{EBC}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (0,2); \coordinate (D) at (2,2);
+  \coordinate (B) at (0,0); \coordinate (C) at (2,0);
+  \coordinate (E) at (0.845,1.155); \coordinate (F) at (-1.464,0);
+  \draw (A) -- (D) -- (C) -- (B) -- cycle;
+  \draw (A) -- (C); \draw (B) -- (D);
+  \draw (F) -- (D); \draw (F) -- (C);
+  \draw (B) -- (E);
+  \node[above left] at (A) {$\mathrm{A}$}; \node[above right] at (D) {$\mathrm{D}$};
+  \node[below] at (B) {$\mathrm{B}$}; \node[below right] at (C) {$\mathrm{C}$};
+  \node[above right] at (E) {$\mathrm{E}$}; \node[left] at (F) {$\mathrm{F}$};
+  \node at (-1.02,0.19) {$30^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 정사각형의 대각선에 대한 대칭성을 합동으로 설명할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{CB}}=\overline{\mathrm{CD}}$, $\overline{\mathrm{CE}}$는 공통,
+$\angle\mathrm{BCE}=\angle\mathrm{DCE}=45^\circ$이므로
+$\triangle\mathrm{BCE}\equiv\triangle\mathrm{DCE}$(SAS)이고
+$$\angle\mathrm{EBC}=\angle\mathrm{EDC}$$
+한편 $\overline{\mathrm{DC}}\perp\overline{\mathrm{BC}}$이므로 $\triangle\mathrm{DCF}$에서
+$$\angle\mathrm{EDC}=\angle\mathrm{FDC}=180^\circ-90^\circ-30^\circ=60^\circ$$
+따라서 $\angle\mathrm{EBC}=60^\circ$.\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 70쪽 A단계 08번> (발전)}
+다음 그림과 같이 한 변의 길이가 $20\,$cm인 정사각형 $\mathrm{ABCD}$에서
+네 점 $\mathrm{I}$, $\mathrm{J}$, $\mathrm{K}$, $\mathrm{L}$은 각각 네 변의 중점이다.
+$\triangle\mathrm{ABF}$의 넓이가 $80\,\mathrm{cm}^2$일 때,
+사각형 $\mathrm{EFGH}$의 넓이는 몇 $\mathrm{cm}^2$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.135]
+  \coordinate (A) at (0,20); \coordinate (D) at (20,20);
+  \coordinate (B) at (0,0);  \coordinate (C) at (20,0);
+  \coordinate (I) at (0,10); \coordinate (J) at (10,0);
+  \coordinate (K) at (20,10);\coordinate (L) at (10,20);
+  \draw (A) -- (D) -- (C) -- (B) -- cycle;
+  \draw (A) -- (J); \draw (B) -- (K); \draw (C) -- (L); \draw (D) -- (I);
+  \node[above left] at (A) {$\mathrm{A}$}; \node[above right] at (D) {$\mathrm{D}$};
+  \node[below left] at (B) {$\mathrm{B}$}; \node[below right] at (C) {$\mathrm{C}$};
+  \node[left] at (I) {$\mathrm{I}$}; \node[below] at (J) {$\mathrm{J}$};
+  \node[right] at (K) {$\mathrm{K}$}; \node[above] at (L) {$\mathrm{L}$};
+  \node[left] at (4,12) {$\mathrm{E}$}; \node[below left] at (8,4) {$\mathrm{F}$};
+  \node[right] at (16,8) {$\mathrm{G}$}; \node[above right] at (12,16) {$\mathrm{H}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$80$}
+\Solution{%
+\textbf{출제의도 : } 합동인 네 삼각형으로 정사각형을 나누어 넓이를 비교할 수 있는가?\par
+\textbf{정답풀이 : } 네 선분 $\overline{\mathrm{AJ}}$, $\overline{\mathrm{BK}}$,
+$\overline{\mathrm{CL}}$, $\overline{\mathrm{DI}}$는 $90^\circ$ 회전으로 서로 옮겨지므로
+$\triangle\mathrm{ABF}$, $\triangle\mathrm{BCG}$, $\triangle\mathrm{CDH}$, $\triangle\mathrm{DAE}$는
+모두 합동이고 넓이가 각각 $80\,\mathrm{cm}^2$이다.\\
+이때 세 점 $\mathrm{A}$, $\mathrm{E}$, $\mathrm{F}$는 모두 선분 $\overline{\mathrm{AJ}}$ 위에 있으므로
+$\triangle\mathrm{ABF}$와 $\triangle\mathrm{DAE}$는 겹치지 않는다.
+같은 이유로 네 삼각형은 서로 겹치지 않고, 이들을 합하면 정사각형에서
+안쪽 사각형 $\mathrm{EFGH}$를 뺀 부분이 된다.
+$$\square\mathrm{EFGH}=20\times20-4\times80=400-320=80\ (\mathrm{cm}^2)$$\par
+\begin{flushright}정답 $80$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 70쪽 A단계 09번> (표준)}
+다음 그림에서 $\triangle\mathrm{ABC}$와 $\triangle\mathrm{ECD}$는 정삼각형이고
+세 점 $\mathrm{B}$, $\mathrm{C}$, $\mathrm{D}$는 한 직선 위에 있다.
+$\overline{\mathrm{AD}}$와 $\overline{\mathrm{BE}}$의 교점을 $\mathrm{P}$라 할 때,
+$\angle\mathrm{APB}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (B) at (0,0); \coordinate (C) at (2,0); \coordinate (D) at (3,0);
+  \coordinate (A) at (1,1.732); \coordinate (E) at (2.5,0.866);
+  \draw (B) -- (D);
+  \draw (B) -- (A) -- (C); \draw (C) -- (E) -- (D);
+  \draw (A) -- (D); \draw (B) -- (E);
+  \node[left] at (B) {$\mathrm{B}$}; \node[below] at (C) {$\mathrm{C}$};
+  \node[right] at (D) {$\mathrm{D}$}; \node[above] at (A) {$\mathrm{A}$};
+  \node[above right] at (E) {$\mathrm{E}$};
+  \node[above left] at (2.143,0.742) {$\mathrm{P}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 두 정삼각형이 만드는 합동에서 두 선분이 이루는 각을 찾을 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{CA}}=\overline{\mathrm{CB}}$,
+$\overline{\mathrm{CD}}=\overline{\mathrm{CE}}$이고
+$$\angle\mathrm{ACD}=\angle\mathrm{ACE}+60^\circ=\angle\mathrm{BCE},$$
+즉 $\angle\mathrm{ACD}=\angle\mathrm{BCE}=120^\circ$이므로
+$\triangle\mathrm{ACD}\equiv\triangle\mathrm{BCE}$(SAS)이다.
+따라서 대응각인 $\angle\mathrm{CAD}$와 $\angle\mathrm{CBE}$의 크기가 같다.
+이를 $\alpha$라 하자.\\
+$\triangle\mathrm{ABP}$에서
+$$\angle\mathrm{BAP}=\angle\mathrm{BAC}+\angle\mathrm{CAD}=60^\circ+\alpha,\qquad
+\angle\mathrm{ABP}=\angle\mathrm{ABC}-\angle\mathrm{CBE}=60^\circ-\alpha$$
+이므로
+$$\angle\mathrm{APB}=180^\circ-(60^\circ+\alpha)-(60^\circ-\alpha)=60^\circ$$
+($\alpha$가 상쇄되므로 두 정삼각형의 크기와 관계없이 항상 $60^\circ$이다.)\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 71쪽 A단계 12번> (발전)}
+다음 그림에서 사각형 $\mathrm{ABCD}$와 사각형 $\mathrm{BFGE}$는 정사각형이다.
+$\angle\mathrm{DAE}=65^\circ$, $\angle\mathrm{CBF}=35^\circ$일 때,
+$\angle\mathrm{GFC}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=2.0]
+  \coordinate (B) at (0,0); \coordinate (C) at (1,0);
+  \coordinate (D) at (1,1); \coordinate (A) at (0,1);
+  \coordinate (E) at (0.280,0.3995); \coordinate (F) at (0.3995,-0.280);
+  \coordinate (G) at (0.6795,0.1195);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (B) -- (F) -- (G) -- (E) -- cycle;
+  \draw (A) -- (E); \draw (C) -- (G);
+  \node[above left] at (A) {$\mathrm{A}$}; \node[above right] at (D) {$\mathrm{D}$};
+  \node[left] at (B) {$\mathrm{B}$}; \node[right] at (C) {$\mathrm{C}$};
+  \node[above right] at (E) {$\mathrm{E}$}; \node[below] at (F) {$\mathrm{F}$};
+  \node[right] at (G) {$\mathrm{G}$};
+  \node at (0.17,0.86) {\scriptsize $65^\circ$};
+  \node at (0.20,-0.10) {\scriptsize $35^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$30$}
+\Solution{%
+\textbf{출제의도 : } 두 정사각형이 만드는 합동을 찾아 각을 옮길 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{EBF}=90^\circ$이고 $\angle\mathrm{CBF}=35^\circ$이므로
+$\angle\mathrm{EBC}=55^\circ$, 따라서 $\angle\mathrm{ABE}=90^\circ-55^\circ=35^\circ$이다.\\
+$\overline{\mathrm{AB}}=\overline{\mathrm{CB}}$, $\overline{\mathrm{BE}}=\overline{\mathrm{BF}}$,
+$\angle\mathrm{ABE}=\angle\mathrm{CBF}=35^\circ$이므로
+$\triangle\mathrm{ABE}\equiv\triangle\mathrm{CBF}$(SAS)이고,
+$\angle\mathrm{EAB}=90^\circ-65^\circ=25^\circ$이므로 $\angle\mathrm{FCB}=25^\circ$이다.\\
+$\triangle\mathrm{BCF}$에서 $\angle\mathrm{BFC}=180^\circ-35^\circ-25^\circ=120^\circ$이고,
+정사각형 $\mathrm{BFGE}$에서 $\angle\mathrm{BFG}=90^\circ$이므로
+$$\angle\mathrm{GFC}=\angle\mathrm{BFC}-\angle\mathrm{BFG}=120^\circ-90^\circ=30^\circ$$\par
+\begin{flushright}정답 $30$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 72쪽 A단계 13번> (발전)}
+다음 그림과 같이 $\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$인 이등변삼각형 $\mathrm{ABC}$에서
+$\angle\mathrm{B}$의 이등분선과 $\overline{\mathrm{AC}}$의 교점을 $\mathrm{D}$라 하고,
+$\overline{\mathrm{BD}}$를 연장하여 $\overline{\mathrm{BA}}=\overline{\mathrm{BE}}$가 되는 점 $\mathrm{E}$를 잡았다.
+$\overline{\mathrm{BD}}=\overline{\mathrm{BC}}$일 때, $\angle\mathrm{AEC}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=2.1]
+  \coordinate (A) at (0,0); \coordinate (B) at (-0.309,-0.951);
+  \coordinate (C) at (0.309,-0.951); \coordinate (D) at (0.191,-0.588);
+  \coordinate (E) at (0.5,-0.363);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (B) -- (E); \draw (A) -- (E); \draw (C) -- (E);
+  \node[above] at (A) {$\mathrm{A}$}; \node[below left] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[left] at (D) {$\mathrm{D}$};
+  \node[right] at (E) {$\mathrm{E}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$108$}
+\Solution{%
+\textbf{출제의도 : } 이등변삼각형의 조건에서 각을 결정하고 합동으로 각을 옮길 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{ABC}=\angle\mathrm{ACB}=\beta$라 하면
+$\angle\mathrm{DBC}=\dfrac{\beta}{2}$이다.
+$\overline{\mathrm{BD}}=\overline{\mathrm{BC}}$이므로 $\triangle\mathrm{BDC}$는 이등변삼각형이고
+$\angle\mathrm{BDC}=\angle\mathrm{BCD}=\beta$이다. $\triangle\mathrm{BDC}$에서
+$$\beta+\beta+\frac{\beta}{2}=180^\circ,\qquad \beta=72^\circ$$
+따라서 $\angle\mathrm{BAC}=36^\circ$, $\angle\mathrm{ABD}=\angle\mathrm{DBC}=36^\circ$이다.\\
+$\overline{\mathrm{AB}}=\overline{\mathrm{EB}}$, $\overline{\mathrm{BD}}=\overline{\mathrm{BC}}$,
+$\angle\mathrm{ABD}=\angle\mathrm{EBC}=36^\circ$이므로
+$\triangle\mathrm{ABD}\equiv\triangle\mathrm{EBC}$(SAS)이고
+$\angle\mathrm{BEC}=\angle\mathrm{BAD}=36^\circ$이다.\\
+또 $\overline{\mathrm{BA}}=\overline{\mathrm{BE}}$, $\angle\mathrm{ABE}=36^\circ$이므로
+$\angle\mathrm{BEA}=\dfrac{180^\circ-36^\circ}{2}=72^\circ$이다.\\
+따라서 $\angle\mathrm{AEC}=\angle\mathrm{AEB}+\angle\mathrm{BEC}=72^\circ+36^\circ=108^\circ$.\par
+\begin{flushright}정답 $108$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 72쪽 A단계 14번 (1)> (발전)}
+다음 그림은 $\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$인 이등변삼각형 $\mathrm{ABC}$의 두 변
+$\mathrm{AB}$, $\mathrm{AC}$를 각각 한 변으로 하는 정삼각형 $\mathrm{ABD}$, $\mathrm{ACE}$를 그린 것이다.
+$\overline{\mathrm{DC}}$와 $\overline{\mathrm{BE}}$의 교점을 $\mathrm{F}$,
+$\overline{\mathrm{DC}}$와 $\overline{\mathrm{AB}}$의 교점을 $\mathrm{G}$라 할 때,
+$\angle\mathrm{GFB}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=2.0]
+  \coordinate (A) at (0,0); \coordinate (B) at (-0.225,-0.974);
+  \coordinate (C) at (0.225,-0.974);
+  \coordinate (D) at (-0.956,-0.292); \coordinate (E) at (0.956,-0.292);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (D) -- (B); \draw (A) -- (E) -- (C);
+  \draw (D) -- (C); \draw (B) -- (E);
+  \node[above] at (A) {$\mathrm{A}$}; \node[below left] at (B) {$\mathrm{B}$};
+  \node[below right] at (C) {$\mathrm{C}$};
+  \node[left] at (D) {$\mathrm{D}$}; \node[right] at (E) {$\mathrm{E}$};
+  \node[below left] at (-0.172,-0.745) {$\mathrm{G}$};
+  \node[below] at (0,-0.844) {$\mathrm{F}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 두 선분이 회전으로 옮겨짐을 이용해 이루는 각을 구할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AD}}=\overline{\mathrm{AB}}=\overline{\mathrm{AC}}=\overline{\mathrm{AE}}$이고
+$$\angle\mathrm{DAC}=60^\circ+\angle\mathrm{BAC}=\angle\mathrm{BAE}$$
+이므로 $\triangle\mathrm{DAC}\equiv\triangle\mathrm{BAE}$(SAS)이다.\\
+즉 점 $\mathrm{A}$를 중심으로 $60^\circ$만큼 회전하면 $\overline{\mathrm{DC}}$가 $\overline{\mathrm{BE}}$로 옮겨지므로
+두 선분이 이루는 각은 회전한 각과 같은 $60^\circ$이다.
+따라서 $\angle\mathrm{GFB}=60^\circ$.\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 72쪽 A단계 14번 (2)> (발전)}
+$\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$인 이등변삼각형 $\mathrm{ABC}$의 두 변
+$\mathrm{AB}$, $\mathrm{AC}$를 각각 한 변으로 하는 정삼각형 $\mathrm{ABD}$, $\mathrm{ACE}$를 그렸다.
+$\angle\mathrm{BCA}=77^\circ$일 때, $\angle\mathrm{BDC}$의 크기를 구하여라.
+\vfill
+\answerline
+\Answer{$13$}
+\Solution{%
+\textbf{출제의도 : } 한 점에서 같은 거리에 있는 세 점을 찾아 각을 구할 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{BCA}=\angle\mathrm{ABC}=77^\circ$이므로
+$\angle\mathrm{BAC}=180^\circ-2\times77^\circ=26^\circ$이다.\\
+$\overline{\mathrm{AD}}=\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$이므로 세 점
+$\mathrm{D}$, $\mathrm{B}$, $\mathrm{C}$는 점 $\mathrm{A}$에서 같은 거리에 있다.
+$\overline{\mathrm{AD}}=\overline{\mathrm{AB}}$에서 $\triangle\mathrm{ADB}$는 이등변삼각형이고,
+$\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$에서 $\triangle\mathrm{ABC}$도 이등변삼각형이므로
+$\angle\mathrm{ADB}$와 $\angle\mathrm{ADC}$를 차례로 구하면
+$$\angle\mathrm{BDC}=\angle\mathrm{ADC}-\angle\mathrm{ADB}=\frac{1}{2}\angle\mathrm{BAC}=13^\circ$$
+(점 $\mathrm{A}$를 중심으로 하고 $\overline{\mathrm{AB}}$를 반지름으로 하는 원에서
+$\angle\mathrm{BDC}$는 $\angle\mathrm{BAC}$의 절반이다.)\par
+\begin{flushright}정답 $13$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 72쪽 A단계 15번 (2)> (발전)}
+다음 그림은 $\triangle\mathrm{ABC}$의 두 변 $\mathrm{AB}$, $\mathrm{AC}$를 각각 한 변으로 하는
+정사각형 $\mathrm{ABED}$, $\mathrm{ACFG}$를 그린 것이다.
+$\overline{\mathrm{DC}}$와 $\overline{\mathrm{BG}}$의 교점을 $\mathrm{P}$라 할 때,
+$\angle\mathrm{BPC}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (B) at (0,0); \coordinate (C) at (1.6,0); \coordinate (A) at (0.95,1.25);
+  \coordinate (D) at (-1.25,0.95); \coordinate (E) at (-0.3,2.2);
+  \coordinate (G) at (2.2,1.9); \coordinate (F) at (2.85,0.65);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (B) -- (D) -- (E) -- (A);
+  \draw (A) -- (C) -- (F) -- (G) -- (A);
+  \draw (D) -- (C); \draw (B) -- (G);
+  \node[above right] at (A) {$\mathrm{A}$}; \node[below] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[above left] at (D) {$\mathrm{D}$};
+  \node[above] at (E) {$\mathrm{E}$}; \node[above] at (G) {$\mathrm{G}$};
+  \node[right] at (F) {$\mathrm{F}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$90$}
+\Solution{%
+\textbf{출제의도 : } $90^\circ$ 회전으로 옮겨지는 두 선분이 수직임을 알 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AD}}=\overline{\mathrm{AB}}$, $\overline{\mathrm{AC}}=\overline{\mathrm{AG}}$이고
+$$\angle\mathrm{DAC}=90^\circ+\angle\mathrm{BAC}=\angle\mathrm{BAG}$$
+이므로 $\triangle\mathrm{ADC}\equiv\triangle\mathrm{ABG}$(SAS)이다.\\
+즉 점 $\mathrm{A}$를 중심으로 $90^\circ$만큼 회전하면 $\overline{\mathrm{DC}}$가 $\overline{\mathrm{BG}}$로 옮겨지므로
+두 선분이 이루는 각은 $90^\circ$이다.
+따라서 $\angle\mathrm{BPC}=90^\circ$.\par
+\begin{flushright}정답 $90$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 73쪽 A단계 16번 (1)> (발전)}
+다음 그림에서 사각형 $\mathrm{ABCD}$와 사각형 $\mathrm{CEFG}$는 모두 정사각형이고
+점 $\mathrm{G}$는 변 $\mathrm{AD}$ 위에 있다. $\overline{\mathrm{AB}}=14\,$cm일 때,
+$\triangle\mathrm{EDC}$의 넓이는 몇 $\mathrm{cm}^2$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.155]
+  \coordinate (A) at (0,14); \coordinate (B) at (0,0);
+  \coordinate (C) at (14,0); \coordinate (D) at (14,14);
+  \coordinate (G) at (6,14); \coordinate (E) at (28,8);
+  \coordinate (F) at (20,22);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (C) -- (E) -- (F) -- (G) -- cycle;
+  \draw (D) -- (E); \draw (B) -- (G);
+  \node[left] at (A) {$\mathrm{A}$}; \node[below left] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[above right] at (D) {$\mathrm{D}$};
+  \node[above left] at (G) {$\mathrm{G}$}; \node[right] at (E) {$\mathrm{E}$};
+  \node[above] at (F) {$\mathrm{F}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$98$}
+\Solution{%
+\textbf{출제의도 : } 밑변과 높이를 정확히 잡아 넓이가 일정함을 보일 수 있는가?\par
+\textbf{정답풀이 : } $\mathrm{B}$를 원점, $\overline{\mathrm{BC}}$를 $x$축으로 놓으면
+$\mathrm{C}(14,0)$, $\mathrm{D}(14,14)$이고 $\mathrm{G}$는 $\overline{\mathrm{AD}}$ 위의 점이므로
+$\mathrm{G}(g,14)$이다.
+$\overline{\mathrm{CG}}$를 점 $\mathrm{C}$ 중심으로 $90^\circ$ 회전하면 $\overline{\mathrm{CE}}$가 되므로
+$\mathrm{E}(28,\,14-g)$이다.\\
+$\triangle\mathrm{EDC}$에서 밑변을 $\overline{\mathrm{DC}}$($=14$, $x=14$ 위의 세로선)로 잡으면
+높이는 점 $\mathrm{E}$와 직선 $x=14$ 사이의 거리인 $28-14=14$이다.
+$$\triangle\mathrm{EDC}=\frac{1}{2}\times14\times14=98\ (\mathrm{cm}^2)$$
+($g$의 값에 관계없이 항상 정사각형 $\mathrm{ABCD}$ 넓이의 절반이다.)\par
+\begin{flushright}정답 $98$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 73쪽 A단계 16번 (2)> (발전)}
+사각형 $\mathrm{ABCD}$와 사각형 $\mathrm{CEFG}$는 모두 정사각형이고 점 $\mathrm{G}$는 변 $\mathrm{AD}$ 위에 있다.
+직선 $\mathrm{BG}$와 직선 $\mathrm{ED}$의 교점을 $\mathrm{P}$라 할 때,
+$\angle\mathrm{BPE}$의 크기를 구하여라.
+\vfill
+\answerline
+\Answer{$90$}
+\Solution{%
+\textbf{출제의도 : } 두 선분이 $90^\circ$ 회전으로 옮겨짐을 찾을 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{CB}}=\overline{\mathrm{CD}}$,
+$\overline{\mathrm{CG}}=\overline{\mathrm{CE}}$이고
+$$\angle\mathrm{BCG}=90^\circ+\angle\mathrm{GCD}=\angle\mathrm{DCE}$$
+이므로 $\triangle\mathrm{CBG}\equiv\triangle\mathrm{CDE}$(SAS)이다.\\
+즉 점 $\mathrm{C}$를 중심으로 $90^\circ$만큼 회전하면 $\overline{\mathrm{BG}}$가 $\overline{\mathrm{DE}}$로 옮겨지므로
+두 직선이 이루는 각은 $90^\circ$이다.
+따라서 $\angle\mathrm{BPE}=90^\circ$.\par
+\begin{flushright}정답 $90$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 73쪽 A단계 18번> (발전)}
+다음 그림에서 $\triangle\mathrm{ABC}$는 한 변의 길이가 $10\,$cm인 정삼각형이고
+$\overline{\mathrm{AP}}=11\,$cm, $\angle\mathrm{APC}=60^\circ$일 때,
+$\overline{\mathrm{PB}}+\overline{\mathrm{PC}}$의 값은 몇 cm인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+  \coordinate (B) at (0,0); \coordinate (C) at (10,0); \coordinate (A) at (5,8.66);
+  \coordinate (P) at (1.656,-1.819);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (P); \draw (B) -- (P); \draw (C) -- (P);
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[right] at (C) {$\mathrm{C}$}; \node[below] at (P) {$\mathrm{P}$};
+  \node at (3.0,-0.75) {\scriptsize $60^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$11$}
+\Solution{%
+\textbf{출제의도 : } 회전을 이용해 흩어진 선분을 한 직선 위로 모을 수 있는가?\par
+\textbf{정답풀이 : } 점 $\mathrm{A}$를 중심으로 $\triangle\mathrm{APC}$를 $60^\circ$ 회전시켜
+$\mathrm{C}$가 $\mathrm{B}$로 가도록 하고, 이때 $\mathrm{P}$가 옮겨진 점을 $\mathrm{Q}$라 하자.\\
+$\overline{\mathrm{AQ}}=\overline{\mathrm{AP}}$이고 $\angle\mathrm{PAQ}=60^\circ$이므로
+$\triangle\mathrm{APQ}$는 정삼각형이고
+$$\overline{\mathrm{PQ}}=\overline{\mathrm{AP}}=11,\qquad \angle\mathrm{AQP}=60^\circ$$
+또 회전에 의해 $\overline{\mathrm{QB}}=\overline{\mathrm{PC}}$이고
+$\angle\mathrm{AQB}=\angle\mathrm{APC}=60^\circ$이다.\\
+$\angle\mathrm{AQB}=\angle\mathrm{AQP}=60^\circ$이고 두 점 $\mathrm{B}$, $\mathrm{P}$가
+직선 $\mathrm{AQ}$의 같은 쪽에 있으므로 세 점 $\mathrm{Q}$, $\mathrm{B}$, $\mathrm{P}$는 한 직선 위에 있다.
+따라서
+$$\overline{\mathrm{PB}}+\overline{\mathrm{PC}}=\overline{\mathrm{PB}}+\overline{\mathrm{BQ}}
+=\overline{\mathrm{PQ}}=11\ (\mathrm{cm})$$\par
+\begin{flushright}정답 $11$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 75쪽 A단계 22번> (발전)}
+다음 그림의 $\triangle\mathrm{ABC}$와 $\triangle\mathrm{CDE}$는 정삼각형이고
+$\overline{\mathrm{AC}}$의 중점은 $\mathrm{M}$이다.
+$\overline{\mathrm{BM}}$ 위에 $\overline{\mathrm{BD}}:\overline{\mathrm{DM}}=3:2$가 되도록 점 $\mathrm{D}$를 잡았다.
+$\triangle\mathrm{ABC}$의 넓이가 $36\,\mathrm{cm}^2$일 때,
+사각형 $\mathrm{BECD}$의 넓이는 몇 $\mathrm{cm}^2$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+  \coordinate (A) at (0,1.732); \coordinate (B) at (-1,0); \coordinate (C) at (1,0);
+  \coordinate (M) at (0.5,0.866); \coordinate (D) at (-0.1,0.5196);
+  \coordinate (E) at (0,-0.6928);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (B) -- (M);
+  \draw (C) -- (D) -- (E) -- (C);
+  \draw (B) -- (E); \draw (B) -- (D);
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[right] at (C) {$\mathrm{C}$}; \node[above right] at (M) {$\mathrm{M}$};
+  \node[above left] at (D) {$\mathrm{D}$}; \node[below] at (E) {$\mathrm{E}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$25.2$}
+\Solution{%
+\textbf{출제의도 : } 회전 합동으로 넓이를 옮겨 전체에서 빼는 방법을 쓸 수 있는가?\par
+\textbf{정답풀이 : } 점 $\mathrm{C}$를 중심으로 $60^\circ$ 회전하면
+$\mathrm{A}\to\mathrm{B}$, $\mathrm{D}\to\mathrm{E}$이므로
+$\triangle\mathrm{ACD}\equiv\triangle\mathrm{BCE}$이고 두 삼각형의 넓이는 같다.\\
+따라서
+$$\square\mathrm{BECD}=\triangle\mathrm{BCD}+\triangle\mathrm{BEC}
+=\triangle\mathrm{BCD}+\triangle\mathrm{ACD}=\triangle\mathrm{ABC}-\triangle\mathrm{ABD}$$
+$\mathrm{M}$이 $\overline{\mathrm{AC}}$의 중점이므로
+$\triangle\mathrm{ABM}=\dfrac{1}{2}\triangle\mathrm{ABC}$이고,
+$\overline{\mathrm{BD}}:\overline{\mathrm{BM}}=3:5$이므로
+$$\triangle\mathrm{ABD}=\frac{3}{5}\triangle\mathrm{ABM}
+=\frac{3}{5}\times\frac{1}{2}\triangle\mathrm{ABC}=\frac{3}{10}\triangle\mathrm{ABC}$$
+따라서
+$\square\mathrm{BECD}=\left(1-\dfrac{3}{10}\right)\times36
+=\dfrac{7}{10}\times36=25.2\ (\mathrm{cm}^2)$.\par
+\begin{flushright}정답 $25.2$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 75쪽 A단계 23번> (발전)}
+다음 그림의 $\triangle\mathrm{ABC}$에서 $\overline{\mathrm{AC}}=\overline{\mathrm{DC}}$인 점 $\mathrm{D}$가
+$\overline{\mathrm{BC}}$ 위에 있다.
+$\overline{\mathrm{BC}}=8\,$cm, $\angle\mathrm{ACB}=100^\circ$, $\angle\mathrm{BAD}=10^\circ$일 때,
+$\overline{\mathrm{AD}}$의 길이는 몇 cm인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \coordinate (B) at (0,0); \coordinate (C) at (8,0);
+  \coordinate (A) at (8.907,5.146); \coordinate (D) at (2.778,0);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (D);
+  \node[left] at (B) {$\mathrm{B}$}; \node[below right] at (C) {$\mathrm{C}$};
+  \node[above right] at (A) {$\mathrm{A}$}; \node[below] at (D) {$\mathrm{D}$};
+  \node at (8.2,4.5) {\scriptsize $10^\circ$};
+  \node at (7.1,0.45) {\scriptsize $100^\circ$};
+  \node[below] at (4,-0.4) {$8\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$8$}
+\Solution{%
+\textbf{출제의도 : } 이등변삼각형에서 각을 모두 구한 뒤 길이 관계를 이끌어 낼 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AC}}=\overline{\mathrm{DC}}$이므로 $\triangle\mathrm{ACD}$는 이등변삼각형이고
+$$\angle\mathrm{DAC}=\angle\mathrm{ADC}=\frac{180^\circ-100^\circ}{2}=40^\circ$$
+따라서 $\angle\mathrm{ADB}=180^\circ-40^\circ=140^\circ$이고,
+$\triangle\mathrm{ABD}$에서 $\angle\mathrm{ABD}=180^\circ-140^\circ-10^\circ=30^\circ$이다.
+또 $\angle\mathrm{BAC}=10^\circ+40^\circ=50^\circ$이다.\\
+점 $\mathrm{A}$에서 $\overline{\mathrm{BC}}$에 내린 수선의 발을 $\mathrm{H}$라 하면
+$\angle\mathrm{ABH}=30^\circ$이므로 $\overline{\mathrm{AH}}=\dfrac{1}{2}\overline{\mathrm{AB}}$이고,
+$\angle\mathrm{ADH}=180^\circ-140^\circ=40^\circ$이므로
+$\overline{\mathrm{AH}}=\overline{\mathrm{AD}}\sin40^\circ$이다.\\
+$\triangle\mathrm{ABC}$에서
+$\overline{\mathrm{AB}}=\overline{\mathrm{BC}}\cdot\dfrac{\sin100^\circ}{\sin50^\circ}$이고
+$\sin100^\circ=2\sin50^\circ\cos50^\circ=2\sin50^\circ\sin40^\circ$이므로
+$\overline{\mathrm{AB}}=2\,\overline{\mathrm{BC}}\sin40^\circ$이다.
+따라서
+$$\overline{\mathrm{AD}}\sin40^\circ=\frac{1}{2}\overline{\mathrm{AB}}=\overline{\mathrm{BC}}\sin40^\circ,
+\qquad \overline{\mathrm{AD}}=\overline{\mathrm{BC}}=8\ (\mathrm{cm})$$\par
+\begin{flushright}정답 $8$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%  B단계(내신만점문제)  %%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 65쪽 B단계 18번 (2)> (표준)}
+다음 그림은 $\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$이고 $\angle\mathrm{A}=30^\circ$인 이등변삼각형 $\mathrm{ABC}$의
+$\overline{\mathrm{AB}}$와 $\overline{\mathrm{AC}}$를 각각 한 변으로 하는 정삼각형 $\mathrm{ABD}$와
+$\mathrm{ACE}$를 그린 것이다. $\angle\mathrm{DBC}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=2.0]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (-0.2588,-0.9659); \coordinate (C) at (0.2588,-0.9659);
+  \coordinate (D) at (-0.9659,-0.2588); \coordinate (E) at (0.9659,-0.2588);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (D) -- (B); \draw (A) -- (E) -- (C);
+  \draw (D) -- (C); \draw (E) -- (B);
+  \node[above] at (A) {$\mathrm{A}$}; \node[below] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$};
+  \node[left] at (D) {$\mathrm{D}$}; \node[right] at (E) {$\mathrm{E}$};
+  \node at (0,-0.28) {\scriptsize $30^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$135$}
+\Solution{%
+\textbf{출제의도 : } 이등변삼각형의 밑각과 정삼각형의 각을 이어 붙일 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$이고 $\angle\mathrm{A}=30^\circ$이므로
+$$\angle\mathrm{ABC}=\angle\mathrm{ACB}=\frac{180^\circ-30^\circ}{2}=75^\circ$$
+$\triangle\mathrm{ABD}$가 정삼각형이므로 $\angle\mathrm{DBA}=60^\circ$이다.
+따라서
+$$\angle\mathrm{DBC}=\angle\mathrm{DBA}+\angle\mathrm{ABC}=60^\circ+75^\circ=135^\circ$$\par
+\begin{flushright}정답 $135$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 65쪽 B단계 18번 (3)> (표준)}
+$\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$이고 $\angle\mathrm{A}=30^\circ$인 이등변삼각형 $\mathrm{ABC}$의
+$\overline{\mathrm{AB}}$, $\overline{\mathrm{AC}}$를 각각 한 변으로 하는 정삼각형 $\mathrm{ABD}$, $\mathrm{ACE}$를 그렸다.
+$\angle\mathrm{BCD}$의 크기를 구하여라.
+\vfill
+\answerline
+\Answer{$30$}
+\Solution{%
+\textbf{출제의도 : } 이등변삼각형에서 밑각을 구해 남은 각을 계산할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AD}}=\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$이므로
+세 점 $\mathrm{D}$, $\mathrm{B}$, $\mathrm{C}$는 모두 점 $\mathrm{A}$에서 같은 거리에 있다.
+즉 점 $\mathrm{A}$를 중심으로 하고 $\overline{\mathrm{AB}}$를 반지름으로 하는 원 위에 있으므로
+$\angle\mathrm{BDC}$는 중심각 $\angle\mathrm{BAC}$의 절반이다.
+$$\angle\mathrm{BDC}=\frac{1}{2}\times30^\circ=15^\circ$$
+(2)에서 $\angle\mathrm{DBC}=135^\circ$이므로 $\triangle\mathrm{DBC}$에서
+$$\angle\mathrm{BCD}=180^\circ-135^\circ-15^\circ=30^\circ$$\par
+\begin{flushright}정답 $30$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 65쪽 B단계 18번 (4)> (표준)}
+$\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$이고 $\angle\mathrm{A}=30^\circ$인 이등변삼각형 $\mathrm{ABC}$의
+$\overline{\mathrm{AB}}$, $\overline{\mathrm{AC}}$를 각각 한 변으로 하는 정삼각형 $\mathrm{ABD}$, $\mathrm{ACE}$를 그렸다.
+$\overline{\mathrm{AB}}=6\,$cm일 때, $\triangle\mathrm{ABE}$의 넓이는 몇 $\mathrm{cm}^2$인지 구하여라.
+\vfill
+\answerline
+\Answer{$18$}
+\Solution{%
+\textbf{출제의도 : } 끼인각이 직각임을 찾아 넓이를 간단히 구할 수 있는가?\par
+\textbf{정답풀이 : } $\triangle\mathrm{ACE}$가 정삼각형이므로 $\angle\mathrm{CAE}=60^\circ$이고
+$$\angle\mathrm{BAE}=\angle\mathrm{BAC}+\angle\mathrm{CAE}=30^\circ+60^\circ=90^\circ$$
+또 $\overline{\mathrm{AE}}=\overline{\mathrm{AC}}=\overline{\mathrm{AB}}=6$이므로
+$\triangle\mathrm{ABE}$는 두 변의 길이가 $6\,$cm이고 끼인각이 직각인 삼각형이다.
+$$\triangle\mathrm{ABE}=\frac{1}{2}\times6\times6=18\ (\mathrm{cm}^2)$$\par
+\begin{flushright}정답 $18$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 67쪽 B단계 24번> (발전)}
+다음 그림과 같이 한 변의 길이가 $10\,$cm인 정사각형 $\mathrm{ABCD}$에서
+$\overline{\mathrm{BF}}=6\,$cm, $\overline{\mathrm{FG}}=4.5\,$cm, $\overline{\mathrm{ED}}=8\,$cm일 때,
+$\triangle\mathrm{ABG}$의 넓이는 몇 $\mathrm{cm}^2$인지 구하여라.
+(단, 점 $\mathrm{G}$는 변 $\mathrm{BC}$ 위의 점이고, 두 점 $\mathrm{E}$, $\mathrm{F}$는
+각각 점 $\mathrm{D}$, $\mathrm{B}$에서 $\overline{\mathrm{AG}}$에 내린 수선의 발이다.)
+\begin{center}
+\begin{tikzpicture}[scale=0.30]
+  \coordinate (A) at (0,10); \coordinate (B) at (0,0);
+  \coordinate (C) at (10,0); \coordinate (D) at (10,10);
+  \coordinate (G) at (7.5,0); \coordinate (E) at (3.6,5.2); \coordinate (F) at (4.8,3.6);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (G); \draw (B) -- (F); \draw (D) -- (E);
+  \node[above left] at (A) {$\mathrm{A}$}; \node[below left] at (B) {$\mathrm{B}$};
+  \node[below right] at (C) {$\mathrm{C}$}; \node[above right] at (D) {$\mathrm{D}$};
+  \node[below] at (G) {$\mathrm{G}$}; \node[left] at (E) {$\mathrm{E}$};
+  \node[right] at (F) {$\mathrm{F}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$37.5$}
+\Solution{%
+\textbf{출제의도 : } 직각삼각형의 합동을 찾아 길이를 옮긴 뒤 넓이를 구할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AB}}=\overline{\mathrm{DA}}=10$,
+$\angle\mathrm{AFB}=\angle\mathrm{DEA}=90^\circ$이고
+$\angle\mathrm{BAF}+\angle\mathrm{DAE}=90^\circ$, $\angle\mathrm{ADE}+\angle\mathrm{DAE}=90^\circ$에서
+$\angle\mathrm{BAF}=\angle\mathrm{ADE}$이므로
+$$\triangle\mathrm{ABF}\equiv\triangle\mathrm{DAE}\quad(\mathrm{RHA})$$
+따라서 $\overline{\mathrm{AF}}=\overline{\mathrm{DE}}=8$이다.\\
+$$\overline{\mathrm{AG}}=\overline{\mathrm{AF}}+\overline{\mathrm{FG}}=8+4.5=12.5$$
+$\overline{\mathrm{BF}}$가 $\overline{\mathrm{AG}}$에 대한 높이이므로
+$$\triangle\mathrm{ABG}=\frac{1}{2}\times12.5\times6=37.5\ (\mathrm{cm}^2)$$\par
+\begin{flushright}정답 $37.5$\end{flushright}
+}
+\end{problem}

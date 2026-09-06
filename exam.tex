@@ -1,0 +1,81 @@
+% ==========================================================================
+%  exam.tex — 극한돌파 모의고사 공통 드라이버
+%
+%  단독 컴파일하면 mid1-1 제1회가 나오고, 빌드 스크립트는 다음처럼 주입한다:
+%    xelatex -jobname=mid1-1-r03 -output-directory=output
+%      "\def\ExamGradeKey{mid1-1}\def\ExamRoundDisp{3}\def\ExamRoundFile{round03}\input{exam.tex}"
+%
+%  문제 소스는 contents\<학기키>\round<NN>.tex 에 있다. (mid1-1 ~ mid3-2, midkmo)
+% ==========================================================================
+\documentclass[10pt]{article}
+\usepackage{mogosa}
+
+% ---- 학년·회차 결정 (우선순위) ----
+%  ① \def 주입 (빌드 스크립트·래퍼)
+%  ② \jobname 해석: 파일명 없이  xelatex -jobname=mid1-1-r01 -output-directory=output\mid1-1 exam.tex
+%     처럼 jobname 이 <학기키>-r<회차> 꼴이면 자동으로 그 회차를 조판한다 (예: mid1-2-r03)
+%  ③ 기본값: mid1-1 제1회
+\ifdefined\ExamGradeKey\else
+  \begingroup
+  \lccode`\?=`\r
+  \lowercase{\endgroup
+    \def\MogosaSplit#1-?#2\MogosaEnd{\def\MogosaG{#1}\def\MogosaTail{#2}}%
+    \def\MogosaSentinel{-?\noexpand\MogosaStop}%
+    \def\MogosaCut#1-?\MogosaStop{\def\MogosaNum{#1}}%
+  }%
+  \def\MogosaTailStop{\MogosaStop}%
+  \edef\MogosaJobFull{\jobname\MogosaSentinel}%
+  \expandafter\MogosaSplit\MogosaJobFull\MogosaEnd
+  \ifx\MogosaTail\MogosaTailStop
+    \def\ExamGradeKey{mid1-1}\def\ExamRoundDisp{1}\def\ExamRoundFile{round01}%
+  \else
+    \expandafter\MogosaCut\MogosaTail
+    \edef\ExamGradeKey{\MogosaG}%
+    \edef\ExamRoundDisp{\the\numexpr\MogosaNum\relax}%
+    \edef\ExamRoundFile{round\ifnum\numexpr\MogosaNum\relax<10 0\fi\the\numexpr\MogosaNum\relax}%
+  \fi
+\fi
+\ifdefined\ExamRoundDisp\else\def\ExamRoundDisp{1}\fi
+\ifdefined\ExamRoundFile\else\def\ExamRoundFile{round01}\fi
+
+% ---- 학기 키 → 표기 이름 ----
+\expandafter\def\csname mogosagrade@mid1-1\endcsname{중학교 1학년 1학기}
+\expandafter\def\csname mogosagrade@mid1-2\endcsname{중학교 1학년 2학기}
+\expandafter\def\csname mogosagrade@mid2-1\endcsname{중학교 2학년 1학기}
+\expandafter\def\csname mogosagrade@mid2-2\endcsname{중학교 2학년 2학기}
+\expandafter\def\csname mogosagrade@mid3-1\endcsname{중학교 3학년 1학기}
+\expandafter\def\csname mogosagrade@mid3-2\endcsname{중학교 3학년 2학기}
+\expandafter\def\csname mogosagrade@midkmo\endcsname{KMO 중등부}
+
+% jobname 해석 결과가 올바른 학기 키가 아니면 기본값으로 되돌린다
+\ifcsname mogosagrade@\ExamGradeKey\endcsname\else
+  \def\ExamGradeKey{mid1-1}\def\ExamRoundDisp{1}\def\ExamRoundFile{round01}%
+\fi
+
+\examyear{2026학년도}
+\examround{제\ExamRoundDisp회}
+\examsubject{수학}
+\examgrade{\csname mogosagrade@\ExamGradeKey\endcsname}
+
+% ---- 트랙별 시험 이름 ----
+%   midkmo(영재반) → 「영재반 정기고사」 / 중등 학기(mid1-1~mid3-2) → 「의대반 정기고사」
+\def\MogosaKeyKMO{midkmo}
+\ifx\ExamGradeKey\MogosaKeyKMO
+  \examname{영재반 정기고사}%
+  \examgrade{}% 영재반은 표지·해설에 학년(KMO 중등부) 표기 생략 — 사용자 지시
+\else
+  \examname{의대반 정기고사}%
+\fi
+
+% 회차별 설정 재정의(선택): contents/<학년>/<round>-meta.tex 가 있으면 읽는다
+\IfFileExists{contents/\ExamGradeKey/\ExamRoundFile-meta.tex}%
+  {\input{contents/\ExamGradeKey/\ExamRoundFile-meta.tex}}{}
+
+\begin{document}
+\maketitlebox        % 표지 (저작권 문구 포함, 한 페이지 가득)
+\clearpage           % 표지는 앞장 한 장으로 분리
+\thispagestyle{empty}\null\clearpage % 표지 뒷면 빈 페이지 (양면 인쇄용)
+\setcounter{page}{1} % 본문은 1쪽부터 (물리 페이지 = 본문 쪽번호 + 2)
+\mogosawatermarkon   % 문제 면부터 배경 로고를 깐다 (해설 앞에서 자동으로 꺼진다)
+\input{contents/\ExamGradeKey/\ExamRoundFile}
+\end{document}

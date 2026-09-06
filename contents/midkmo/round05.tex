@@ -1,0 +1,704 @@
+% ======================================================================
+%  contents/midkmo/round05.tex — 영재반 정기고사 제5회
+%  (scripts/genrounds.py 자동 생성 — 직접 고치면 다음 생성 때 덮어쓰인다)
+%  문제 출처: workspace\KMO문제은행 — KJMO 13문항 + KMO 중등부 1차 7문항
+%  20문항 · 120분 · 100점 만점, 원본 대회의 앞번호 문제일수록 앞에 배치
+%  배점: 1~5번 4점 / 6~15번 5점 / 16~20번 6점
+%  분야 구성: 대수 5 · 기하 5 · 정수 5 · 조합 5
+% ======================================================================
+
+% 1번 [4점] — 대수 (2012년 제26회 KMO 중등부 1차 2번)
+\begin{problem}{}
+다항식 \(x^4-9x+n\)이 두 개의 정수 계수 이차다항식의 곱이 되게 하는 정수 \(n\)의 개수를 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$3$}
+\Solution{%
+\textbf{출처 : } 2012년 제26회 KMO 중등부 1차 2번 (대수)\par
+\textbf{정답풀이 : } \(x^4-9x+n=(x^2+ax+b)(x^2+cx+d)\)로 놓고 계수를 비교한다.\\
+\(x^3\)의 계수: \(a+c=0\ \Longrightarrow\ c=-a\)\\
+\(x^2\)의 계수: \(b+d+ac=0\ \Longrightarrow\ b+d=a^2\)\\
+\(x\)의 계수: \(ad+bc=a(d-b)=-9\)\\
+상수항: \(bd=n\)\\
+\(a(d-b)=-9\)에서 \(a\ne0\)이고 \(a\mid9\)이다. \(a\)와 \(-a\)는 두 인수를 맞바꾼 것이므로 \(a>0\)만 보면 된다.\\
+\(a=1\): \(b+d=1\), \(d-b=-9\)에서 \(d=-4\), \(b=5\), \(n=-20\)\\
+\(a=3\): \(b+d=9\), \(d-b=-3\)에서 \(d=3\), \(b=6\), \(n=18\)\\
+\(a=9\): \(b+d=81\), \(d-b=-1\)에서 \(d=40\), \(b=41\), \(n=1640\)\\
+따라서 가능한 \(n\)은 \(-20\), \(18\), \(1640\)의 \(3\)개이다.
+\begin{flushright}
+  정답 $3$
+\end{flushright}
+}
+\end{problem}
+
+% 2번 [4점] — 대수 (2014년 제28회 KMO 중등부 1차 3번)
+\begin{problem}{}
+실수 \(a\), \(b\), \(c\)가 다음 부등식을 만족할 때, \(\dfrac{1}{abc}\)의 값을 구하여라.
+\[
+a^2+2b^2+2c^2+b^2c^2+1 \le 2(abc+b+c)
+\]
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$16$}
+\Solution{%
+\textbf{출처 : } 2014년 제28회 KMO 중등부 1차 3번 (대수)\par
+\textbf{정답풀이 : } 좌변에서 우변을 뺀 식을 완전제곱꼴로 정리한다.\\
+\(a^2+2b^2+2c^2+b^2c^2+1-2abc-2b-2c\)\\
+\(=(a^2-2abc+b^2c^2)+(2b^2-2b)+(2c^2-2c)+1\)\\
+\(=(a-bc)^2+2\left(b-\dfrac12\right)^2+2\left(c-\dfrac12\right)^2\)\\
+(확인: \(2b^2-2b=2\left(b-\frac12\right)^2-\frac12\)이고 \(-\frac12-\frac12+1=0\))\\
+제곱들의 합이 \(0\) 이하이려면 모두 \(0\)이어야 하므로\\
+\(b=c=\dfrac12,\qquad a=bc=\dfrac14\)\\
+따라서 \(abc=\dfrac14\times\dfrac12\times\dfrac12=\dfrac1{16}\)이고\\
+\(\dfrac{1}{abc}=16\)
+\begin{flushright}
+  정답 $16$
+\end{flushright}
+}
+\end{problem}
+
+% 3번 [4점] — 대수 (2022년 제36회 KMO 중등부 1차 3번)
+\begin{problem}{}
+식 \(a^2+2ab+4b^2=30\)을 만족하는 음이 아닌 실수 \(a\), \(b\)에 대하여 \(ab+\dfrac{1}{1+ab}\)이 가질 수 있는 값 중 가장 큰 것과 가장 작은 것의 합을 \(M\)이라 하자. \(24M\)의 값을 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$148$}
+\Solution{%
+\textbf{출처 : } 2022년 제36회 KMO 중등부 1차 3번 (대수)\par
+\textbf{정답풀이 : } \(p=ab\)로 놓고 \(p\)의 범위를 구한다. 산술--기하평균 부등식에 의해 \(a^2+4b^2\ge4ab\)이므로\\
+\(30=a^2+2ab+4b^2\ge4ab+2ab=6ab\ \Longrightarrow\ p\le5\)\\
+등호는 \(a=2b\)일 때이고, 이때 \(12b^2=30\)에서 실제로 \(p=2b^2=5\)가 가능하다.\\
+또 \(a=0\)이면 \(p=0\)이 가능하므로 \(p\)의 범위는 \(0\le p\le5\)이다 (연속적으로 모든 값을 가진다).\\
+\(g(p)=p+\dfrac{1}{1+p}\)는 \(g'(p)=1-\dfrac{1}{(1+p)^2}>0\ (p>0)\)이므로 \([0,5]\)에서 증가한다.\\
+따라서 최솟값 \(g(0)=1\), 최댓값 \(g(5)=5+\dfrac16=\dfrac{31}{6}\)이고\\
+\(M=1+\dfrac{31}{6}=\dfrac{37}{6},\qquad 24M=24\times\dfrac{37}{6}=148\)
+\begin{flushright}
+  정답 $148$
+\end{flushright}
+}
+\end{problem}
+
+% 4번 [4점] — 조합 (2009년 제23회 KMO 중등부 1차 7번)
+\begin{problem}{}
+각 자리의 수가 모두 \(1\) 또는 \(2\) 또는 \(3\)인 \(6\)자리 양의 정수 중, \(1\)도 이웃한 자리에 연속하여 나타나지 않고 \(2\)도 이웃한 자리에 연속하여 나타나지 않는 것의 개수를 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$239$}
+\Solution{%
+\textbf{출처 : } 2009년 제23회 KMO 중등부 1차 7번 (조합)\par
+\textbf{정답풀이 : } \textbf{출제의도:} 특정 숫자의 연속 출현을 금지하는 조건을 만족하는 자릿수 배열의 개수를 세는 문제이다.
+}
+\end{problem}
+
+% 5번 [4점] — 정수 (2010년 제24회 KMO 중등부 1차 7번)
+\begin{problem}{}
+양의 정수 \(n\)에 대하여 \(\sqrt{n+100}\)에 가장 가까운 정수를 \(a_n\)이라고 할 때
+\[
+7\left(\dfrac1{a_1}+\dfrac1{a_2}+\cdots+\dfrac1{a_{100}}\right)
+\]
+의 값을 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$58$}
+\Solution{%
+\textbf{출처 : } 2010년 제24회 KMO 중등부 1차 7번 (정수)\par
+\textbf{정답풀이 : } \textbf{출제의도:} 제곱근에 가장 가까운 정수가 일정 구간에서 상수임을 이용해 합을 구간별로 나누어 계산하는 문제이다.
+}
+\end{problem}
+
+% 6번 [5점] — 조합 (2025년 제39회 KMO 중등부 1차 7번)
+\begin{problem}{}
+다음 조건을 만족하는 5 이하의 양의 정수 \(a,b,c,d,e\)의 순서쌍 \((a,b,c,d,e)\)의 개수를 구하여라.
+\begin{conditionbox}
+\(a+1\le b+2\le c+3\le d+4\le e+5\)
+\end{conditionbox}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$728$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 7번 (조합)\par
+\textbf{정답풀이 : } \(x_1=a-1,\ x_2=b-1,\ x_3=c-1,\ x_4=d-1,\ x_5=e-1\)이라 하면 각 \(x_i\in\{0,1,2,3,4\}\)이고,\\
+조건은 \(x_1-x_2\le1,\ x_2-x_3\le1,\ x_3-x_4\le1,\ x_4-x_5\le1\)로 정리된다.\\
+\(x_5\)를 자유롭게 정한 뒤, 뒤에서부터 차례로 가능한 경우의 수를 누적하여 센다.\\
+\(x_4=k\)일 때 가능한 \(x_5\)의 개수를 \(G_4(k)\)라 하면 (\(x_5\ge k-1\))\\
+\(G_4=(5,5,4,3,2)\ (k=0,1,2,3,4)\)이다.\\
+같은 방법으로 \(G_3(k)=\displaystyle\sum_{j\ge k-1}G_4(j)\)를 구하면 \(G_3=(19,19,14,9,5)\),\\
+\(G_2(k)=\displaystyle\sum_{j\ge k-1}G_3(j)\)를 구하면 \(G_2=(66,66,47,28,14)\),\\
+\(G_1(k)=\displaystyle\sum_{j\ge k-1}G_2(j)\)를 구하면 \(G_1=(221,221,155,89,42)\)이다.\\
+구하는 경우의 수는 \(x_1\)에 대한 총합이므로\\
+\(221+221+155+89+42=728\)이다.
+\begin{flushright}
+  정답 $728$
+\end{flushright}
+}
+\end{problem}
+
+% 7번 [5점] — 정수 (2022년 한국주니어수학올림피아드 8번)
+\begin{problem}{}
+다음 조건을 모두 만족하는 두 자연수 \(m,n\)의 순서쌍 \((m,n)\)은 모두 몇 개인가?
+\begin{conditionbox}
+\begin{itemize}
+  \item \(m>n\)이다.
+  \item \(m\)과 \(n\)의 최소공배수와 최대공약수의 차가 77이다.
+\end{itemize}
+\end{conditionbox}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$8$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 8번 (정수)\par
+\textbf{정답풀이 : } 최대공약수를 \(g\)라 하고 \(m=ga\), \(n=gb\) (\(a>b\), \(a\)와 \(b\)는 서로소)라 하면
+최소공배수는 \(gab\)이므로 조건은 \(g(ab-1)=77\)이다.\\
+\(77=7\times11\)이므로 \(g\)는 \(1,7,11,77\) 중 하나이다.\\
+(i) \(g=1\): \(ab=78\). 서로소인 \((a,b)\)는 \((78,1),(39,2),(26,3),(13,6)\)의 \(4\)개.\\
+(ii) \(g=7\): \(ab=12\). \((12,1),(4,3)\)의 \(2\)개 — \((m,n)=(84,7),(28,21)\).\\
+(iii) \(g=11\): \(ab=8\). \((8,1)\)의 \(1\)개 — \((88,11)\). \((4,2)\)는 서로소가 아니다.\\
+(iv) \(g=77\): \(ab=2\). \((2,1)\)의 \(1\)개 — \((154,77)\).\\
+따라서 순서쌍은 모두 \(4+2+1+1=8\)개이다.
+\begin{flushright}
+  정답 $8$
+\end{flushright}
+}
+\end{problem}
+
+% 8번 [5점] — 기하 (2025년 제39회 KMO 중등부 1차 8번)
+\begin{problem}{}
+중심이 \(O\)인 원 \(\omega\) 외부의 한 점 \(P\)에서 원 \(\omega\)에 그은 두 접선이 원과 접하는 점을 각각 \(A\), \(B\)라 하자.
+점 \(B\)에서 직선 \(AO\)에 내린 수선의 발을 \(H\)라 하자. 직선 \(OP\)와 \(AB\)가 점 \(C\)에서 만나고, \(\overline{OA}=10\), \(\overline{OC}=6\)이다.
+삼각형 \(AHP\)의 넓이를 \(S\)라 할 때, \(6S\)의 값을 구하여라.
+
+\par\centering
+\begin{tikzpicture}[scale=0.35, line width=0.6pt]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (6,8);
+  \coordinate (B) at (6,-8);
+  \coordinate (C) at (6,0);
+  \coordinate (P) at (16.667,0);
+  \coordinate (H) at (-1.68,-2.24);
+  \draw (O) circle (10);
+  \draw (O) -- (P);
+  \draw (A) -- (P);
+  \draw (B) -- (P);
+  \draw (A) -- (B);
+  \draw[dashed] (A) -- (H);
+  \draw[dashed] (B) -- (H);
+  \draw (5.52,7.36) -- (6.16,6.88) -- (6.64,7.52);
+  \draw (5.52,-7.36) -- (6.16,-6.88) -- (6.64,-7.52);
+  \draw (-1.2,-1.6) -- (-0.56,-2.08) -- (-1.04,-2.72);
+  \fill (O) circle (2.5pt) node[below] {$O$};
+  \fill (A) circle (2.5pt) node[above] {$A$};
+  \fill (B) circle (2.5pt) node[below] {$B$};
+  \fill (C) circle (2.5pt) node[above right] {$C$};
+  \fill (P) circle (2.5pt) node[right] {$P$};
+  \fill (H) circle (2.5pt) node[below left] {$H$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$512$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 8번 (기하)\par
+\textbf{정답풀이 : } 접선의 성질에 의해 \(\overline{OA}\perp\overline{AP}\), \(\overline{OB}\perp\overline{BP}\)이고,\\
+대칭성에 의해 직선 \(AB\)는 직선 \(OP\)와 수직으로 만나며 \(\overline{OC}\times\overline{OP}=\overline{OA}^2\)이 성립한다.\\
+\(\overline{OA}=10,\ \overline{OC}=6\)이므로 \(\overline{OP}=\dfrac{10^2}{6}=\dfrac{50}{3}\)이다.\\
+직각삼각형 \(OAC\)에서 \(\overline{AC}=\sqrt{10^2-6^2}=8\)이므로 \(\overline{AB}=16\)이고,\\
+직각삼각형 \(OAP\)에서 \(\overline{AP}=\sqrt{\overline{OP}^2-\overline{OA}^2}=\sqrt{\left(\dfrac{50}{3}\right)^2-10^2}=\dfrac{40}{3}\)이다.\\
+삼각형 \(OAB\)는 \(\overline{OA}=\overline{OB}=10\), \(\overline{AB}=16\)인 이등변삼각형이고 넓이는 \(\dfrac12\times16\times6=48\)이므로,\\
+\(\overline{OA}\)를 밑변으로 보면 \(\overline{BH}=\dfrac{2\times48}{10}=\dfrac{48}{5}\)이다.\\
+코사인법칙으로 \(\cos(\angle AOB)=\dfrac{10^2+10^2-16^2}{2\times10\times10}=-\dfrac{7}{25}<0\)이므로 \(\angle AOB\)는 둔각이고,\\
+따라서 점 \(H\)는 선분 \(AO\)의 연장선 위, \(O\)의 바깥쪽에 위치한다.\\
+직각삼각형 \(OBH\)에서 \(\overline{OH}=\sqrt{10^2-\left(\dfrac{48}{5}\right)^2}=\dfrac{14}{5}\)이므로\\
+\(\overline{AH}=\overline{AO}+\overline{OH}=10+\dfrac{14}{5}=\dfrac{64}{5}\)이다.\\
+한편 \(\angle OAP=90^\circ\)이므로 점 \(P\)에서 직선 \(AO\)까지의 거리는 \(\overline{AP}=\dfrac{40}{3}\)과 같다.\\
+따라서\\
+\(S=[AHP]=\dfrac12\times\overline{AH}\times\overline{AP}=\dfrac12\times\dfrac{64}{5}\times\dfrac{40}{3}=\dfrac{256}{3}\)\\
+이므로 \(6S=6\times\dfrac{256}{3}=512\)이다.
+\begin{flushright}
+  정답 $512$
+\end{flushright}
+}
+\end{problem}
+
+% 9번 [5점] — 대수 (2021년 한국주니어수학올림피아드 1교시 9번)
+\begin{problem}{}
+서로 다른 두 자리 자연수 다섯 개의 평균이 \(73.6\)일 때, 이 중 가장 큰 수와 가장 작은 수를
+제외한 나머지 세 개의 수의 합으로 가능한 가장 큰 값은?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$267$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 9번 (대수)\par
+\textbf{정답풀이 : } 다섯 수의 합은 \(73.6 \times 5 = 368\)이다. 다섯 수를 작은 것부터 \(w < x < y < z < v\)라 하면
+구하는 값은 \(x + y + z = 368 - w - v\)이므로, \(w\)와 \(v\)를 작게 해야 한다.\\
+\(w\)는 두 자리 수이므로 \(w \ge 10\)이다.\\
+또 \(x\), \(y\), \(z\)는 \(v\)보다 작은 서로 다른 자연수이므로
+\(x + y + z \le (v-3) + (v-2) + (v-1) = 3v - 6\)이다.\\
+\(w = 10\)일 때 \(x + y + z = 358 - v\)이므로 \(358 - v \le 3v - 6\), 즉 \(v \ge 91\)이다.\\
+따라서 \(x + y + z = 358 - v \le 267\)이고, \(w > 10\)이면 합은 더 작아질 뿐이다.\\
+실제로 \(10,\ 88,\ 89,\ 90,\ 91\)은 조건을 모두 만족하고 이때 \(88 + 89 + 90 = 267\)이다.
+\begin{flushright}
+  정답 $267$
+\end{flushright}
+}
+\end{problem}
+
+% 10번 [5점] — 정수 (2022년 한국주니어수학올림피아드 9번)
+\begin{problem}{}
+자연수 \(n\)에 대하여 \(1\times2\times3\times\cdots\times n\)을 계산했을 때,
+일의 자리에서부터 연속으로 나타나는 0의 개수를 ``\(n\)년도의 행운의 수''라 부르자.
+2022년도의 행운의 수가 \(x\)이고, 2022년 이후 행운의 수가 \(x\)보다 처음으로 커지는 해의
+행운의 수를 \(y\)라고 하자. 이때 \(y-x\)의 값은?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$2$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 9번 (정수)\par
+\textbf{정답풀이 : } 곱 \(1\times2\times\cdots\times n\)의 끝에 붙는 0의 개수는 소인수 \(2\)와 \(5\)의 쌍의 개수인데,
+\(2\)가 \(5\)보다 훨씬 많으므로 소인수 \(5\)의 개수와 같다.\\
+\(x=\left\lfloor\dfrac{2022}{5}\right\rfloor+\left\lfloor\dfrac{2022}{25}\right\rfloor
++\left\lfloor\dfrac{2022}{125}\right\rfloor+\left\lfloor\dfrac{2022}{625}\right\rfloor
+=404+80+16+3=503.\)\\
+2023, 2024는 \(5\)의 배수가 아니므로 행운의 수는 그대로 \(503\)이다.\\
+2025는 \(2025=5^2\times81\)로 소인수 \(5\)를 두 개 가지므로,
+2025년도의 행운의 수는 \(503+2=505\)가 되어 처음으로 커진다.\\
+따라서 \(y=505\)이고 \(y-x=2\)이다.
+\begin{flushright}
+  정답 $2$
+\end{flushright}
+}
+\end{problem}
+
+% 11번 [5점] — 대수 (2021년 한국주니어수학올림피아드 2교시 10번)
+\begin{problem}{}
+한 변의 길이가 \(150\)m인 정사각형 트랙 두 개가 그림과 같이 변 \(AB\)를 따라 붙어있다.
+
+\par\centering
+\begin{tikzpicture}[line width=1.1pt]
+  \draw (0,0) rectangle (3,3);
+  \draw (3,0) rectangle (6,3);
+  \draw[line width=1.4pt] (3,0) -- (3,3);
+  \fill (3,0) circle (2.4pt);
+  \fill (3,3) circle (2.4pt);
+  \node[below] at (3,0) {$A$};
+  \node[above] at (3,3) {$B$};
+  \draw[->, line width=0.6pt] (1.775,1.024) arc (-60:200:0.55);
+  \draw[->, line width=0.6pt] (4.225,1.024) arc (240:-20:0.55);
+\end{tikzpicture}
+\par
+
+선수 X는 왼쪽 정사각형 트랙을 시계 반대 방향으로 여섯 바퀴를 달리고,
+선수 Y는 오른쪽 정사각형 트랙을 시계 방향으로 네 바퀴를 달린다.
+두 선수 모두 일정한 속력으로 달리며, X의 속력은 Y의 속력의 \(1.5\)배이다.
+선수 X가 \(A\) 지점에서 출발할 때 선수 Y도 동시에 출발하되, 두 명이 달리는 도중에
+만나지 않도록 Y의 출발 지점을 정하려고 한다. 오른쪽 정사각형 트랙 위의 점들 중
+이런 조건을 만족하는 Y의 출발 지점으로 가능한 점들이 이루는 구간의 길이의 총합은
+몇 m인가?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$450$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 10번 (대수)\par
+\textbf{정답풀이 : } 트랙 한 바퀴는 \(600\)m이다. Y의 속력을 \(v\)라 하면 X는 \(3600\)m를 속력 \(1.5v\)로,
+Y는 \(2400\)m를 속력 \(v\)로 달리므로 두 선수는 같은 시각에 끝난다. Y가 달린 거리 \(s = vt\)를
+시간 대신 쓰자 (\(0 \le s \le 2400\)).\\
+두 트랙의 공통 부분은 변 \(AB\)뿐이므로 만남은 \(AB\) 위에서만 일어난다.
+X는 반시계, Y는 시계 방향이므로 둘 다 \(AB\)를 \(A \to B\) 방향(위쪽)으로 지나간다.\\
+\(A\)에서 진행 방향으로 잰 트랙 위 위치는 X가 \(1.5s \pmod{600}\),
+출발점을 \(A\)에서 진행 방향으로 \(d\)만큼 간 지점으로 잡은 Y가 \(d + s \pmod{600}\)이고,
+위치가 \(0{\sim}150\) 구간에 있을 때 \(AB\) 위에 있으며 그 값이 \(A\)로부터의 높이이다.\\
+만나는 조건은 두 위치가 같고 \(0{\sim}150\)에 있는 것이다. 위치가 같으려면
+\(1.5s - (d + s) = 0.5s - d\)가 \(600\)의 배수, 즉 \(s = 2d\) 또는 \(s = 2d + 1200\)이어야 한다.\\
+두 경우 모두 그 시각의 위치는 \(1.5 \times 2d = 3d \pmod{600}\)으로 같으므로,\\
+만남이 일어난다 \(\iff\) \(3d \pmod{600}\)이 \(0{\sim}150\)에 속한다
+\(\iff\) \(d \in [0, 50] \cup [200, 250] \cup [400, 450]\).\\
+따라서 만나게 되는 출발 지점의 구간 길이는 \(50 \times 3 = 150\)m이고,
+가능한 출발 지점이 이루는 구간의 길이의 총합은 \(600 - 150 = 450\)m이다.
+\begin{flushright}
+  정답 $450$
+\end{flushright}
+}
+\end{problem}
+
+% 12번 [5점] — 정수 (2022년 한국주니어수학올림피아드 10번)
+\begin{problem}{}
+어떤 자연수에서 시작하여 각 자리의 수들의 합을 구하고, 다시 그 수의 각 자리의 수들의 합을 구하고,
+이러한 과정을 반복하면 결국 한 자리 수를 얻게 된다. 이를 ``한 자리 수 만들기''라고 하자.
+예를 들어 \(54329\)의 각 자리의 수들을 모두 합하면 \(5+4+3+2+9=23\)이다.
+그리고 \(23\)의 각 자리의 수들을 모두 합하면 \(2+3=5\)이다.
+다음 수에 ``한 자리 수 만들기''를 적용하면 어떤 수를 얻는가?
+\[
+3\times5\times7\times9\times11\times13\times15\times17\times19
+\]
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$9$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 10번 (정수)\par
+\textbf{정답풀이 : } 자연수 \(N\)의 각 자리의 수의 합을 \(S(N)\)이라 하면,
+\(10\equiv1\pmod 9\)이므로 \(N\)과 \(S(N)\)은 \(9\)로 나눈 나머지가 같다.\\
+따라서 한 자리 수 만들기를 반복해도 \(9\)로 나눈 나머지는 변하지 않고,
+마지막에 얻는 한 자리 수는 \(N\)을 \(9\)로 나눈 나머지(나머지가 \(0\)이면 \(9\))이다.\\
+주어진 곱은 \(9\)를 인수로 포함하므로 \(9\)의 배수이다.\\
+따라서 한 자리 수 만들기를 적용하면 \(9\)를 얻는다.
+\begin{flushright}
+  정답 $9$
+\end{flushright}
+}
+\end{problem}
+
+% 13번 [5점] — 기하 (2022년 한국주니어수학올림피아드 12번)
+\begin{problem}{}
+다음 그림은 한 변의 길이가 각각 \(4,3,2,1\)인 정사각형 네 개를 그린 것이며,
+정사각형은 모두 점선에 대하여 대칭이다. 점선을 따라 바닥으로부터 높이가 15인 지점에서
+빛을 비추었다. 바닥에 생기는 정사각형 무더기의 그림자의 양 끝점 사이의 거리를
+기약분수로 썼을 때, 그 기약분수의 분자는?
+
+\par\centering
+\begin{tikzpicture}[scale=0.3, line width=0.5pt]
+  \draw[densely dashed] (0,0) -- (0,15.8);
+  \fill (0,15) circle[radius=0.18];
+  \foreach \a in {200,230,260,280,310,340} \draw (0,15) ++(\a:0.5) -- ++(\a:0.45);
+  \draw[fill=gray!30] (-2,0) rectangle (2,4);
+  \draw[fill=gray!30] (-1.5,4) rectangle (1.5,7);
+  \draw[fill=gray!30] (-1,7) rectangle (1,9);
+  \draw[fill=gray!30] (-0.5,9) rectangle (0.5,10);
+  \draw[line width=0.8pt] (-5.5,0) -- (5.5,0);
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$45$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 12번 (기하)\par
+\textbf{정답풀이 : } 바닥을 \(x\)축, 점선을 \(y\)축으로 놓으면 광원은 \(L=(0,15)\)이다.\\
+네 정사각형의 오른쪽 위 꼭짓점은 아래에서부터
+\((2,4)\), \(\left(\dfrac{3}{2},7\right)\), \((1,9)\), \(\left(\dfrac{1}{2},10\right)\)이다.\\
+\(L\)에서 점 \((x_0,y_0)\)을 지나는 직선이 바닥과 만나는 점의 \(x\)좌표는
+\(\dfrac{15x_0}{15-y_0}\)이므로, 네 꼭짓점의 그림자는 각각
+\[
+\dfrac{30}{11},\quad \dfrac{45}{16},\quad \dfrac{5}{2},\quad \dfrac{3}{2}
+\]
+이다.\\
+이 중 가장 큰 값은 \(\dfrac{45}{16}=2.8125\)이므로
+(\(\dfrac{30}{11}=2.72\cdots\)보다 크다)
+그림자의 오른쪽 끝은 \(\dfrac{45}{16}\)이다.\\
+대칭이므로 그림자 전체의 길이는 \(2\times\dfrac{45}{16}=\dfrac{45}{8}\)이고,
+이는 기약분수이므로 분자는 \(45\)이다.
+\begin{flushright}
+  정답 $45$
+\end{flushright}
+}
+\end{problem}
+
+% 14번 [5점] — 정수 (2023년 한국주니어수학올림피아드 12번)
+\begin{problem}{}
+두 자연수 \(m\)과 \(n\)에 대하여 \(\dfrac{1}{m}+\dfrac{1}{n}=\dfrac{3}{10}\)이 성립할 때,
+가장 큰 \(m\)의 값은?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 12번 (정수)\par
+\textbf{정답풀이 : } 양변에 \(10mn\)을 곱하면 \(10n+10m=3mn\), 즉 \(3mn-10m-10n=0\)이다.\\
+양변에 \(3\)을 곱해 정리하면 \((3m-10)(3n-10)=100\)이다.\\
+\(3m-10\)은 \(3\)으로 나눈 나머지가 \(2\)인 \(100\)의 약수이므로 \(2,\ 5,\ 20,\ 50\) 중 하나이다.\\
+\(m\)이 가장 크려면 \(3m-10=50\)이어야 하고, 이때 \(m=20\), \(3n-10=2\)에서 \(n=4\)이다.\\
+검산: \(\dfrac{1}{20}+\dfrac{1}{4}=\dfrac{1+5}{20}=\dfrac{3}{10}\)이다. 따라서 가장 큰 \(m\)은 \(20\)이다.
+\begin{flushright}
+  정답 $20$
+\end{flushright}
+}
+\end{problem}
+
+% 15번 [5점] — 기하 (2022년 한국주니어수학올림피아드 13번)
+\begin{problem}{}
+다음 그림에서 정사각형 \(ABCD\) 위의 점 \(E\), \(F\)에 대하여
+\(\angle BAE=10^\circ\), \(\angle AFD=55^\circ\)이다. 이때 \(\angle FEC\)는 몇 도(\(^\circ\))인가?
+
+\par\centering
+\begin{tikzpicture}[scale=0.9, line width=0.5pt]
+  \draw (0,0) rectangle (4,4);
+  \draw (0,4) -- (0.71,0) -- (4,1.2) -- cycle;
+  \node[above left] at (0,4) {$A$};
+  \node[above right] at (4,4) {$D$};
+  \node[below left] at (0,0) {$B$};
+  \node[below right] at (4,0) {$C$};
+  \node[below] at (0.71,0) {$E$};
+  \node[right] at (4,1.2) {$F$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 13번 (기하)\par
+\textbf{정답풀이 : } \(\angle DAF=90^\circ-55^\circ=35^\circ\)이므로
+\(\angle EAF=90^\circ-10^\circ-35^\circ=45^\circ=\angle BAE+\angle DAF\)이다.\\
+\(\overline{AB}=\overline{AD}\)이므로 \(\triangle ABE\)를 \(AE\)를 접는 선으로,
+\(\triangle ADF\)를 \(AF\)를 접는 선으로 안쪽으로 접으면,
+\(\angle EAG=10^\circ\), \(\angle FAG=35^\circ\)가 되어 \(B\)와 \(D\)는 같은 점 \(G\)로 옮겨진다.\\
+이때 \(\angle AGE=\angle ABE=90^\circ\), \(\angle AGF=\angle ADF=90^\circ\)이므로
+\(E\), \(G\), \(F\)는 한 직선 위에 있다. 즉 \(G\)는 선분 \(EF\) 위의 점이다.\\
+따라서 \(\angle AEF=\angle AEB=90^\circ-10^\circ=80^\circ\)이고,
+\(E\)에서 \(\angle BEA+\angle AEF+\angle FEC=180^\circ\)이므로\\
+\(\angle FEC=180^\circ-80^\circ-80^\circ=20^\circ\)이다.
+\begin{flushright}
+  정답 $20$
+\end{flushright}
+}
+\end{problem}
+
+% 16번 [6점] — 기하 (2022년 한국주니어수학올림피아드 14번)
+\begin{problem}{}
+다음 그림에서 \(\overline{AB}=\overline{AD}=\overline{AC}\)이고, \(\angle BAD\)는 \(\angle DAC\)의
+세 배이며, \(\angle ACB\)는 \(\angle BCD\)의 두 배이다. 이때 \(\angle BAD\)는 몇 도(\(^\circ\))인가?
+
+\par\centering
+\begin{tikzpicture}[scale=1.0, line width=0.5pt]
+  \draw (0,2.85) -- (-1.76,0.42) -- (1.76,0.42) -- cycle;
+  \draw (0,2.85) -- (0.93,0) -- (1.76,0.42);
+  \node[above] at (0,2.85) {$A$};
+  \node[left] at (-1.76,0.42) {$B$};
+  \node[right] at (1.76,0.42) {$C$};
+  \node[below] at (0.93,0) {$D$};
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$54$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 14번 (기하)\par
+\textbf{정답풀이 : } \(\angle DAC=\alpha\)라 하면 \(\angle BAD=3\alpha\), \(\angle BAC=4\alpha\)이다.\\
+\(\overline{AB}=\overline{AD}=\overline{AC}\)이므로 세 점 \(B\), \(D\), \(C\)는
+\(A\)를 중심으로 하는 한 원 위에 있다.\\
+이 원에서 호 \(BD\)에 대한 중심각이 \(\angle BAD=3\alpha\)이므로,
+원 위의 점 \(C\)에서 본 원주각은 \(\angle BCD=\dfrac{3\alpha}{2}\)이다.\\
+한편 \(\triangle ABC\)는 \(\overline{AB}=\overline{AC}\)인 이등변삼각형이므로
+\(\angle ACB=\dfrac{180^\circ-4\alpha}{2}=90^\circ-2\alpha\)이다.\\
+조건 \(\angle ACB=2\angle BCD\)에서 \(90^\circ-2\alpha=3\alpha\), 즉 \(\alpha=18^\circ\)이다.\\
+따라서 \(\angle BAD=3\times18^\circ=54^\circ\)이다.
+\begin{flushright}
+  정답 $54$
+\end{flushright}
+}
+\end{problem}
+
+% 17번 [6점] — 기하 (2023년 한국주니어수학올림피아드 14번)
+\begin{problem}{}
+그림과 같이 서로 다른 크기의 두 정사각형이 겹쳐져 있다.
+두 정사각형의 중심은 일치하며, 색칠된 삼각형은 넓이가 각각 \(8\)과 \(1\)인
+이등변삼각형이다. 작은 정사각형의 넓이는 얼마인가?
+
+\par\centering
+\begin{tikzpicture}[x=0.33cm, y=0.33cm, line width=0.55pt]
+  \fill[gray!45] (5,5) -- (1,5) -- (5,1) -- cycle;
+  \fill[gray!45] (6,0) -- (5,1) -- (5,-1) -- cycle;
+  \draw (-5,-5) rectangle (5,5);
+  \draw (6,0) -- (0,6) -- (-6,0) -- (0,-6) -- cycle;
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$72$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 14번 (기하)\par
+\textbf{정답풀이 : } 큰 정사각형의 한 변을 \(a\), 중심에서 작은(기울어진) 정사각형의 꼭짓점까지의
+거리를 \(d\)라 하자.\\
+큰 정사각형의 꼭짓점 부분에서 작은 정사각형의 변에 의해 잘리는 삼각형은
+두 다리의 길이가 \(a-d\)인 직각이등변삼각형이므로 넓이는 \(\dfrac{1}{2}(a-d)^2=8\),
+즉 \(a-d=4\)이다.\\
+작은 정사각형의 꼭짓점이 큰 정사각형 밖으로 나온 삼각형은 꼭지각이 \(90^\circ\)인
+직각이등변삼각형으로, 높이가 \(d-\dfrac{a}{2}\), 밑변이 \(2\left(d-\dfrac{a}{2}\right)\)이므로
+넓이는 \(\left(d-\dfrac{a}{2}\right)^2=1\), 즉 \(d-\dfrac{a}{2}=1\)이다.\\
+두 식을 더하면 \(\dfrac{a}{2}=5\)이므로 \(a=10\), \(d=6\)이다.\\
+작은 정사각형은 대각선의 길이가 \(2d=12\)이므로 넓이는 \(\dfrac{12^2}{2}=72\)이다.\\
+(한 변이 \(6\sqrt2\approx8.49<10\)이므로 실제로 작은 정사각형이다.)
+\begin{flushright}
+  정답 $72$
+\end{flushright}
+}
+\end{problem}
+
+% 18번 [6점] — 조합 (2025년 한국주니어수학올림피아드 17번)
+\begin{problem}{}
+바둑 선수 \(A\), \(B\), \(C\)가 다음 규칙에 따라 반복하여 대결한다.
+\begin{conditionbox}
+\(\bullet\) 첫 경기에서 \(A\)와 \(B\)가 대결한다.\\
+\(\bullet\) 대결에서 패한 선수는 한 번 쉬고 이어지는 경기에서는 남은 두 선수가 대결한다.\\
+\(\bullet\) 한 선수가 누적하여 \(3\)패 하면 탈락한다.\\
+\(\bullet\) 탈락한 선수가 생기면 남은 선수끼리 계속하여 대결한다.\\
+\(\bullet\) 무승부는 없다.
+\end{conditionbox}
+이러한 규칙에 따라 대결하여 얻은 각 선수의 전적은 \(A\)가 \(a\)승 \(3\)패, \(B\)가 \(b\)승 \(3\)패,
+\(C\)가 \(5\)승 \(c\)패였다. 이러한 결과가 나올 수 있는 순서쌍 \((a,b,c)\)는 모두 몇 가지인가?
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$6$}
+\Solution{%
+\textbf{출처 : } 2025년 한국주니어수학올림피아드(KJMO) 17번 (조합)\par
+\textbf{정답풀이 : } 전체 경기 수는 총 승수와도 같고 총 패수와도 같으므로 \(a+b+5=3+3+c\), 즉 \(a+b=c+1\)이다.
+또 \(C\)는 탈락하지 않았으므로 \(c\le2\)이다.\\
+\(A\)--\(B\)전의 수를 세어 보자. 첫 경기가 \(A\)--\(B\)전이고, 세 명이 모두 남아 있는 동안
+\(A\)--\(B\)전이 또 벌어지는 것은 \(C\)가 직전 경기에서 져서 쉬는 경우뿐이다.
+따라서 (\(A\)--\(B\)전의 수) \(=1+c_1\) (\(c_1\): 세 명일 때 \(C\)의 패수)이고,
+한 명이 탈락한 뒤에는 \(A\)--\(B\)전이 없다.\\
+\(A\)와 \(B\)의 승리는 \(A\)--\(B\)전에서 얻거나 \(C\)를 이겨서 얻으므로
+\(a+b=(1+c_1)+c\)이다. \(a+b=c+1\)과 비교하면 \(c_1=0\),
+즉 \(C\)는 세 명이 있는 동안 한 번도 지지 않는다.\\
+그러면 진행이 완전히 결정된다. 첫 경기의 패자를 \(Y\), 승자를 \(X\)라 하면
+\(2\)경기부터 \(C\)가 \(X\), \(Y\)를 번갈아 이기고, \(Y\)는 \(1,3,5\)경기에서 져서
+\(0\)승 \(3\)패로 탈락하며 이때 \(X\)는 \(1\)승 \(2\)패, \(C\)는 \(4\)승 \(0\)패다.\\
+이후 \(X\)와 \(C\)만 대결하는데 \(X\)가 \(3\)패가 되는 순간 끝나므로,
+\(X\)는 그 전에 \(C\)를 \(c\)번(\(c=0,1,2\)) 이길 수 있고 마지막 경기는 \(C\)가 이긴다.
+최종 전적은 \(Y\): \(0\)승 \(3\)패, \(X\): \((c+1)\)승 \(3\)패, \(C\): \(5\)승 \(c\)패이다.\\
+따라서 \((a,b,c)\)는 \((c+1,0,c)\) 또는 \((0,c+1,c)\) (\(c=0,1,2\))의 \(6\)가지이다.
+\begin{flushright}
+  정답 $6$
+\end{flushright}
+}
+\end{problem}
+
+% 19번 [6점] — 조합 (2022년 한국주니어수학올림피아드 18번)
+\begin{problem}{}
+아래의 왼쪽 그림은 꼭짓점이 \(A,B,C,D,E,F,G,H\)인 직육면체를 나타낸 것이며,
+내부의 점 \(O\)에서 두 선분 \(AG\)와 \(CE\)가 만난다.
+오른쪽 그림은 직육면체의 여덟 개의 꼭짓점과 함께, \(O\)와 각 꼭짓점을 잇는 선분의 중점
+여덟 개를 나타낸 것이다. 오른쪽 그림의 16개의 점 중에서 4개를 꼭짓점으로 하는
+직사각형의 개수는?
+
+\par\centering
+\begin{tikzpicture}[scale=0.75, line width=0.5pt]
+  % 왼쪽: 직육면체
+  \draw (0,0) -- (3,0) -- (3,2.2) -- (0,2.2) -- cycle;
+  \draw (3,0) -- (4.2,0.7) -- (4.2,2.9) -- (3,2.2);
+  \draw (0,2.2) -- (1.2,2.9) -- (4.2,2.9);
+  \draw[densely dashed] (0,0) -- (1.2,0.7) -- (4.2,0.7);
+  \draw[densely dashed] (1.2,0.7) -- (1.2,2.9);
+  \draw[densely dotted] (0,2.2) -- (4.2,0.7);
+  \draw[densely dotted] (4.2,2.9) -- (0,0);
+  \fill (2.1,1.45) circle[radius=0.05];
+  \node[above left] at (0,2.2) {$A$};
+  \node[above left] at (1.3,2.82) {$B$};
+  \node[above right] at (4.2,2.9) {$C$};
+  \node[above left] at (3,2.2) {$D$};
+  \node[below left] at (0,0) {$E$};
+  \node[below] at (1.35,0.62) {$F$};
+  \node[right] at (4.2,0.7) {$G$};
+  \node[below] at (3,0) {$H$};
+  \node[below right] at (2.15,1.45) {$O$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[scale=0.75, line width=0.5pt]
+  % 오른쪽: 꼭짓점 8개 + 중점 8개
+  \draw[gray!60] (0,0) -- (3,0) -- (3,2.2) -- (0,2.2) -- cycle;
+  \draw[gray!60] (3,0) -- (4.2,0.7) -- (4.2,2.9) -- (3,2.2);
+  \draw[gray!60] (0,2.2) -- (1.2,2.9) -- (4.2,2.9);
+  \draw[gray!60, densely dashed] (0,0) -- (1.2,0.7) -- (4.2,0.7);
+  \draw[gray!60, densely dashed] (1.2,0.7) -- (1.2,2.9);
+  \draw[densely dotted] (0,2.2) -- (4.2,0.7);
+  \draw[densely dotted] (4.2,2.9) -- (0,0);
+  \draw[densely dotted] (1.2,2.9) -- (3,0);
+  \draw[densely dotted] (3,2.2) -- (1.2,0.7);
+  \foreach \p in {(0,0),(3,0),(4.2,0.7),(1.2,0.7),(0,2.2),(3,2.2),(4.2,2.9),(1.2,2.9)}{
+    \fill \p circle[radius=0.07];
+  }
+  \foreach \p in {(1.05,0.725),(2.55,0.725),(3.15,1.075),(1.65,1.075),(1.05,1.825),(2.55,1.825),(3.15,2.175),(1.65,2.175)}{
+    \fill \p circle[radius=0.07];
+  }
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$24$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 18번 (조합)\par
+\textbf{정답풀이 : } \(AG\)와 \(CE\)는 직육면체의 대각선이므로 \(O\)는 직육면체의 중심이다.
+\(O\)를 원점으로 잡으면 바깥 꼭짓점 8개는 \((\pm p,\pm q,\pm r)\),
+중점 8개는 \(\left(\pm\dfrac{p}{2},\pm\dfrac{q}{2},\pm\dfrac{r}{2}\right)\) 꼴이다.\\
+직사각형의 두 대각선은 중점이 일치하고 길이가 같다.
+두 점을 잇는 선분의 중점의 \(x\)좌표는, 두 점이 모두 바깥 점이면 \(-p,0,p\) 중 하나,
+모두 중점이면 \(-\dfrac{p}{2},0,\dfrac{p}{2}\) 중 하나,
+하나씩 섞이면 \(\pm\dfrac{p}{4},\pm\dfrac{3p}{4}\) 중 하나이다.\\
+섞인 쌍의 중점은 \(0\)이 될 수 없으므로 다른 종류의 쌍과 중점이 일치할 수 없고,
+섞인 쌍 두 개의 중점이 일치하려면 좌표별 부호가 모두 같아져 같은 두 점이 되어 모순이다.
+또 바깥 쌍과 중점 쌍의 중점이 일치하면 둘 다 원점을 지나는데,
+이때 대각선의 길이가 \(2:1\)로 달라 직사각형이 될 수 없다.\\
+따라서 직사각형의 네 꼭짓점은 모두 바깥 점이거나 모두 중점이다.\\
+바깥 8개 점(직육면체의 꼭짓점)이 만드는 직사각형은 면 \(6\)개와,
+평행한 두 모서리 중 마주 보는 쌍이 만드는 대각 직사각형이 방향마다 \(2\)개씩 \(6\)개로
+모두 \(12\)개이다. 중점 8개도 절반 크기의 직육면체의 꼭짓점이므로 마찬가지로 \(12\)개이다.\\
+따라서 직사각형은 모두 \(12+12=24\)개이다.
+\begin{flushright}
+  정답 $24$
+\end{flushright}
+}
+\end{problem}
+
+% 20번 [6점] — 조합 (2023년 한국주니어수학올림피아드 18번)
+\begin{problem}{}
+네 팀이 모여 각 팀은 다른 세 팀과 한 번씩 경기를 하였다. 이때, 경기에서 이기면
+승점 \(3\)점, 비기면 승점 \(1\)점을 얻고, 패하면 승점이 없다. 네 팀의 경기 결과,
+각 팀의 최종 승점은 모두 홀수이고 서로 달랐다. 최종 승점이 가장 낮은 팀을
+\(A\)라고 할 때, \(A\)팀에게 승리한 팀들의 최종 승점의 합을 구하시오.
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$10$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 18번 (조합)\par
+\textbf{정답풀이 : } 세 경기에서 얻을 수 있는 홀수 승점은 \(1,3,5,7,9\)이다.\\
+전체 여섯 경기에서 승부가 나면 \(3\)점, 비기면 \(2\)점이 배분되므로 승점 총합은
+\(18-(\text{무승부 수})\)이다.\\
+서로 다른 네 홀수의 합이 될 수 있는 값은 \(1+3+5+7=16\) 또는 \(1+3+5+9=18\)인데,
+\(18\)이려면 무승부가 없어야 하고 그러면 모든 승점이 \(3\)의 배수가 되어 \(1\)점이나
+\(5\)점이 나올 수 없다. 따라서 네 팀의 승점은 \(1,3,5,7\)이고 무승부는 두 번이다.\\
+승점 구성은 \(7=3+3+1\)(2승 1무), \(5=3+1+1\)(1승 2무), \(3=3+0+0\)(1승 2패),
+\(1=1+0+0\)(1무 2패)뿐이다. (\(3=1+1+1\)은 무승부가 세 번 필요해 불가능하다.)\\
+무승부에 참여한 횟수는 \(7\)점 팀 한 번, \(5\)점 팀 두 번, \(1\)점 팀 한 번이므로
+두 무승부는 \(5\)점 팀--\(7\)점 팀, \(5\)점 팀--\(1\)점 팀의 경기이다.\\
+따라서 \(A\)(\(1\)점 팀)는 \(5\)점 팀과 비기고 \(7\)점 팀과 \(3\)점 팀에게 졌다.\\
+\(A\)에게 승리한 팀들의 승점 합은 \(7+3=10\)이다.
+\begin{flushright}
+  정답 $10$
+\end{flushright}
+}
+\end{problem}
+
+% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{3.5pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    배점 & 4 & 4 & 4 & 4 & 4 & 5 & 5 & 5 & 5 & 5 \\ \hline
+    정답 & $3$ & $16$ & $148$ & $239$ & $58$ & $728$ & $8$ & $512$ & $267$ & $2$ \\ \hline\hline
+    문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\ \hline
+    배점 & 5 & 5 & 5 & 5 & 5 & 6 & 6 & 6 & 6 & 6 \\ \hline
+    정답 & $450$ & $9$ & $45$ & $20$ & $20$ & $54$ & $72$ & $6$ & $24$ & $10$ \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions

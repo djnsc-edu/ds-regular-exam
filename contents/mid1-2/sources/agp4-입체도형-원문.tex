@@ -1,0 +1,669 @@
+% ========================================================================
+%  contents/mid1-2/sources/agp4-입체도형-원문.tex
+%  「에이급수학 중등 수학 1-하 · IV. 입체도형」 원문 문항 — 12문항
+%
+%  ※ 출판사 이용 허락에 따라 원문 문항을 그대로 옮긴 것이다.
+%     출처(책 쪽수·단계·번호)는 problem 첫 인자에 명기했고,
+%     시험지에는 인쇄되지 않고 해설지의 「출처 : 」 줄로만 나온다.
+%  ※ 해설편이 없으므로 정답과 풀이는 직접 풀어서 작성했다.
+%  ※ 정답은 순수한 수 — $k\pi$ 꼴은 $k$를 답으로 한다.
+% ========================================================================
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 133쪽 B단계 01번 (1)> (표준)}
+겉넓이가 $144\pi\,\mathrm{cm}^2$인 구의 부피는 $k\pi\,\mathrm{cm}^3$이다.
+$k$의 값을 구하여라.
+\vfill
+\answerline
+\Answer{$288$}
+\Solution{%
+\textbf{출제의도 : } 구의 겉넓이로부터 반지름을 구해 부피로 이을 수 있는가?\par
+\textbf{정답풀이 : } 반지름을 $r$라 하면 $4\pi r^2=144\pi$에서 $r^2=36$, $r=6$이다.
+$$\frac{4}{3}\pi r^3=\frac{4}{3}\pi\times6^3=\frac{4}{3}\pi\times216=288\pi$$
+따라서 $k=288$.\par
+\begin{flushright}정답 $288$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 133쪽 B단계 01번 (2)> (기본)}
+겉넓이가 $96\,\mathrm{cm}^2$인 정육면체의 한 모서리의 길이는 몇 cm인지 구하여라.
+\vfill
+\answerline
+\Answer{$4$}
+\Solution{%
+\textbf{출제의도 : } 정육면체의 겉넓이 공식을 역으로 쓸 수 있는가?\par
+\textbf{정답풀이 : } 한 모서리의 길이를 $a$라 하면 정육면체는 한 변이 $a$인 정사각형
+$6$개로 둘러싸여 있으므로
+$$6a^2=96,\qquad a^2=16,\qquad a=4\ (\mathrm{cm})$$\par
+\begin{flushright}정답 $4$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 133쪽 B단계 01번 (3)> (기본)}
+한 면의 넓이가 $8\,\mathrm{cm}^2$인 정팔면체의 겉넓이는 몇 $\mathrm{cm}^2$인지 구하여라.
+\vfill
+\answerline
+\Answer{$64$}
+\Solution{%
+\textbf{출제의도 : } 정다면체의 면의 개수를 알고 있는가?\par
+\textbf{정답풀이 : } 정팔면체는 합동인 정삼각형 $8$개로 둘러싸여 있으므로
+$$8\times8=64\ (\mathrm{cm}^2)$$\par
+\begin{flushright}정답 $64$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 133쪽 B단계 01번 (4)> (표준)}
+부피가 $96\pi\,\mathrm{cm}^3$이고 밑면의 지름의 길이가 $8\,$cm인 원기둥의 높이는
+몇 cm인지 구하여라.
+\vfill
+\answerline
+\Answer{$6$}
+\Solution{%
+\textbf{출제의도 : } 지름과 반지름을 구별해 원기둥의 부피 공식을 쓸 수 있는가?\par
+\textbf{정답풀이 : } 밑면의 지름이 $8$이므로 반지름은 $4$이다.
+높이를 $h$라 하면
+$$\pi\times4^2\times h=16\pi h=96\pi,\qquad h=6\ (\mathrm{cm})$$\par
+\begin{flushright}정답 $6$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 133쪽 B단계 02번> (표준)}
+다음 그림은 원뿔의 전개도이다. 이 원뿔의 겉넓이는 $k\pi\,\mathrm{cm}^2$이다.
+$k$의 값을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.16]
+  \draw (0,0) circle (9);
+  \filldraw (0,0) circle (0.25);
+  \draw[dashed] (0,0) -- (-9,0);
+  \node at (-5.0,1.6) {\scriptsize $9\,$cm};
+  \begin{scope}[shift={(23,3)}]
+    \draw (0,0) -- (15,0) arc (0:216:15) -- cycle;
+    \draw[dashed] (0,0) -- (15,0);
+    \node at (8,2.0) {\scriptsize $15\,$cm};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$216$}
+\Solution{%
+\textbf{출제의도 : } 원뿔의 전개도에서 밑넓이와 옆넓이를 구할 수 있는가?\par
+\textbf{정답풀이 : } 밑면의 반지름 $r=9$, 모선의 길이 $l=15$이다.
+$$(\text{밑넓이})=\pi r^2=81\pi,\qquad (\text{옆넓이})=\pi r l=\pi\times9\times15=135\pi$$
+따라서 겉넓이는 $81\pi+135\pi=216\pi$이고 $k=216$.\par
+\begin{flushright}정답 $216$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 133쪽 B단계 03번> (표준)}
+다음은 어떤 입체도형을 앞, 뒤와 옆에서 본 모양이다.
+이 입체도형의 부피는 $k\pi\,\mathrm{cm}^3$이다. $k$의 값을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.13]
+  \draw (0,0) rectangle (24,16);
+  \node[below] at (12,-1.2) {\scriptsize 앞, 뒤};
+  \node[below] at (12,-4.4) {\scriptsize $24\,$cm};
+  \draw (34,8) circle (8);
+  \node[below] at (34,-1.2) {\scriptsize 옆};
+  \draw[dashed] (25,0) -- (29,0); \draw[dashed] (25,16) -- (29,16);
+  \node[right] at (26.5,8) {\scriptsize $16\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$1536$}
+\Solution{%
+\textbf{출제의도 : } 세 방향에서 본 모양으로 입체도형을 알아낼 수 있는가?\par
+\textbf{정답풀이 : } 옆에서 본 모양이 원이고 앞·뒤에서 본 모양이 직사각형이므로
+이 입체도형은 눕혀 놓은 원기둥이다.
+밑면인 원의 지름이 $16$이므로 반지름은 $8$이고, 원기둥의 높이(길이)는 $24$이다.
+$$\pi\times8^2\times24=64\pi\times24=1536\pi$$
+따라서 $k=1536$.\par
+\begin{flushright}정답 $1536$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 134쪽 B단계 04번> (표준)}
+반지름의 길이가 $6\,$cm인 구의 $\dfrac{1}{4}$을 잘라낸 입체도형의 겉넓이는
+$k\pi\,\mathrm{cm}^2$이다. $k$의 값을 구하여라.
+\vfill
+\answerline
+\Answer{$144$}
+\Solution{%
+\textbf{출제의도 : } 잘라낸 자리에 새로 생기는 평면까지 빠뜨리지 않고 셀 수 있는가?\par
+\textbf{정답풀이 : } 구의 겉넓이는 $4\pi\times6^2=144\pi$이고,
+$\dfrac{1}{4}$을 잘라내면 구면은 $\dfrac{3}{4}$만 남으므로
+$$144\pi\times\frac{3}{4}=108\pi$$
+잘라낸 자리에는 반지름이 $6$인 반원 모양의 단면이 $2$개 새로 생기므로
+$$\left(\frac{1}{2}\pi\times6^2\right)\times2=18\pi\times2=36\pi$$
+따라서 겉넓이는 $108\pi+36\pi=144\pi$이고 $k=144$.\par
+\begin{flushright}정답 $144$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 134쪽 B단계 05번> (발전)}
+다음 그림은 한 모서리의 길이가 $4\,$cm인 정육면체를 세 꼭짓점
+$\mathrm{A}$, $\mathrm{C}$, $\mathrm{F}$를 지나는 평면으로 자른 것이다.
+잘라낸 삼각뿔 $\mathrm{B}$--$\mathrm{AFC}$의 부피는 몇 $\mathrm{cm}^3$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  \coordinate (E) at (0,0); \coordinate (F) at (4,0);
+  \coordinate (G) at (5.6,1.4); \coordinate (H) at (1.6,1.4);
+  \coordinate (A) at (0,4); \coordinate (B) at (4,4);
+  \coordinate (C) at (5.6,5.4); \coordinate (D) at (1.6,5.4);
+  \draw (E) -- (F) -- (B) -- (A) -- cycle;
+  \draw (F) -- (G) -- (C) -- (B);
+  \draw (A) -- (D) -- (C);
+  \draw[dashed] (E) -- (H); \draw[dashed] (H) -- (G); \draw[dashed] (H) -- (D);
+  \draw (A) -- (C); \draw (A) -- (F); \draw (C) -- (F);
+  \node[below left] at (E) {$\mathrm{E}$}; \node[below] at (F) {$\mathrm{F}$};
+  \node[right] at (G) {$\mathrm{G}$}; \node[below right] at (H) {$\mathrm{H}$};
+  \node[left] at (A) {$\mathrm{A}$}; \node[below right] at (B) {$\mathrm{B}$};
+  \node[right] at (C) {$\mathrm{C}$}; \node[above] at (D) {$\mathrm{D}$};
+  \node[left] at (0,2) {\scriptsize $4\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$\frac{32}{3}$}
+\Solution{%
+\textbf{출제의도 : } 세 모서리가 서로 수직인 삼각뿔의 부피를 구할 수 있는가?\par
+\textbf{정답풀이 : } 꼭짓점 $\mathrm{B}$에서 나오는 세 모서리
+$\overline{\mathrm{BA}}$, $\overline{\mathrm{BC}}$, $\overline{\mathrm{BF}}$는 서로 수직이고
+길이가 모두 $4\,$cm이다.\\
+$\triangle\mathrm{ABC}$를 밑면으로 보면 넓이는
+$\dfrac{1}{2}\times4\times4=8$이고 높이는 $\overline{\mathrm{BF}}=4$이므로
+$$\frac{1}{3}\times8\times4=\frac{32}{3}\ (\mathrm{cm}^3)$$\par
+\begin{flushright}정답 $\frac{32}{3}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 134쪽 B단계 06번> (기본)}
+밑면의 반지름의 길이가 $3\,$cm, 모선의 길이가 $5\,$cm인 원뿔의 겉넓이는
+$k\pi\,\mathrm{cm}^2$이다. $k$의 값을 구하여라.
+\vfill
+\answerline
+\Answer{$24$}
+\Solution{%
+\textbf{출제의도 : } 원뿔의 겉넓이 공식을 쓸 수 있는가?\par
+\textbf{정답풀이 : }
+$$(\text{밑넓이})=\pi\times3^2=9\pi,\qquad (\text{옆넓이})=\pi\times3\times5=15\pi$$
+따라서 겉넓이는 $9\pi+15\pi=24\pi$이고 $k=24$.\par
+\begin{flushright}정답 $24$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 135쪽 B단계 07번> (표준)}
+다음 그림과 같은 전개도를 갖는 입체도형의 겉넓이는 몇 $\mathrm{cm}^2$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.28]
+  \draw[dashed] (-4,-4) rectangle (4,4);
+  \draw (-4,4) -- (0,14) -- (4,4);
+  \draw (4,4) -- (14,0) -- (4,-4);
+  \draw (4,-4) -- (0,-14) -- (-4,-4);
+  \draw (-4,-4) -- (-14,0) -- (-4,4);
+  \draw (0,4) -- (0,14);
+  \draw (0,4.0) -- (1.0,4.0) -- (1.0,5.0);
+  \node[right] at (0.4,9) {\scriptsize $10\,$cm};
+  \node at (0,1.6) {\scriptsize $8\,$cm};
+  \node at (0,-1.0) {\scriptsize $8\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$224$}
+\Solution{%
+\textbf{출제의도 : } 전개도에서 밑면과 옆면을 구분해 넓이를 더할 수 있는가?\par
+\textbf{정답풀이 : } 이 전개도를 접으면 밑면이 한 변의 길이가 $8\,$cm인 정사각형이고
+옆면이 합동인 이등변삼각형 $4$개인 사각뿔이 된다.
+옆면 삼각형의 밑변은 $8$, 높이는 $10$이므로
+$$(\text{밑넓이})=8\times8=64,\qquad
+(\text{옆넓이})=\left(\frac{1}{2}\times8\times10\right)\times4=40\times4=160$$
+따라서 겉넓이는 $64+160=224\ (\mathrm{cm}^2)$.\par
+\begin{flushright}정답 $224$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 135쪽 B단계 08번> (발전)}
+다음 그림의 사각형 $\mathrm{ABCD}$를 $\overline{\mathrm{AD}}$를 회전축으로 하여
+$1$회전시켜 생긴 회전체의 부피는 $k\pi\,\mathrm{cm}^3$이다. $k$의 값을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \coordinate (D) at (9,0); \coordinate (C) at (0,0);
+  \coordinate (B) at (0,5); \coordinate (A) at (9,8);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (0,0.9) -- (0.9,0.9) -- (0.9,0);
+  \draw (9,0.9) -- (8.1,0.9) -- (8.1,0);
+  \node[above right] at (A) {$\mathrm{A}$}; \node[above left] at (B) {$\mathrm{B}$};
+  \node[below left] at (C) {$\mathrm{C}$}; \node[below right] at (D) {$\mathrm{D}$};
+  \node[left] at (0,2.6) {\scriptsize $5\,$cm};
+  \node[right] at (9,4) {\scriptsize $8\,$cm};
+  \node[below] at (4.5,-0.4) {\scriptsize $9\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$486$}
+\Solution{%
+\textbf{출제의도 : } 회전체를 원기둥과 원뿔로 나누어 부피를 구할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AD}}$를 축으로 회전하면
+아래쪽은 반지름이 $9$, 높이가 $5$인 원기둥이 되고,
+위쪽은 밑면의 반지름이 $9$, 높이가 $8-5=3$인 원뿔이 된다.
+$$(\text{원기둥})=\pi\times9^2\times5=405\pi,\qquad
+(\text{원뿔})=\frac{1}{3}\pi\times9^2\times3=81\pi$$
+따라서 부피는 $405\pi+81\pi=486\pi$이고 $k=486$.\par
+\begin{flushright}정답 $486$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 135쪽 B단계 09번> (표준)}
+다음 그림과 같은 오각형을 밑면으로 하는 오각기둥의 높이가 $5\,$cm일 때,
+이 오각기둥의 부피는 몇 $\mathrm{cm}^3$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.30]
+  \coordinate (P1) at (1.5,8); \coordinate (P2) at (10.5,8);
+  \coordinate (P3) at (12,0); \coordinate (P4) at (6,-3); \coordinate (P5) at (0,0);
+  \draw (P1) -- (P2) -- (P3) -- (P4) -- (P5) -- cycle;
+  \draw[dashed] (P5) -- (P3);
+  \draw[dashed] (3,8) -- (3,0);
+  \draw (3,0.9) -- (3.9,0.9) -- (3.9,0);
+  \draw[dashed] (6,0) -- (6,-3);
+  \draw (6,-0.9) -- (6.9,-0.9) -- (6.9,0);
+  \node[above] at (6,8.2) {\scriptsize $9\,$cm};
+  \node[left] at (2.8,4) {\scriptsize $8\,$cm};
+  \node[above right] at (6.2,0.2) {\scriptsize $12\,$cm};
+  \node[right] at (6.4,-1.8) {\scriptsize $3\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$510$}
+\Solution{%
+\textbf{출제의도 : } 밑면을 사다리꼴과 삼각형으로 나누어 넓이를 구할 수 있는가?\par
+\textbf{정답풀이 : } 밑면인 오각형을 윗부분의 사다리꼴과 아랫부분의 삼각형으로 나눈다.
+$$(\text{사다리꼴})=\frac{1}{2}\times(9+12)\times8=84,\qquad
+(\text{삼각형})=\frac{1}{2}\times12\times3=18$$
+밑넓이는 $84+18=102\,(\mathrm{cm}^2)$이므로
+$$(\text{부피})=102\times5=510\ (\mathrm{cm}^3)$$\par
+\begin{flushright}정답 $510$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 136쪽 B단계 10번> (발전)}
+다음 그림은 반구와 원뿔을 붙여 놓은 입체도형이다.
+부피가 $k\pi\,\mathrm{cm}^3$일 때, $k$의 값을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.135]
+  \draw (0,12) arc (90:270:12 and 12);
+  \draw (0,12) -- (30,0) -- (0,-12);
+  \draw[dashed] (0,0) ellipse (4 and 12);
+  \filldraw (0,0) circle (0.5);
+  \draw[dashed] (0,0) -- (-12,0); \draw[dashed] (0,0) -- (30,0);
+  \draw (0,2.2) -- (2.2,2.2) -- (2.2,0);
+  \node[left] at (-6,1.8) {\scriptsize $12\,$cm};
+  \node[below] at (15,-0.6) {\scriptsize $15\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$1872$}
+\Solution{%
+\textbf{출제의도 : } 두 입체로 나누어 각각의 부피 공식을 적용할 수 있는가?\par
+\textbf{정답풀이 : } 왼쪽은 반지름이 $12$인 반구, 오른쪽은 밑면의 반지름이 $12$이고
+높이가 $15$인 원뿔이다.
+$$(\text{반구})=\frac{1}{2}\times\frac{4}{3}\pi\times12^3=\frac{2}{3}\pi\times1728=1152\pi$$
+$$(\text{원뿔})=\frac{1}{3}\pi\times12^2\times15=\frac{1}{3}\pi\times144\times15=720\pi$$
+따라서 부피는 $1152\pi+720\pi=1872\pi$이고 $k=1872$.\par
+\begin{flushright}정답 $1872$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 136쪽 B단계 11번> (발전)}
+가로의 길이, 세로의 길이, 높이가 각각 $x$, $y$, $y$인 직육면체 $\mathrm{A}$와
+$y$, $x$, $x$인 직육면체 $\mathrm{B}$가 있다.
+두 직육면체의 부피를 각각 $V_\mathrm{A}$, $V_\mathrm{B}$라 할 때
+$V_\mathrm{A}:V_\mathrm{B}=2:1$이다.
+두 직육면체의 겉넓이를 각각 $S_\mathrm{A}$, $S_\mathrm{B}$라 할 때,
+$\dfrac{S_\mathrm{A}}{S_\mathrm{B}}$의 값을 기약분수로 나타내어라.
+\vfill
+\answerline
+\Answer{$\frac{8}{5}$}
+\Solution{%
+\textbf{출제의도 : } 부피의 비에서 두 문자의 관계를 찾아 겉넓이의 비로 옮길 수 있는가?\par
+\textbf{정답풀이 : } $V_\mathrm{A}=xy^2$, $V_\mathrm{B}=yx^2$이므로
+$$\frac{V_\mathrm{A}}{V_\mathrm{B}}=\frac{xy^2}{yx^2}=\frac{y}{x}=2,\qquad y=2x$$
+$$S_\mathrm{A}=2(xy+y^2+yx)=2(2xy+y^2)=2(4x^2+4x^2)=16x^2$$
+$$S_\mathrm{B}=2(yx+x^2+xy)=2(2xy+x^2)=2(4x^2+x^2)=10x^2$$
+따라서 $\dfrac{S_\mathrm{A}}{S_\mathrm{B}}=\dfrac{16x^2}{10x^2}=\dfrac{8}{5}$이다.
+(원문은 $S_\mathrm{A}:S_\mathrm{B}$를 구하는 문제이며 답은 $8:5$이다.)\par
+\begin{flushright}정답 $\frac{8}{5}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 136쪽 B단계 12번 (1)> (표준)}
+다음 그림과 같이 밑면이 한 변의 길이가 $4\,$cm인 정사각형이고
+높이가 $9\,$cm인 사각뿔의 부피는 몇 $\mathrm{cm}^3$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \coordinate (P) at (0,0); \coordinate (Q) at (5,1.2);
+  \coordinate (R) at (7,-0.4); \coordinate (S) at (2,-1.6);
+  \coordinate (T) at (3.5,9);
+  \draw (P) -- (Q) -- (R) -- (S) -- cycle;
+  \draw (P) -- (T) -- (R); \draw (Q) -- (T); \draw (S) -- (T);
+  \draw[dashed] (T) -- (3.5,-0.2);
+  \draw (3.5,0.6) -- (4.2,0.6) -- (4.2,-0.2);
+  \node[right] at (3.7,5) {\scriptsize $9\,$cm};
+  \node[below left] at (1,-1.0) {\scriptsize $4\,$cm};
+  \node[below right] at (5.0,-1.2) {\scriptsize $4\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$48$}
+\Solution{%
+\textbf{출제의도 : } 각뿔의 부피가 각기둥의 $\dfrac{1}{3}$임을 이용할 수 있는가?\par
+\textbf{정답풀이 : } 밑넓이는 $4\times4=16\,(\mathrm{cm}^2)$이므로
+$$\frac{1}{3}\times16\times9=48\ (\mathrm{cm}^3)$$\par
+\begin{flushright}정답 $48$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 136쪽 B단계 12번 (2)> (표준)}
+다음 그림은 밑면의 반지름의 길이가 $2\,$cm인 두 원뿔을 밑면끼리 붙여 놓은 것이다.
+위쪽 원뿔의 높이가 $6\,$cm, 아래쪽 원뿔의 높이가 $4\,$cm일 때,
+이 입체도형의 부피는 $k\pi\,\mathrm{cm}^3$이다. $k$의 값을 기약분수로 나타내어라.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \draw (-2,0) -- (0,6) -- (2,0) -- (0,-4) -- cycle;
+  \draw (0,0) ellipse (2 and 0.6);
+  \draw[dashed] (0,6) -- (0,-4);
+  \draw[dashed] (0,0) -- (-2,0);
+  \draw (0,0.7) -- (0.7,0.7) -- (0.7,0);
+  \filldraw (0,0) circle (0.09);
+  \node[right] at (0.3,3.2) {\scriptsize $6\,$cm};
+  \node[left] at (-1.1,0.5) {\scriptsize $2\,$cm};
+  \node[right] at (0.3,-2.2) {\scriptsize $4\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$\frac{40}{3}$}
+\Solution{%
+\textbf{출제의도 : } 두 원뿔로 나누어 각각의 부피를 더할 수 있는가?\par
+\textbf{정답풀이 : } 두 원뿔의 밑면은 반지름이 $2$인 같은 원이다.
+$$(\text{위쪽})=\frac{1}{3}\pi\times2^2\times6=8\pi,\qquad
+(\text{아래쪽})=\frac{1}{3}\pi\times2^2\times4=\frac{16}{3}\pi$$
+따라서 부피는
+$8\pi+\dfrac{16}{3}\pi=\dfrac{24}{3}\pi+\dfrac{16}{3}\pi=\dfrac{40}{3}\pi$이고
+$k=\dfrac{40}{3}$.\par
+\begin{flushright}정답 $\frac{40}{3}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 137쪽 B단계 13번 (1)> (기본)}
+다음 그림은 어떤 입체도형의 전개도이다.
+이 전개도로 만들어지는 입체도형의 부피는 $k\pi\,\mathrm{cm}^3$이다. $k$의 값을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \draw (0,0) rectangle (12.57,6);
+  \draw (5,7.5) circle (1.5); \draw (5,-1.5) circle (1.5);
+  \filldraw (5,7.5) circle (0.08); \filldraw (5,-1.5) circle (0.08);
+  \draw[dashed] (5,7.5) -- (6.5,7.5); \draw[dashed] (5,-1.5) -- (6.5,-1.5);
+  \node[right] at (6.6,7.5) {\scriptsize $2\,$cm};
+  \node[right] at (6.6,-1.5) {\scriptsize $2\,$cm};
+  \node[left] at (-0.3,3) {\scriptsize $6\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$24$}
+\Solution{%
+\textbf{출제의도 : } 전개도에서 밑면의 반지름과 높이를 읽어 낼 수 있는가?\par
+\textbf{정답풀이 : } 이 전개도를 접으면 밑면의 반지름이 $2\,$cm이고
+높이가 $6\,$cm인 원기둥이 된다.
+$$\pi\times2^2\times6=24\pi$$
+따라서 $k=24$.\par
+\begin{flushright}정답 $24$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 138쪽 B단계 17번> (표준)}
+다음 그림은 한 모서리의 길이가 $10\,$cm인 정육면체의 한 꼭짓점을 지나는
+평면으로 일부를 잘라낸 것이다. 잘라낸 삼각뿔의 세 모서리의 길이가 각각
+$4\,$cm, $6\,$cm, $2\,$cm일 때, 남은 입체도형의 부피는 몇 $\mathrm{cm}^3$인지 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.32]
+  \coordinate (a) at (0,0); \coordinate (b) at (10,0);
+  \coordinate (c) at (10,10); \coordinate (d) at (0,10);
+  \coordinate (a2) at (4,4); \coordinate (b2) at (14,4);
+  \coordinate (c2) at (14,14); \coordinate (d2) at (4,14);
+  \draw (a) -- (b) -- (c) -- (d) -- cycle;
+  \draw (b) -- (b2) -- (c2) -- (c);
+  \draw (d) -- (d2) -- (c2);
+  \draw[dashed] (a) -- (a2); \draw[dashed] (a2) -- (b2); \draw[dashed] (a2) -- (d2);
+  % 잘라낸 자리 (삼각형 단면)
+  \draw (2.4,10) -- (4,12.4) -- (5.2,4.8) -- cycle;
+  \node[above] at (7,14.4) {\scriptsize $10\,$cm};
+  \node[left] at (1.6,12.6) {\scriptsize $10\,$cm};
+  \node[left] at (-0.4,5) {\scriptsize $10\,$cm};
+  \node[right] at (4.2,12.0) {\scriptsize $6\,$cm};
+  \node[left] at (2.6,9.2) {\scriptsize $4\,$cm};
+  \node[below] at (5.4,4.4) {\scriptsize $2\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$992$}
+\Solution{%
+\textbf{출제의도 : } 잘라낸 삼각뿔의 부피를 구해 전체에서 뺄 수 있는가?\par
+\textbf{정답풀이 : } 정육면체의 부피는 $10^3=1000\,(\mathrm{cm}^3)$이다.\\
+잘라낸 삼각뿔은 한 꼭짓점에서 나오는 세 모서리가 서로 수직이고
+길이가 각각 $4$, $6$, $2$이므로
+$$\frac{1}{3}\times\left(\frac{1}{2}\times4\times6\right)\times2
+=\frac{1}{3}\times12\times2=8\ (\mathrm{cm}^3)$$
+따라서 남은 부피는 $1000-8=992\ (\mathrm{cm}^3)$.\par
+\begin{flushright}정답 $992$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 138쪽 B단계 18번> (발전)}
+다음 그림에서 색칠한 부분을 직선 $l$을 회전축으로 하여 $180^\circ$ 회전시켰을 때
+생기는 입체도형의 부피는 $k\pi\,\mathrm{cm}^3$이다. $k$의 값을 구하여라.
+(단, 점 $\mathrm{O}$는 두 반원의 중심이다.)
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+  \draw (0,-15) -- (0,15) node[above] {$l$};
+  \draw (0,12) arc (90:270:12);
+  \draw (0,6) arc (90:270:6);
+  \filldraw (0,0) circle (0.35);
+  \node[above right] at (0,0) {$\mathrm{O}$};
+  \draw[dashed] (0,12) -- (2.6,12); \draw[dashed] (0,6) -- (2.6,6);
+  \node[right] at (1.0,9.6) {\scriptsize $12\,$cm};
+  \node[right] at (1.0,3.4) {\scriptsize $6\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$1008$}
+\Solution{%
+\textbf{출제의도 : } 회전각이 $180^\circ$일 때 부피가 절반이 됨을 이해하고 있는가?\par
+\textbf{정답풀이 : } 색칠한 부분(반지름 $6$인 반원을 뺀 반지름 $12$인 반원)을
+$l$을 축으로 $360^\circ$ 회전시키면 반지름이 $12$인 구에서 반지름이 $6$인 구를 뺀
+입체가 된다.
+$$\frac{4}{3}\pi\times12^3-\frac{4}{3}\pi\times6^3
+=\frac{4}{3}\pi(1728-216)=\frac{4}{3}\pi\times1512=2016\pi$$
+$180^\circ$만 회전시켰으므로 부피는 그 절반인
+$$2016\pi\times\frac{1}{2}=1008\pi$$
+따라서 $k=1008$.\par
+\begin{flushright}정답 $1008$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 139쪽 B단계 19번> (표준)}
+다음 그림은 원기둥의 양 끝에 반구를 붙여 놓은 입체도형이다.
+겉넓이가 $k\pi\,\mathrm{cm}^2$일 때, $k$의 값을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.22]
+  \draw (-4,6) -- (4,6); \draw (-4,-6) -- (4,-6);
+  \draw (-4,0) arc (90:270:2.5 and 6);
+  \draw (4,0) arc (90:-90:2.5 and 6);
+  \draw[dashed] (-4,0) ellipse (2.5 and 6);
+  \draw[dashed] (4,0) ellipse (2.5 and 6);
+  \filldraw (-4,0) circle (0.2);
+  \draw[dashed] (-4,0) -- (-4,6);
+  \node[right] at (-3.6,3.4) {\scriptsize $6\,$cm};
+  \draw[<->] (-4,-8) -- (4,-8);
+  \node[below] at (0,-8) {\scriptsize $8\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$240$}
+\Solution{%
+\textbf{출제의도 : } 두 반구를 합치면 구 하나가 됨을 이용할 수 있는가?\par
+\textbf{정답풀이 : } 양 끝의 반구 두 개를 합치면 반지름이 $6$인 구 하나가 되므로
+그 겉넓이는 $4\pi\times6^2=144\pi$이다.\\
+가운데 원기둥의 옆넓이는
+$$2\pi\times6\times8=96\pi$$
+(원기둥의 두 밑면은 반구에 가려져 겉으로 드러나지 않는다.)\\
+따라서 겉넓이는 $144\pi+96\pi=240\pi$이고 $k=240$.\par
+\begin{flushright}정답 $240$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 139쪽 B단계 20번> (표준)}
+다음 평면도형을 직선 $l$을 회전축으로 하여 $1$회전시켜 생긴 회전체의 부피는
+$k\pi\,\mathrm{cm}^3$이다. $k$의 값을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.20]
+  \draw (10,-2) -- (10,22) node[above] {$l$};
+  \draw (0,0) rectangle (4,20);
+  \draw[dashed] (0,20) -- (10,20); \draw[dashed] (4,0) -- (10,0);
+  \draw[<->] (0,22.5) -- (10,22.5);
+  \node[above] at (5,22.4) {\scriptsize $10\,$cm};
+  \draw[<->] (4,-2.5) -- (10,-2.5);
+  \node[below] at (7,-2.4) {\scriptsize $6\,$cm};
+  \node[left] at (-0.4,10) {\scriptsize $20\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$1280$}
+\Solution{%
+\textbf{출제의도 : } 축에서 떨어진 직사각형의 회전체가 속 빈 원기둥임을 아는가?\par
+\textbf{정답풀이 : } 직사각형의 왼쪽 변은 축에서 $10\,$cm, 오른쪽 변은 축에서 $6\,$cm
+떨어져 있으므로, 회전시키면 바깥쪽 반지름이 $10$, 안쪽 반지름이 $6$,
+높이가 $20$인 속 빈 원기둥이 된다.
+$$\pi\times10^2\times20-\pi\times6^2\times20=20\pi(100-36)=20\pi\times64=1280\pi$$
+따라서 $k=1280$.\par
+\begin{flushright}정답 $1280$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 140쪽 B단계 22번> (표준)}
+다음 평면도형을 직선 $l$을 회전축으로 하여 $1$회전시켜 생긴 회전체의 겉넓이는
+$k\pi\,\mathrm{cm}^2$이다. $k$의 값을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+  \draw (0,-6) -- (0,8) node[above] {$l$};
+  \draw (0,6) -- (4,2);
+  \draw (4,2) arc (90:0:4);
+  \draw (0,-2) -- (0,6);
+  \draw[dashed] (0,2) -- (4,2);
+  \draw (0,1.2) -- (0.8,1.2) -- (0.8,2);
+  \node[above right] at (2.2,3.4) {\scriptsize $6\,$cm};
+  \node[above] at (2.0,2.0) {\scriptsize $4\,$cm};
+  \node[left] at (-0.3,0) {\scriptsize $4\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$56$}
+\Solution{%
+\textbf{출제의도 : } 회전체를 원뿔과 반구로 나누어 겉넓이를 구할 수 있는가?\par
+\textbf{정답풀이 : } 회전시키면 위쪽은 밑면의 반지름이 $4$, 모선의 길이가 $6$인 원뿔,
+아래쪽은 반지름이 $4$인 반구가 된다.
+두 부분이 맞닿는 원은 겉으로 드러나지 않는다.
+$$(\text{원뿔의 옆넓이})=\pi\times4\times6=24\pi,\qquad
+(\text{반구의 곡면})=\frac{1}{2}\times4\pi\times4^2=32\pi$$
+따라서 겉넓이는 $24\pi+32\pi=56\pi$이고 $k=56$.\par
+\begin{flushright}정답 $56$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 140쪽 B단계 23번> (발전)}
+밑면의 반지름의 길이가 $6\,$cm인 원뿔을 꼭짓점을 중심으로 굴렸더니
+$2\dfrac{1}{3}$바퀴를 구른 후에 제자리로 돌아왔다.
+이 원뿔의 겉넓이는 $k\pi\,\mathrm{cm}^2$이다. $k$의 값을 구하여라.
+\vfill
+\answerline
+\Answer{$120$}
+\Solution{%
+\textbf{출제의도 : } 원뿔이 구르는 횟수와 모선·반지름의 관계를 찾을 수 있는가?\par
+\textbf{정답풀이 : } 모선의 길이를 $l$이라 하면, 원뿔이 꼭짓점을 중심으로 한 바퀴 돌 때
+밑면의 둘레가 지나간 자리는 반지름이 $l$인 원이다.
+$$(\text{구른 바퀴 수})=\frac{2\pi l}{2\pi r}=\frac{l}{r}$$
+$\dfrac{l}{6}=2\dfrac{1}{3}=\dfrac{7}{3}$이므로 $l=14$이다.
+$$(\text{겉넓이})=\pi r^2+\pi r l=\pi\times36+\pi\times6\times14=36\pi+84\pi=120\pi$$
+따라서 $k=120$.\par
+\begin{flushright}정답 $120$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 140쪽 B단계 24번> (표준)}
+다음 그림과 같이 $\angle\mathrm{B}=\angle\mathrm{C}=90^\circ$인 사각형 $\mathrm{ABCD}$를
+$\overline{\mathrm{DC}}$를 회전축으로 하여 $1$회전시켜 생긴 회전체의 부피는
+$k\pi\,\mathrm{cm}^3$이다. $k$의 값을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.42]
+  \coordinate (B) at (0,0); \coordinate (C) at (5,0);
+  \coordinate (D) at (5,4); \coordinate (A) at (0,7);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (0,0.9) -- (0.9,0.9) -- (0.9,0);
+  \draw (5,0.9) -- (4.1,0.9) -- (4.1,0);
+  \node[above] at (A) {$\mathrm{A}$}; \node[below left] at (B) {$\mathrm{B}$};
+  \node[below right] at (C) {$\mathrm{C}$}; \node[right] at (D) {$\mathrm{D}$};
+  \node[left] at (-0.3,3.5) {\scriptsize $7\,$cm};
+  \node[right] at (5.2,2) {\scriptsize $4\,$cm};
+  \node[below] at (2.5,-0.5) {\scriptsize $5\,$cm};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$150$}
+\Solution{%
+\textbf{출제의도 : } 회전체를 원기둥에서 원뿔을 뺀 모양으로 볼 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{DC}}$를 축으로 회전시키면,
+$\overline{\mathrm{AB}}$가 그리는 바깥쪽은 밑면의 반지름이 $\overline{\mathrm{BC}}=5$,
+높이가 $\overline{\mathrm{AB}}=7$인 원기둥이 된다.
+여기서 $\overline{\mathrm{AD}}$보다 위쪽(축 쪽) 부분은 비어 있는데,
+그 빈 부분은 밑면의 반지름이 $5$이고 높이가 $7-4=3$인 원뿔이다.
+$$(\text{원기둥})=\pi\times5^2\times7=175\pi,\qquad
+(\text{원뿔})=\frac{1}{3}\pi\times5^2\times3=25\pi$$
+따라서 부피는 $175\pi-25\pi=150\pi$이고 $k=150$.\par
+\begin{flushright}정답 $150$\end{flushright}
+}
+\end{problem}

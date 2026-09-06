@@ -1,0 +1,609 @@
+% ======================================================================
+%  contents/midkmo/round02.tex — 영재반 정기고사 제2회
+%  (scripts/genrounds.py 자동 생성 — 직접 고치면 다음 생성 때 덮어쓰인다)
+%  문제 출처: workspace\KMO문제은행 — KJMO 13문항 + KMO 중등부 1차 7문항
+%  20문항 · 120분 · 100점 만점, 원본 대회의 앞번호 문제일수록 앞에 배치
+%  배점: 1~5번 4점 / 6~15번 5점 / 16~20번 6점
+%  분야 구성: 대수 5 · 기하 5 · 정수 5 · 조합 5
+% ======================================================================
+
+% 1번 [4점] — 정수 (2021년 한국주니어수학올림피아드 1교시 1번)
+\begin{problem}{}
+자연수 \(2022 \times 2023 \times 2024 \times 2025 \times 2026\)을 \(2021\)로 나눈 나머지는 얼마인가?
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$120$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 1번 (정수)\par
+\textbf{정답풀이 : } \(2022 = 2021 + 1\), \(2023 = 2021 + 2\), \(\ldots\), \(2026 = 2021 + 5\)이므로
+각 수를 \(2021\)로 나눈 나머지는 차례로 \(1, 2, 3, 4, 5\)이다.\\
+곱을 \(2021\)로 나눈 나머지는 각 수의 나머지의 곱을 \(2021\)로 나눈 나머지와 같으므로\\
+\(1 \times 2 \times 3 \times 4 \times 5 = 120\)\\
+이고, \(120 < 2021\)이므로 구하는 나머지는 \(120\)이다.
+\begin{flushright}
+  정답 $120$
+\end{flushright}
+}
+\end{problem}
+
+% 2번 [4점] — 정수 (2021년 한국주니어수학올림피아드 2교시 1번)
+\begin{problem}{}
+세 개의 수 \(196\), \(439\), \(952\)를 어떤 자연수 \(n\)으로 나누었더니 나머지가 모두 같았다.
+이런 조건을 만족하는 가장 큰 자연수 \(n\)은?
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$27$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 1번 (정수)\par
+\textbf{정답풀이 : } 세 수를 \(n\)으로 나눈 나머지가 같으면 두 수의 차는 \(n\)으로 나누어떨어진다.\\
+\(439 - 196 = 243 = 3^5, \qquad 952 - 439 = 513 = 3^3 \times 19\)\\
+이므로 \(n\)은 두 차의 공약수, 즉 최대공약수 \(3^3 = 27\)의 약수이다.\\
+실제로 \(n = 27\)이면 \(196 = 27 \times 7 + 7\), \(439 = 27 \times 16 + 7\), \(952 = 27 \times 35 + 7\)로
+나머지가 모두 \(7\)로 같다.\\
+따라서 가장 큰 자연수는 \(n = 27\)이다.
+\begin{flushright}
+  정답 $27$
+\end{flushright}
+}
+\end{problem}
+
+% 3번 [4점] — 대수 (2022년 한국주니어수학올림피아드 1번)
+\begin{problem}{}
+4월 2일부터 4월 5일까지 전날과 비교한 확진자의 증감 비율은 다음 표와 같다.
+
+\begin{center}
+\begin{tabular}{c|c}
+날짜 & 전날과 비교한 증감 비율 \\
+\hline
+4월 2일 & \(+10\%\) \\
+4월 3일 & \(-10\%\) \\
+4월 4일 & \(+20\%\) \\
+4월 5일 & \(-20\%\) \\
+\end{tabular}
+\end{center}
+
+예를 들어 4월 2일의 확진자는 4월 1일에 비해 \(10\%\) 늘어났으며,
+4월 3일의 확진자는 4월 2일에 비해 \(10\%\) 줄어들었다.
+4월 1일의 확진자가 2500명이었다면, 4월 5일의 확진자는 몇 명인가?
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$376$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 1번 (대수)\par
+\textbf{정답풀이 : } 날마다 확진자 수를 차례로 계산한다.\\
+4월 2일: \(2500\times1.1=2750\)명\\
+4월 3일: \(2750\times0.9=2475\)명\\
+4월 4일: \(2475\times1.2=2970\)명\\
+4월 5일: \(2970\times0.8=2376\)명\\
+따라서 4월 5일의 확진자는 \(2376\)명이다.
+답이 \(1000\) 이상이므로 답안 기입 규칙에 따라 \(1000\)으로 나눈 나머지 \(376\)을 기입한다.
+\begin{flushright}
+  정답 $376$
+\end{flushright}
+}
+\end{problem}
+
+% 4번 [4점] — 정수 (2023년 한국주니어수학올림피아드 1번)
+\begin{problem}{}
+자연수 \(a,b,c,d\)에 대하여 다음 등식이 성립할 때, 곱 \(abcd\)의 값을 구하시오.
+\[
+a+\dfrac{1}{\,b+\dfrac{1}{\,c+\dfrac{1}{d}\,}\,}=\dfrac{29}{24}
+\]
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$16$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 1번 (정수)\par
+\textbf{정답풀이 : } \(b,c,d\)가 자연수이므로 \(b+\dfrac{1}{c+\frac{1}{d}}>1\)이고, 따라서 둘째 항은 \(0\)과 \(1\) 사이의 수이다.\\
+\(\dfrac{29}{24}=1+\dfrac{5}{24}\)이므로 \(a=1\)이고 \(b+\dfrac{1}{c+\frac{1}{d}}=\dfrac{24}{5}\)이다.\\
+\(\dfrac{24}{5}=4+\dfrac{4}{5}\)이고 \(\dfrac{1}{c+\frac{1}{d}}<1\)이므로 \(b=4\), \(c+\dfrac{1}{d}=\dfrac{5}{4}\)이다.\\
+\(\dfrac{5}{4}=1+\dfrac{1}{4}\)이므로 \(c=1\), \(d=4\)이다.\\
+따라서 \(abcd=1\times4\times1\times4=16\)이다.
+\begin{flushright}
+  정답 $16$
+\end{flushright}
+}
+\end{problem}
+
+% 5번 [4점] — 대수 (2019년 제33회 KMO 중등부 1차 1번)
+\begin{problem}{}
+다음 식을 만족하는 모든 실수 \(x\)들의 합을 구하여라.
+\[
+|x-3|-2=\dfrac19x^2-\dfrac23x
+\]
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$12$}
+\Solution{%
+\textbf{출처 : } 2019년 제33회 KMO 중등부 1차 1번 (대수)\par
+\textbf{정답풀이 : } 양변에 \(9\)를 곱하면 \(9|x-3|-18=x^2-6x\)이다.\\
+\textbf{(i) \(x\ge3\)일 때:} \(9x-27-18=x^2-6x\), 즉\\
+\(x^2-15x+45=0\)\\
+근은 \(x=\dfrac{15\pm3\sqrt5}{2}\)이고 둘 다 \(3\) 이상이므로 모두 해이다. 두 근의 합은 \(15\).\\
+\textbf{(ii) \(x<3\)일 때:} \(-9x+27-18=x^2-6x\), 즉\\
+\(x^2+3x-9=0\)\\
+근은 \(x=\dfrac{-3\pm3\sqrt5}{2}\)이고 둘 다 \(3\) 미만이므로 모두 해이다. 두 근의 합은 \(-3\).\\
+따라서 모든 해의 합은 \(15+(-3)=12\)이다.
+\begin{flushright}
+  정답 $12$
+\end{flushright}
+}
+\end{problem}
+
+% 6번 [5점] — 대수 (2021년 제35회 KMO 중등부 1차 1번)
+\begin{problem}{}
+실수 \(a\), \(b\)가 다음 두 식을 모두 만족한다. \(18(a+b)^2\)의 값을 구하여라.
+\[
+5a^2+ab+8a=-2,\quad 2b^2+ab+8b+2a=-8
+\]
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$98$}
+\Solution{%
+\textbf{출처 : } 2021년 제35회 KMO 중등부 1차 1번 (대수)\par
+\textbf{정답풀이 : } 두 식을 더하면\\
+\(5a^2+2b^2+2ab+10a+8b+10=0\)\\
+\(t=a+b\)로 놓고 \(b=t-a\)를 대입하여 \(a\)에 대한 이차방정식으로 정리하면\\
+\(5a^2+2(1-t)a+2t^2+8t+10=0\)\\
+실수 \(a\)가 존재해야 하므로 판별식이 \(0\) 이상이어야 한다.\\
+\(\dfrac D4=(1-t)^2-5(2t^2+8t+10)=-9t^2-42t-49=-(3t+7)^2\ge0\)\\
+따라서 \((3t+7)^2\le0\)이 되어 \(t=-\dfrac73\)으로 강제된다.\\
+(이때 \(a=\dfrac{1-t}{5}=-\dfrac23\), \(b=-\dfrac53\)이고 원래 두 식을 모두 만족함을 확인할 수 있다.)\\
+따라서 \(18(a+b)^2=18\times\dfrac{49}{9}=98\)이다.
+\begin{flushright}
+  정답 $98$
+\end{flushright}
+}
+\end{problem}
+
+% 7번 [5점] — 대수 (2023년 제37회 KMO 중등부 1차 1번)
+\begin{problem}{}
+부등식 \(2x^2-6x+4\le3x\)를 만족하는 모든 정수 \(x\)의 합을 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$10$}
+\Solution{%
+\textbf{출처 : } 2023년 제37회 KMO 중등부 1차 1번 (대수)\par
+\textbf{정답풀이 : } 이항하여 인수분해하면\\
+\(2x^2-9x+4\le0\ \Longrightarrow\ (2x-1)(x-4)\le0\ \Longrightarrow\ \dfrac12\le x\le4\)\\
+이 범위의 정수는 \(1,2,3,4\)이므로 합은\\
+\(1+2+3+4=10\)
+\begin{flushright}
+  정답 $10$
+\end{flushright}
+}
+\end{problem}
+
+% 8번 [5점] — 정수 (2025년 제39회 KMO 중등부 1차 1번)
+\begin{problem}{}
+다음 조건을 만족하는 6 이하의 양의 정수 \(a\), \(b\)의 순서쌍 \((a,b)\)의 개수를 구하여라.
+\begin{conditionbox}
+세 정수 \(a^2-b^2\), \(8(a-b)\), \(4b\)가 이등변삼각형의 세 변의 길이가 된다.
+\end{conditionbox}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$4$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 1번 (정수)\par
+\textbf{정답풀이 : } 우선 \(8(a-b)>0\)이므로 \(1\le b<a\le 6\)이다.\\
+\(a^2-b^2=x,\ 8(a-b)=y,\ 4b=z\)라 하면\\
+(i) \(x=y\)\\
+\(a-b\neq0\)임으로부터 \(a^2-b^2=8(a-b) \Leftrightarrow a+b=8\)이므로 \((a,b)=(6,2),\ (5,3)\)이다.\\
+(ii) \(y=z\)\\
+\(8a-8b=4b \Leftrightarrow 2a=3b\)이므로 \((a,b)=(3,2),\ (6,4)\)이다.\\
+(iii) \(x=z\)\\
+\(a^2-b^2=4b \Leftrightarrow a^2+4=(b+2)^2 \Leftrightarrow (b+2+a)(b+2-a)=4\)에서\\
+\(b+2+a>b+2-a\)이므로 \(b+2+a=4,\ b+2-a=1\)이고 이를 만족하는 정수 \(a\), \(b\)는 존재하지 않는다.\\
+(i)~(iii)으로부터 정수 순서쌍의 개수는 4이고, 이를 처음 식에 대입하면 모두 삼각형이 정의될 조건을 만족한다.
+\begin{flushright}
+  정답 $4$
+\end{flushright}
+}
+\end{problem}
+
+% 9번 [5점] — 정수 (2021년 한국주니어수학올림피아드 1교시 2번)
+\begin{problem}{}
+최소공배수가 \(2064\)인 두 자연수의 합이 \(177\)이라면, 두 자연수의 차는 얼마인가?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$81$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 2번 (정수)\par
+\textbf{정답풀이 : } 두 자연수를 \(a\), \(b\)라 하면 각각은 최소공배수 \(2064 = 2^4 \times 3 \times 43\)의 약수이다.\\
+\(a + b = 177\)은 홀수이므로 두 수 중 하나는 홀수, 하나는 짝수이다.\\
+\(2064\)의 홀수 약수는 \(1, 3, 43, 129\)뿐이고, 각각에 대해 상대편 수는 \(176, 174, 134, 48\)이어야 한다.\\
+이 중 \(2064\)의 약수인 것은 \(48\)뿐이므로 두 수는 \(129\)와 \(48\)이다.\\
+실제로 \(129 = 3 \times 43\), \(48 = 2^4 \times 3\)이므로 최소공배수는 \(2^4 \times 3 \times 43 = 2064\)로 조건에 맞는다.\\
+따라서 두 자연수의 차는 \(129 - 48 = 81\)이다.
+\begin{flushright}
+  정답 $81$
+\end{flushright}
+}
+\end{problem}
+
+% 10번 [5점] — 대수 (2023년 한국주니어수학올림피아드 2번)
+\begin{problem}{}
+물통의 \(\dfrac{1}{4}\)을 물로 채웠을 때 무게를 재었더니 \(200\,\mathrm{g}\)이고,
+물통의 \(\dfrac{1}{3}\)을 물로 채웠을 때 무게를 재었더니 \(250\,\mathrm{g}\)이었다.
+물이 없을 때, 이 물통의 무게는 몇 \(\mathrm{g}\)인가?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$50$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 2번 (대수)\par
+\textbf{정답풀이 : } 빈 물통의 무게를 \(w\), 물통을 가득 채우는 물의 무게를 \(W\)라 하자.\\
+조건에서 \(w+\dfrac{W}{4}=200\), \(w+\dfrac{W}{3}=250\)이다.\\
+두 식을 빼면 \(\dfrac{W}{3}-\dfrac{W}{4}=\dfrac{W}{12}=50\)이므로 \(W=600\)이다.\\
+따라서 \(w=200-\dfrac{600}{4}=200-150=50\,(\mathrm{g})\)이다.\\
+검산: \(50+\dfrac{600}{3}=250\,(\mathrm{g})\)으로 조건에 맞는다.
+\begin{flushright}
+  정답 $50$
+\end{flushright}
+}
+\end{problem}
+
+% 11번 [5점] — 기하 (2010년 제24회 KMO 중등부 1차 2번)
+\begin{problem}{}
+원 \(O\)에 외접하는 볼록사각형 \(ABCD\)의 마주보는 두 변 \(AB\)와 \(CD\)가 평행하다. 원 \(O\)와 변 \(AB\)의 교점을 \(P\), 원 \(O\)와 변 \(CD\)의 교점을 \(Q\)라고 하자. 선분 \(AP\), \(BP\), \(CQ\)의 길이가 각각 \(175\), \(147\), \(75\)일 때, 선분 \(DQ\)의 길이를 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$63$}
+\Solution{%
+\textbf{출처 : } 2010년 제24회 KMO 중등부 1차 2번 (기하)\par
+\textbf{정답풀이 : } \textbf{출제의도:} 두 변이 평행한 외접사각형에서 접선의 길이 관계를 이용해 나머지 접점까지의 길이를 구하는 문제이다.
+}
+\end{problem}
+
+% 12번 [5점] — 기하 (2025년 제39회 KMO 중등부 1차 2번)
+\begin{problem}{}
+볼록사각형 \(ABCD\)의 네 변의 길이가 각각 \(\overline{AB}=9\), \(\overline{BC}=12\), \(\overline{CD}=13\), \(\overline{DA}=4\)이다.
+\(\angle ABC=90^\circ\)일 때, 사각형 \(ABCD\)의 넓이를 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$78$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 2번 (기하)\par
+\textbf{정답풀이 : } \par\centering
+\begin{tikzpicture}[scale=0.4, line width=0.6pt]
+  \coordinate (A) at (0,9);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (12,0);
+  \coordinate (D) at (3.84,10.12);
+  \coordinate (H) at (8.64,11.52);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (C);
+  \draw[dashed] (D) -- (H) -- (C);
+  \draw (0,1) -- (1,1) -- (1,0);
+  \draw (7.68,11.24) -- (7.96,10.28) -- (8.92,10.56);
+  \fill (A) circle (2.5pt) node[above left] {$A$};
+  \fill (B) circle (2.5pt) node[below left] {$B$};
+  \fill (C) circle (2.5pt) node[below right] {$C$};
+  \fill (D) circle (2.5pt) node[above] {$D$};
+  \fill (H) circle (2.5pt) node[above right] {$H$};
+\end{tikzpicture}
+\par
+\vspace{2em}
+\(\triangle ABC\)에서 피타고라스 정리에 의해 \(\overline{AC}=15\)이다.\\
+\(C\)에서 \(AD\)에 내린 수선의 발을 \(H\)라 하자.\\
+피타고라스 보조정리에 의해\\
+\[\overline{AC}^2-\overline{DC}^2=\overline{AH}^2-\overline{DH}^2\]
+\(\Rightarrow 15^2-13^2=(4+\overline{DH})^2-\overline{DH}^2\)\\
+\(\Rightarrow \overline{DH}=5\)\\
+\(\triangle CDH\)에서 피타고라스 정리에 의해 \(\overline{CH}=12\)이다.\\
+\(\therefore [ABCD]=[ABC]+[ADC]=\dfrac{1}{2}\times9\times12+\dfrac{1}{2}\times4\times12=78\)\\
+(단, \([K]\)는 도형 \(K\)의 넓이를 의미한다.)
+\begin{flushright}
+  정답 $78$
+\end{flushright}
+}
+\end{problem}
+
+% 13번 [5점] — 기하 (2021년 한국주니어수학올림피아드 1교시 3번)
+\begin{problem}{}
+다음 그림에서 \(\angle ABC = \angle CDE = 90^\circ\)이고 \(\overline{AB} = 10\),
+\(\overline{CD} = 30\)일 때, 삼각형 \(BCE\)의 넓이는?
+
+\par\centering
+\begin{tikzpicture}[x=1cm, y=0.5cm, line width=0.6pt]
+  \fill[gray!40] (0,0) -- (1.5,0) -- (6,-4.5) -- cycle;
+  \draw (0,1.5) -- (0,0) -- (6,0);
+  \draw (6,0) -- (6,-4.5);
+  \draw (0,1.5) -- (6,-4.5);
+  \draw (0.22,0) -- (0.22,0.44) -- (0,0.44);
+  \draw (5.78,0) -- (5.78,-0.44) -- (6,-0.44);
+  \node[above] at (0,1.5) {$A$};
+  \node[below left] at (0,0) {$B$};
+  \node[above] at (1.6,0.05) {$C$};
+  \node[above right] at (6,0) {$D$};
+  \node[below right] at (6,-4.5) {$E$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$150$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 3번 (기하)\par
+\textbf{정답풀이 : } 점 \(B\), \(C\), \(D\)는 한 직선 위에 있고 \(A\), \(C\), \(E\)도 한 직선 위에 있다.\\
+삼각형 \(ABC\)와 삼각형 \(EDC\)에서 \(\angle ABC = \angle EDC = 90^\circ\)이고
+\(\angle ACB = \angle ECD\)(맞꼭지각)이므로 두 삼각형은 닮음이다.\\
+따라서 \(\overline{AB} : \overline{BC} = \overline{ED} : \overline{DC}\), 즉\\
+\(\overline{BC} \times \overline{ED} = \overline{AB} \times \overline{DC} = 10 \times 30 = 300\)\\
+이다. 삼각형 \(BCE\)에서 밑변을 \(\overline{BC}\)로 잡으면 \(\overline{DE} \perp \overline{BD}\)이므로
+높이는 \(E\)에서 직선 \(BD\)까지의 거리인 \(\overline{ED}\)이다.\\
+따라서 삼각형 \(BCE\)의 넓이는
+\(\dfrac{1}{2} \times \overline{BC} \times \overline{ED} = \dfrac{1}{2} \times 300 = 150\)이다.
+\begin{flushright}
+  정답 $150$
+\end{flushright}
+}
+\end{problem}
+
+% 14번 [5점] — 조합 (2021년 한국주니어수학올림피아드 1교시 4번)
+\begin{problem}{}
+가로의 길이가 \(8\), 세로의 길이가 \(2\)인 직사각형 모양의 벽이 있다. 그림과 같이
+변의 길이가 각각 \(1\)과 \(2\)인 직사각형 모양의 타일 여덟 개를 이용해 벽을 빈틈없이
+채우려고 한다. 가능한 방법은 모두 몇 가지인가? (단, 타일을 \(90^\circ\) 돌려 사용할 수도 있다.)
+
+\par\centering
+\begin{tikzpicture}[x=0.75cm, y=0.75cm, line width=0.6pt]
+  \draw (0,0) rectangle (8,2);
+  \node[below] at (4,0) {$8$};
+  \node[right] at (8,1) {$2$};
+  \draw (3,-1.6) rectangle (5,-0.6);
+  \node[below] at (4,-1.6) {$2$};
+  \node[right] at (5,-1.1) {$1$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$34$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 4번 (조합)\par
+\textbf{정답풀이 : } 가로 길이가 \(n\), 세로 길이가 \(2\)인 벽을 채우는 방법의 수를 \(f(n)\)이라 하자.\\
+벽의 왼쪽 끝을 보면 두 가지 경우뿐이다.\\
+(i) 세로로 세운 타일 한 개로 채우는 경우: 남은 부분은 가로 \(n-1\)인 벽이므로 \(f(n-1)\)가지.\\
+(ii) 가로로 눕힌 타일 두 개를 위아래로 겹쳐 채우는 경우: 남은 부분은 가로 \(n-2\)인 벽이므로 \(f(n-2)\)가지.\\
+따라서 \(f(n) = f(n-1) + f(n-2)\)이고, \(f(1) = 1\), \(f(2) = 2\)에서\\
+\(f(3) = 3,\ f(4) = 5,\ f(5) = 8,\ f(6) = 13,\ f(7) = 21,\ f(8) = 34\)\\
+이다. 가능한 방법은 모두 \(34\)가지이다.
+\begin{flushright}
+  정답 $34$
+\end{flushright}
+}
+\end{problem}
+
+% 15번 [5점] — 기하 (2022년 한국주니어수학올림피아드 4번)
+\begin{problem}{}
+한 변의 길이가 4인 정사각형 \(ABCD\)를 그린 후, 정사각형 \(ABCD\)의 대각선을 지름으로 하는 원과
+변 \(AD\)를 지름으로 하는 원을 그렸다. 이때 그림의 색칠된 부분의 넓이는?
+
+\par\centering
+\begin{tikzpicture}[scale=1.05, line width=0.5pt]
+  \fill[gray!40] (-1,1) arc[start angle=180, end angle=0, radius=1]
+                 arc[start angle=45, end angle=135, radius=1.41421] -- cycle;
+  \draw (0,0) circle[radius=1.41421];
+  \draw (0,1) circle[radius=1];
+  \draw (-1,-1) rectangle (1,1);
+  \node[left] at (-1,1) {$A$};
+  \node[right] at (1,1) {$D$};
+  \node[left] at (-1,-1) {$B$};
+  \node[right] at (1,-1) {$C$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$4$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 4번 (기하)\par
+\textbf{정답풀이 : } 큰 원은 대각선을 지름으로 하므로 정사각형의 네 꼭짓점을 모두 지나고,
+작은 원은 \(A\)와 \(D\)를 지난다. 두 원은 정확히 \(A\), \(D\)에서 만난다.\\
+색칠된 초승달 모양은 작은 원의 위쪽 반원에서, 큰 원 중 현 \(AD\) 위쪽의 활꼴을 뺀 것이다.\\
+작은 원의 반지름은 \(2\)이므로 위쪽 반원의 넓이는 \(\dfrac{1}{2}\times\pi\times2^2=2\pi\)이다.\\
+큰 원의 반지름은 \(2\sqrt2\)이고 중심 \(O\)는 정사각형의 중심이며 \(\angle AOD=90^\circ\)이므로,
+현 \(AD\) 위쪽 활꼴의 넓이는 (부채꼴)\(-\)(삼각형)\(=\dfrac{1}{4}\pi(2\sqrt2)^2-\dfrac{1}{2}\times4\times2
+=2\pi-4\)이다.\\
+따라서 색칠된 부분의 넓이는 \(2\pi-(2\pi-4)=4\)이다.
+\begin{flushright}
+  정답 $4$
+\end{flushright}
+}
+\end{problem}
+
+% 16번 [6점] — 조합 (2025년 제39회 KMO 중등부 1차 4번)
+\begin{problem}{}
+다음 조건을 만족하도록 숫자 \(1,2,3,4,5,6\)를 일렬로 나열하는 경우의 수를 구하여라.
+\begin{conditionbox}
+연속한 세 수의 합이 3의 배수이다.
+\end{conditionbox}
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$48$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 4번 (조합)\par
+\textbf{정답풀이 : } 숫자 \(1,2,3,4,5,6\)을 \(3\)으로 나눈 나머지에 따라 분류하면\\
+나머지 \(0\): \(3,6\), 나머지 \(1\): \(1,4\), 나머지 \(2\): \(2,5\)로 각각 두 개씩이다.\\
+\(i\)번째 자리의 수를 \(3\)으로 나눈 나머지를 \(s_i\)라 하면\\
+조건에서 \(s_i+s_{i+1}+s_{i+2}\equiv0\pmod3\ (i=1,2,3,4)\)이므로\\
+인접한 두 식을 빼면 \(s_4\equiv s_1,\ s_5\equiv s_2,\ s_6\equiv s_3\pmod3\)이다.\\
+나머지 \(0,1,2\)가 각각 두 개씩이므로 이 조건은 \(s_1,s_2,s_3\)이 \(0,1,2\)의 순열일 때만 성립하고,\\
+이때 자동으로 \(s_1+s_2+s_3\equiv0\pmod3\)도 만족한다.\\
+\((s_1,s_2,s_3)\)을 정하는 방법은 \(3!=6\)가지이고,\\
+나머지가 같은 두 수(\(\{3,6\}\), \(\{1,4\}\), \(\{2,5\}\))를 남은 두 자리에 배치하는 방법은 각각 \(2\)가지이므로\\
+구하는 경우의 수는 \(6\times2\times2\times2=48\)이다.
+\begin{flushright}
+  정답 $48$
+\end{flushright}
+}
+\end{problem}
+
+% 17번 [6점] — 조합 (2021년 한국주니어수학올림피아드 1교시 5번)
+\begin{problem}{}
+시간과 분을 네 개의 숫자로 나타내며 초는 나타내지 않는 전자시계가 있다.
+이 시계가 나타내는 시각 중에 숫자 \(1\)이 두 개 이상 들어있는 경우는 모두 몇 개인가?\\
+(단, 오전과 오후는 구별되지 않으며, \(0\)시는 \(12\)시로 표현된다. 예를 들어
+\(00\):\(13\)이 아니라 \(12\):\(13\)으로 표현되며, \(15\):\(00\)이 아니라 \(03\):\(00\)으로 표현된다.)
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$113$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 5번 (조합)\par
+\textbf{정답풀이 : } 시계가 나타내는 시각은 시가 \(01{\sim}12\), 분이 \(00{\sim}59\)인 네 자리이다.
+시에 들어있는 \(1\)의 개수에 따라 나눈다.\\
+(i) 시가 \(11\)인 경우: 이미 \(1\)이 두 개이므로 분과 무관하게 모두 가능하다. \(60\)개.\\
+(ii) 시가 \(01\), \(10\), \(12\)인 경우(\(1\)이 한 개): 분에 \(1\)이 한 개 이상 있어야 한다.
+분의 십의 자리가 \(1\)인 경우 \(10{\sim}19\)의 \(10\)개, 일의 자리만 \(1\)인 경우
+\(01, 21, 31, 41, 51\)의 \(5\)개로 분은 \(15\)가지이다. \(3 \times 15 = 45\)개.\\
+(iii) 시가 \(02{\sim}09\)인 경우(\(1\)이 없음, \(8\)가지): 분에 \(1\)이 두 개, 즉 분이 \(11\)이어야 한다. \(8\)개.\\
+따라서 모두 \(60 + 45 + 8 = 113\)개이다.
+\begin{flushright}
+  정답 $113$
+\end{flushright}
+}
+\end{problem}
+
+% 18번 [6점] — 기하 (2022년 한국주니어수학올림피아드 5번)
+\begin{problem}{}
+다음 모눈종이의 한 칸은 한 변의 길이가 1인 정사각형이다. 색칠된 부분의 넓이는?
+
+\par\centering
+\begin{tikzpicture}[scale=0.42, line width=0.5pt]
+  \draw[gray!50, very thin] (0,0) grid (11,12);
+  \fill[gray!40] (1,7) -- (7,11) -- (10,9) -- (7,8) -- (8,5) -- (5,5) -- (8,1) -- (3,3) -- (3,6) -- cycle;
+  \draw (1,7) -- (7,11) -- (10,9) -- (7,8) -- (8,5) -- (5,5) -- (8,1) -- (3,3) -- (3,6) -- cycle;
+  \foreach \p in {(1,7),(7,11),(10,9),(7,8),(8,5),(5,5),(8,1),(3,3),(3,6)} \fill \p circle[radius=0.1];
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$36$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 5번 (기하)\par
+\textbf{정답풀이 : } 꼭짓점의 좌표를 왼쪽 위 점부터 차례로
+\((1,7),(7,11),(10,9),(7,8),(8,5),(5,5),(8,1),(3,3),(3,6)\)으로 두자.\\
+이웃한 두 꼭짓점 \((x_1,y_1)\), \((x_2,y_2)\)마다 \(x_1y_2-x_2y_1\)을 모두 더한 값의 절댓값의
+절반이 다각형의 넓이이다(신발끈 공식).\\
+차례로 계산하면
+\((-38)+(-47)+17+(-29)+15+(-35)+21+9+15=-72\)
+이다.\\
+따라서 넓이는 \(\dfrac{|-72|}{2}=36\)이다.
+\begin{flushright}
+  정답 $36$
+\end{flushright}
+}
+\end{problem}
+
+% 19번 [6점] — 조합 (2021년 한국주니어수학올림피아드 1교시 6번)
+\begin{problem}{}
+아래 그림은 한밤중 어느 아파트에 가구별로 불이 켜진 상황을 표로 나타낸 것이다.
+(노란색이 불이 켜진 가구임)
+
+\par\centering
+\begin{tikzpicture}[x=0.82cm, y=0.52cm, line width=0.4pt]
+  \foreach \r/\c in {9/8, 8/1, 8/2, 8/3, 8/6, 8/9, 7/5, 6/2, 6/7, 4/5, 4/8,
+                     3/1, 3/2, 3/3, 3/6, 2/2, 2/5, 1/3, 1/7, 1/8, 1/9}
+    \fill[yellow!60] (\c-1, \r-1) rectangle (\c, \r);
+  \draw (0,0) grid (9,9);
+  \foreach \r in {1,...,9}
+    \foreach \c in {1,...,9}
+      \node[font=\scriptsize] at (\c-0.5, \r-0.5) {\number\numexpr\r*100+\c\relax};
+\end{tikzpicture}
+\par
+
+불이 켜진 가구 중 몇 개를 선택하되, 그중 어느 두 가구도 같은 가로줄이나 같은 세로줄에
+놓이지 않도록 선택하려고 한다. 최대한 몇 개의 가구를 선택할 수 있는가?
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$7$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 6번 (조합)\par
+\textbf{정답풀이 : } 불이 켜진 가구가 있는 층은 \(5\)층을 제외한 여덟 개 층이므로 \(8\)개까지 기대할 수 있다.\\
+그런데 \(9\)층의 켜진 가구는 \(8\)호뿐이고, \(7\)층은 \(5\)호뿐이며, \(4\)층은 \(5\)호와 \(8\)호뿐이다.
+즉 이 세 층의 켜진 가구는 모두 \(5\)호와 \(8\)호 두 세로줄에만 있다.\\
+세 층에서 가구를 세 개 고르면 반드시 같은 세로줄이 겹치므로, 이 세 층에서는 최대 두 개만
+고를 수 있고 전체로는 최대 \(7\)개이다.\\
+실제로 \(908\), \(705\), \(607\), \(306\), \(202\), \(103\), \(809\)를 고르면
+층이 \(9, 7, 6, 3, 2, 1, 8\)층으로 모두 다르고 호수도 \(8, 5, 7, 6, 2, 3, 9\)호로 모두 다르다.\\
+따라서 최대 \(7\)개의 가구를 선택할 수 있다.
+\begin{flushright}
+  정답 $7$
+\end{flushright}
+}
+\end{problem}
+
+% 20번 [6점] — 조합 (2025년 한국주니어수학올림피아드 6번)
+\begin{problem}{}
+다음 그림의 영역 여섯 개를 빨간색, 노란색, 파란색으로 칠하려고 한다.
+같은 색은 여러 번 사용할 수 있지만, 변을 공유하는 영역은 서로 다른 색으로 칠할 때
+전체 영역을 칠할 수 있는 방법의 수는 몇 가지인가?
+
+\par\centering
+\begin{tikzpicture}[scale=0.9, line width=0.6pt]
+  \draw (-2,0) arc[start angle=225, end angle=45, radius=1.4142];
+  \draw (0,2) arc[start angle=135, end angle=-45, radius=1.4142];
+  \draw (2,0) -- (0,-2) -- (-2,0);
+  \draw (-2,0) -- (2,0);
+  \draw (0,2) -- (0,-2);
+  \draw (-2,0) -- (0,2) -- (2,0);
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$72$}
+\Solution{%
+\textbf{출처 : } 2025년 한국주니어수학올림피아드(KJMO) 6번 (조합)\par
+\textbf{정답풀이 : } 그림은 마름모(정사각형)와 그 윗변 두 개에 붙은 반원 두 개로 이루어져 있다.
+영역은 왼쪽 반원 \(L\), 오른쪽 반원 \(R\), 그리고 마름모 안의 네 삼각형
+(위왼 \(P\), 위오 \(Q\), 아래오 \(S\), 아래왼 \(T\))이다.\\
+인접 관계는 \(P\)-\(Q\)-\(S\)-\(T\)-\(P\)의 사이클과 \(L\)-\(P\), \(R\)-\(Q\)뿐이다.
+(\(L\)과 \(R\), \(P\)와 \(S\) 등은 한 점에서만 만나므로 인접이 아니다.)\\
+먼저 사이클 \(P,Q,S,T\)를 세 가지 색으로 칠하자. \(P\)는 \(3\)가지,
+\(Q\)와 \(T\)는 각각 \(P\)와 다르게 \(2\)가지씩인데,
+\(Q\)와 \(T\)가 같은 색이면(2가지) \(S\)는 \(2\)가지, 다르면(2가지) \(S\)는 \(1\)가지이므로\\
+\(3\times(2\times2+2\times1)=18\)가지이다.\\
+반원 \(L\)은 \(P\)와 다르게 \(2\)가지, \(R\)은 \(Q\)와 다르게 \(2\)가지이므로\\
+전체 방법의 수는 \(18\times2\times2=72\)가지이다.
+\begin{flushright}
+  정답 $72$
+\end{flushright}
+}
+\end{problem}
+
+% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{3.5pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    배점 & 4 & 4 & 4 & 4 & 4 & 5 & 5 & 5 & 5 & 5 \\ \hline
+    정답 & $120$ & $27$ & $376$ & $16$ & $12$ & $98$ & $10$ & $4$ & $81$ & $50$ \\ \hline\hline
+    문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\ \hline
+    배점 & 5 & 5 & 5 & 5 & 5 & 6 & 6 & 6 & 6 & 6 \\ \hline
+    정답 & $63$ & $78$ & $150$ & $34$ & $4$ & $48$ & $113$ & $36$ & $7$ & $72$ \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions

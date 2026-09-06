@@ -1,0 +1,352 @@
+﻿% ==========================================================================
+%  mogosa.sty — 한국형 모의고사 시험지 공통 스타일 (XeLaTeX + kotex)
+%  KMO문제은행 프로젝트의 폰트(Pretendard)·원문자(pifont) 관례를 따른다.
+% ==========================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mogosa}[2026/08/26 v1.1 Korean mock-exam style]
+
+\RequirePackage[fleqn]{amsmath}
+\setlength{\mathindent}{0pt}
+\RequirePackage{kotex}
+\RequirePackage{kpfonts}
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta, angles, patterns}
+\RequirePackage{pifont}
+\definecolor{mogosanavy}{HTML}{101D3C}
+\RequirePackage[a4paper,top=24mm,bottom=26mm,left=22mm,right=22mm,headsep=6mm]{geometry}
+\RequirePackage{multicol}
+\setlength{\columnsep}{9mm}
+\setlength{\columnseprule}{0.4pt}
+\raggedcolumns % 단을 세로로 늘리지 않는다 (정답표·해설의 multicols 용)
+\raggedbottom  % 페이지를 세로로 늘리지 않는다 — 문제가 페이지 상단부터 고정 배치
+\RequirePackage{fancyhdr}
+\RequirePackage{array}
+\RequirePackage{setspace}
+\setstretch{1.18}
+\setlength{\parindent}{0pt}
+
+% ===== 한글 폰트: Pretendard (KMO문제은행과 동일) =====
+\setmainhangulfont{Pretendard-Regular.otf}[
+  Path = preamble/fonts/,
+  BoldFont = Pretendard-Bold.otf,
+]
+\setsanshangulfont{Pretendard-Medium.otf}[
+  Path = preamble/fonts/,
+  BoldFont = Pretendard-SemiBold.otf,
+]
+\newfontfamily\displayfont{Pretendard-SemiBold.otf}[
+  Path = preamble/fonts/,
+  BoldFont = Pretendard-Bold.otf,
+]
+
+% ===== 원문자 ①~⑤ (pifont) =====
+\newcommand{\circnum}[1]{\raisebox{0.05em}{\ding{\numexpr171+#1\relax}}}
+
+% ---------- 시험 정보 ----------
+\newcommand{\examgrade}[1]{\def\mogosa@grade{#1}}
+\newcommand{\examround}[1]{\def\mogosa@round{#1}}
+\newcommand{\examsubject}[1]{\def\mogosa@subject{#1}}
+\newcommand{\examyear}[1]{\def\mogosa@year{#1}}
+\newcommand{\examname}[1]{\def\mogosa@name{#1}}
+\newcommand{\examtagline}[1]{\def\mogosa@tagline{#1}}
+\examgrade{}\examround{제1회}\examsubject{수학}\examyear{2026학년도}
+% 기본 이름 (exam.tex가 트랙별로 재정의: midkmo → 영재반 정기고사 / 일반 → 의대반 정기고사)
+\examname{의대반 정기고사}
+\examtagline{}
+
+% 시험 시간 (표지에 크게 표시)
+\newcommand{\examtime}[1]{\def\mogosa@time{#1}}
+\examtime{80분}
+
+% 저작권 문구 (표지 하단)
+\newcommand{\examcopyright}[1]{\def\mogosa@copyright{#1}}
+\examcopyright{본 시험지의 저작권은 도전과성취 학원에 있습니다. \textcopyright\ 도전과성취 학원}
+% 표지 하단: 작은 로고, 그 아래 저작권 문구
+\newcommand{\coverfoot}{%
+  \begin{center}
+    \ifx\mogosa@logo\@empty\else
+      \includegraphics[width=\mogosalogowidth]{\mogosa@logo}\\[2.5mm]
+    \fi
+    {\small\color{black!55}\mogosa@copyright}
+  \end{center}}
+
+% 표지 유의사항 (회차별 meta 파일에서 \examnotice{...}로 교체 가능)
+\newcommand{\examnotice}[1]{\def\mogosa@notice{#1}}
+\examnotice{%
+  ○ 문제지의 해당란에 성명과 수험 번호를 정확히 쓰시오.\par
+  ○ 모든 문항(30문항)은 단답형 주관식이며, 답은 각 문항의 답란에 쓰시오.\par
+  ○ 시험 범위는 해당 학기까지의 누적 범위입니다.\par
+  ○ 계산은 문제지의 여백을 활용하시오. 시험 시간은 80분입니다.}
+
+% ---------- 머리글/바닥글 ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small --\ \thepage\ --}
+\fancyhead[L]{\small\mogosa@grade}
+\fancyhead[R]{\small\mogosa@subject\ 영역}
+
+% ---------- 우상향 로고 (한계선을 돌파하는 상승 그래프) ----------
+\newcommand{\mogosalogo}{%
+  \begin{tikzpicture}[x=1mm, y=1mm, line cap=round, line join=round]
+    \draw[black!30, line width=0.6pt] (0,0) -- (26,0);
+    \draw[black!35, dashed, line width=0.6pt] (0,8.5) -- (26,8.5);
+    \draw[mogosanavy, line width=1.6pt, -{Stealth[length=3mm,width=2.4mm]}]
+      (1,0.8) -- (7,6) -- (12,3.5) -- (17,7) -- (24.5,13);
+  \end{tikzpicture}}
+
+% ---------- 벽 돌파 로고 (깨진 벽을 뚫고 나가는 화살표 — Breakthrough, 심플) ----------
+\newcommand{\mogosalogowall}{%
+  \begin{tikzpicture}[x=1.25mm, y=1.25mm, line cap=round, line join=round]
+    % 왼쪽 벽 덩어리 (깨진 단면)
+    \draw[mogosanavy, line width=1.1pt]
+      (10.5,0) -- (0,0) -- (0,12) -- (8.5,12) -- (11.5,8) -- (9,4) -- cycle;
+    \draw[mogosanavy, line width=1.1pt] (0,4) -- (8.8,4);
+    \draw[mogosanavy, line width=1.1pt] (0,8) -- (11.2,8);
+    % 오른쪽 벽 덩어리 (깨진 단면)
+    \draw[mogosanavy, line width=1.1pt]
+      (15.5,0) -- (26,0) -- (26,12) -- (14,12) -- (16.6,8) -- (13.9,4) -- cycle;
+    \draw[mogosanavy, line width=1.1pt] (14.1,4) -- (26,4);
+    \draw[mogosanavy, line width=1.1pt] (16.4,8) -- (26,8);
+    % 파편
+    \draw[mogosanavy, line width=1.1pt, rotate around={25:(19.5,14)}] (19.5,14) rectangle ++(1.6,1.3);
+    \draw[mogosanavy, line width=1.1pt, rotate around={-20:(23.6,12.8)}] (23.6,12.8) rectangle ++(1.2,1);
+    % 벽을 뚫고 우상향으로 나가는 화살표
+    \draw[mogosanavy, line width=2.4pt, -{Stealth[length=4mm,width=3.2mm]}]
+      (2.5,2) -- (11,5.5) -- (24.5,15.5);
+  \end{tikzpicture}}
+
+% ---------- 표지(제목) ----------
+% 표지 한 장을 가득 채우는 구성 (뒤에 \clearpage 필요 — exam.tex 참고)
+% 표지 로고 (도전과성취 학원 CI). \examlogo{}로 비우면 로고 없이 나온다.
+\newcommand{\examlogo}[1]{\def\mogosa@logo{#1}}
+\examlogo{assets/logo-ca.png}
+% 로고 폭 — 회차별 meta 파일에서 \setlength{\mogosalogowidth}{...}로 조정 가능
+\newlength{\mogosalogowidth}
+\setlength{\mogosalogowidth}{20mm}
+
+% ---------- 문제 면 배경 로고(워터마크) ----------
+%  문제 면에만 깔린다. 표지·빈 면·「시험지 끝」·해설 면에는 나오지 않는다.
+%    \mogosawatermarkon / \mogosawatermarkoff   — 켜고 끄기 (exam.tex, \answersheetheader에서 호출)
+%    \examwatermark{파일}                        — 배경 로고 이미지 ({}로 비우면 배경 없음)
+%    \setlength{\mogosawatermarkwidth}{110mm}   — 배경 로고의 폭
+%
+%  ※ 투명도는 PDF의 투명 기능에 맡기지 않고 흰 바탕에 미리 옅게 합성한 이미지를 쓴다.
+%     (PDF 투명은 뷰어·프린터에 따라 무시되는 일이 있어 인쇄물에서 진하게 나올 수 있다.)
+%     농도를 바꾸려면  python scripts\make_watermark.py 0.2  처럼 다시 만들면 된다.
+\RequirePackage{eso-pic}
+\newif\ifmogosa@wm \mogosa@wmfalse
+\newcommand{\mogosawatermarkon}{\global\mogosa@wmtrue}
+\newcommand{\mogosawatermarkoff}{\global\mogosa@wmfalse}
+\newcommand{\examwatermark}[1]{\def\mogosa@wmfile{#1}}
+\examwatermark{assets/logo-ca-watermark.png}
+\newlength{\mogosawatermarkwidth}
+\setlength{\mogosawatermarkwidth}{110mm}
+
+\AddToShipoutPictureBG{%
+  \ifmogosa@wm
+    \ifx\mogosa@wmfile\@empty\else
+      \AtPageCenter{%
+        \makebox(0,0){%
+          \includegraphics[width=\mogosawatermarkwidth]{\mogosa@wmfile}}}%
+    \fi
+  \fi}
+
+\newcommand{\maketitlebox}{%
+  \thispagestyle{empty}%
+  \vspace*{14mm}
+  \begin{center}
+    {\large\displayfont\color{black!60} \mogosa@year\ \mogosa@round}\\[4mm]
+    {\fontsize{38pt}{46pt}\selectfont\displayfont\bfseries \mogosa@name}\\[3.5mm]
+    {\normalsize\displayfont\color{black!45} \mogosa@tagline}
+  \end{center}
+  \vfill
+  \begin{center}
+    \rule{\textwidth}{1.2pt}\\[5mm]
+    {\Huge\displayfont\bfseries \mogosa@subject\ 영역}%
+    \ifx\mogosa@grade\@empty\\[5mm]\else\\[3mm]
+    {\Large\displayfont (\mogosa@grade)}\\[5mm]\fi
+    \rule{\textwidth}{1.2pt}
+  \end{center}
+  \vspace{6mm}
+  \begin{center}
+    \fbox{\parbox{0.55\textwidth}{\centering\rule[-3mm]{0pt}{14mm}%
+      {\fontsize{24pt}{28pt}\selectfont\displayfont\bfseries 시험 시간\ \ \mogosa@time}}}
+  \end{center}
+  \vfill
+  \begin{center}
+    \renewcommand{\arraystretch}{2.0}
+    \begin{tabular}{|>{\centering\arraybackslash}p{24mm}|p{50mm}|>{\centering\arraybackslash}p{24mm}|p{50mm}|}
+      \hline
+      성\ 명 & & 수험 번호 & \\
+      \hline
+    \end{tabular}
+  \end{center}
+  \vspace{5mm}
+  \begin{center}
+    \fbox{\parbox{0.94\textwidth}{\small\mogosa@notice}}
+  \end{center}
+  \vfill
+  \coverfoot
+}
+
+% ---------- 문항 ----------
+\newcounter{question}
+\newcommand{\question}{%
+  \par\addvspace{1.8em}\stepcounter{question}%
+  {\large\bfseries\thequestion.}\hspace{0.6em}\ignorespaces}
+
+% 선택지: 한 줄 배치(짧은 답)
+\newcommand{\hchoices}[5]{%
+  \par\nopagebreak\vspace{0.8em}%
+  \mbox{\circnum{1}\,#1}\hfill\mbox{\circnum{2}\,#2}\hfill\mbox{\circnum{3}\,#3}%
+  \hfill\mbox{\circnum{4}\,#4}\hfill\mbox{\circnum{5}\,#5}\par}
+
+% 선택지: 세로 배치(긴 답)
+\newcommand{\vchoices}[5]{%
+  \par\nopagebreak\vspace{0.5em}%
+  {\renewcommand{\arraystretch}{1.6}%
+   \begin{tabular}{@{}l@{}}
+     \circnum{1}\,#1\\ \circnum{2}\,#2\\ \circnum{3}\,#3\\ \circnum{4}\,#4\\ \circnum{5}\,#5
+   \end{tabular}}\par}
+
+% 주관식 답란
+\newcommand{\answerline}{%
+  \par\nopagebreak\vspace{0.7em}%
+  \hfill 답\ \underline{\hspace{24mm}}\par}
+
+% 문항 배점: 문제 본문 마지막 줄 오른쪽 끝에 진하게 [n점]
+%   문장이 끝나는 줄에 자리가 있으면 같은 줄 오른쪽 끝에, 없으면 다음 줄 오른쪽 끝에 붙는다.
+\newcommand{\probpoints}[1]{%
+  {\unskip\nobreak\hfil\penalty50
+   \hskip1em\hbox{}\nobreak\hfil
+   {\bfseries[#1점]}%
+   \parfillskip=0pt \finalhyphendemerits=0 \par}}
+
+% 조건 박스 — 문제의 (가)(나)… 조건을 담는 테두리 상자
+%   \begin{conditionbox} (가) ...\par (나) ... \end{conditionbox}
+\newsavebox{\mogosa@condbox}
+\newenvironment{conditionbox}{%
+  \par\addvspace{0.7em}%
+  \begin{lrbox}{\mogosa@condbox}%
+  \begin{minipage}{\dimexpr\linewidth-16pt\relax}
+    \setlength{\parindent}{0pt}\setlength{\parskip}{3pt}%
+}{%
+  \end{minipage}\end{lrbox}%
+  \noindent{\setlength{\fboxsep}{7pt}\setlength{\fboxrule}{0.6pt}%
+   \fbox{\usebox{\mogosa@condbox}}}%
+  \par\addvspace{0.5em}}
+
+% ==========================================================================
+%  문답 시스템 (실전N제 포맷: problem 환경 + \Answer + \Solution)
+% ==========================================================================
+\RequirePackage{etoolbox}
+\newcommand{\MogosaAnswers}{}
+\newcommand{\MogosaSols}{}
+\newcommand{\ThisQNo}{}
+\newcommand{\ThisQSrcLine}{} % 현재 문항의 출처 줄 (problem 환경이 채운다)
+
+% \begin{problem}{<출처·범위> (난이도)} 문제 본문 ... \end{problem}
+%  - 인자(출처·범위·난이도)는 시험지에는 나오지 않고 해설의 「출처 : 」 줄로만 출력된다.
+%  - 단일 컬럼, 한 페이지에 두 문제: 각 문제가 반 페이지 높이의 고정 블록을 차지한다.
+%  - 번호는 왼쪽에 따로 두고 본문은 들여쓰기 블록으로 흐른다.
+%  - 문제 본문 뒤에 \vfill 을 넣으면 답란이 블록 하단에 붙고 그 사이가 풀이 공간이 된다.
+\newlength{\mogosaprobht}
+\setlength{\mogosaprobht}{\dimexpr0.5\textheight-2em\relax}
+\NewDocumentEnvironment{problem}{ O{} m }{%
+  \par\addvspace{1.5em}\stepcounter{question}%
+  \xdef\ThisQNo{\thequestion}%
+  % 출처(범위·난이도) 태그는 시험지에 인쇄하지 않는다 — 해설(\Solution)에만 출력
+  \ifblank{#2}{\gdef\ThisQSrcLine{}}{\gdef\ThisQSrcLine{\textbf{출처 : }#2\par}}%
+  \noindent\begin{minipage}[t]{1.8em}
+    \vspace{0pt}{\large\bfseries\thequestion.}%
+  \end{minipage}%
+  \begin{minipage}[t][\mogosaprobht][s]{\dimexpr\linewidth-1.8em\relax}
+    \vspace{0pt}%
+    \fontsize{11pt}{17pt}\selectfont % 문제 본문은 조금 크게
+    \noindent\ignorespaces
+}{%
+  \end{minipage}\par
+}
+
+% 정답 저장 + 정답표 누적
+\NewDocumentCommand{\Answer}{m}{%
+  \expandafter\gdef\csname MogosaAns@\ThisQNo\endcsname{#1}%
+  \protected@xappto\MogosaAnswers{%
+    \noindent\makebox[2.8em][l]{\textbf{\ThisQNo}}#1\par\vspace{0.25\baselineskip}}%
+}
+
+% 해설 누적 (출제의도·정답풀이 블록)
+\NewDocumentCommand{\Solution}{+m}{%
+  \protected@xappto\MogosaSols{%
+    \par\addvspace{0.8em}\noindent
+    \makebox[2.8em][l]{\textbf{\ThisQNo}}%
+    {\bfseries 정답:\ \csname MogosaAns@\ThisQNo\endcsname}\par
+    {%
+      \protect\setstretch{1.08}%
+      \noindent\unexpanded\expandafter{\ThisQSrcLine}%
+      \ignorespaces\unexpanded{#1}\par
+    }%
+  }%
+}
+
+% 정답표 출력
+\NewDocumentCommand{\PrintAnswerKey}{}{%
+  \begin{center}{\large\bfseries 정답표}\end{center}
+  \begin{multicols}{5}\small
+    \setlength{\parindent}{0pt}\MogosaAnswers
+  \end{multicols}}
+
+% 해설 출력
+\NewDocumentCommand{\PrintSolutions}{}{%
+  \begin{center}{\large\bfseries 해설}\end{center}
+  \begin{multicols}{2}\small
+    \setlength{\parindent}{0pt}\MogosaSols
+  \end{multicols}}
+
+% ---------- 정답 및 해설 ----------
+% 양면 인쇄용: 문제 뒤에 「시험지 끝」 페이지를 넣고, 해설이 항상 새 낱장의
+% 앞면에서 시작하도록 필요하면 빈 페이지를 추가한다.
+% (표지+빈면이 2쪽이므로 물리 페이지 번호 = 본문 쪽번호 + 2, 앞면 = 쪽번호 홀수)
+\newcommand{\answersheetheader}{%
+  \clearpage
+  \mogosawatermarkoff % 「시험지 끝」·해설 면에는 배경 로고를 넣지 않는다
+  \thispagestyle{empty}%
+  \null\vfill
+  \begin{center}
+    {\Large\displayfont\bfseries 수고하셨습니다.}\\[5mm]
+    {\large\displayfont ---\ 시험지 끝\ ---}
+  \end{center}
+  \vfill\null
+  \clearpage
+  \ifodd\value{page}\else\thispagestyle{empty}\null\clearpage\fi
+  \begin{center}
+    \rule{\textwidth}{1.2pt}\\[2.5mm]
+    {\LARGE\displayfont\bfseries 정답 및 해설}\\[1.5mm]
+    {\normalsize \mogosa@year\ \mogosa@round\ \mogosa@name\ --- \mogosa@subject\ 영역\ifx\mogosa@grade\@empty\else\ (\mogosa@grade)\fi}\\[2.5mm]
+    \rule{\textwidth}{1.2pt}
+  \end{center}
+  \vspace{2mm}}
+
+% 정답표: #1 = 1~10번, #2 = 11~20번, #3 = 21~30번 정답(& 구분)
+\newcommand{\answerkey}[3]{%
+  \begin{center}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.6}%
+    \setlength{\tabcolsep}{3.5pt}%
+    \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+      \hline
+      문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+      정답 & #1 \\ \hline\hline
+      문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\ \hline
+      정답 & #2 \\ \hline\hline
+      문항 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 \\ \hline
+      정답 & #3 \\ \hline
+    \end{tabular}
+  \end{center}
+  \vspace{2mm}}
+
+% 해설 한 줄: \sol{번호}{풀이}
+\newcommand{\sol}[2]{\par\addvspace{0.5em}{\bfseries #1.}\hspace{0.5em}#2}

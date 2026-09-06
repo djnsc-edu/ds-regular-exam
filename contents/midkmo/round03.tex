@@ -1,0 +1,668 @@
+% ======================================================================
+%  contents/midkmo/round03.tex — 영재반 정기고사 제3회
+%  (scripts/genrounds.py 자동 생성 — 직접 고치면 다음 생성 때 덮어쓰인다)
+%  문제 출처: workspace\KMO문제은행 — KJMO 13문항 + KMO 중등부 1차 7문항
+%  20문항 · 120분 · 100점 만점, 원본 대회의 앞번호 문제일수록 앞에 배치
+%  배점: 1~5번 4점 / 6~15번 5점 / 16~20번 6점
+%  분야 구성: 대수 5 · 기하 5 · 정수 5 · 조합 5
+% ======================================================================
+
+% 1번 [4점] — 대수 (2009년 제23회 KMO 중등부 1차 1번)
+\begin{problem}{}
+방정식 \(x^2+2y^2-2xy-4=0\)을 만족하는 실수 \(x\), \(y\)에 대하여
+\[
+xy(x-y)(x-2y)
+\]
+의 최댓값을 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$4$}
+\Solution{%
+\textbf{출처 : } 2009년 제23회 KMO 중등부 1차 1번 (대수)\par
+\textbf{출제의도 : } 이차식 조건을 삼각치환으로 바꾸어 곱으로 이루어진 식의 최댓값을 구하는 문제이다.\par
+\textbf{정답풀이 : } 주어진 조건을 변형하면\\
+\(x^2-2xy+2y^2=4\ \Longrightarrow\ (x-y)^2+y^2=4\)\\
+이므로 \(x-y=2\cos\theta\), \(y=2\sin\theta\)로 놓을 수 있다. 이때 \(x=2\cos\theta+2\sin\theta\)이고\\
+\(x-2y=2\cos\theta-2\sin\theta\)\\
+이므로\\
+\(xy(x-y)(x-2y)=(2\cos\theta+2\sin\theta)(2\sin\theta)(2\cos\theta)(2\cos\theta-2\sin\theta)\)\\
+\(=16\sin\theta\cos\theta(\cos^2\theta-\sin^2\theta)=16\cdot\dfrac{\sin2\theta}{2}\cdot\cos2\theta=4\sin4\theta\)\\
+\(\sin4\theta\le1\)이므로 구하는 최댓값은 \(4\)이다. (등호는 \(4\theta=90^\circ\)일 때)
+\begin{flushright}
+  정답 $4$
+\end{flushright}
+}
+\end{problem}
+
+% 2번 [4점] — 대수 (2010년 제24회 KMO 중등부 1차 1번)
+\begin{problem}{}
+두 다항식
+\[
+P(x)=x^2+a\ (a\ne0),\quad Q(x)=x^3+bx+c
+\]
+가 \(P(Q(x))=Q(P(x))\)를 만족할 때 \(Q(10)\)의 값을 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$970$}
+\Solution{%
+\textbf{출처 : } 2010년 제24회 KMO 중등부 1차 1번 (대수)\par
+\textbf{출제의도 : } 두 다항식의 합성 관계식을 계수비교로 분석하여 미정계수를 구하는 문제이다.\par
+\textbf{정답풀이 : } \(P(Q(x))=Q(x)^2+a\), \(Q(P(x))=(x^2+a)^3+b(x^2+a)+c\)를 전개하여 계수를 비교한다.\\
+\(x^4\)의 계수: \(2b=3a\)\\
+\(x^3\)의 계수: \(2c=0\ \Longrightarrow\ c=0\)\\
+\(x^2\)의 계수: \(b^2-b=3a^2\)\\
+\(2b=3a\)를 대입하면 \(\dfrac{9a^2}{4}-\dfrac{3a}{2}=3a^2\), 즉 \(-\dfrac{3a^2}{4}=\dfrac{3a}{2}\)이고 \(a\ne0\)이므로 \(a=-2\), \(b=-3\)\\
+상수항 검산: \(-a^3-ab+a+c^2-c=8-6-2+0=0\) \checkmark\\
+따라서 \(Q(x)=x^3-3x\)이고\\
+\(Q(10)=1000-30=970\)
+\begin{flushright}
+  정답 $970$
+\end{flushright}
+}
+\end{problem}
+
+% 3번 [4점] — 대수 (2015년 제29회 KMO 중등부 1차 1번)
+\begin{problem}{}
+포물선 \(y=x^2\) 위의 세 점 \(A\), \(B\), \(C\)의 \(x\)좌표를 각각 \(a\), \(b\), \(c\) (\(a<b<c\))라 하자. 선분 \(BC\), \(CA\)의 중점을 각각 \(D\), \(E\)라 할 때, 직선 \(AD\)가 \(x\)축과 평행하고 직선 \(BE\)는 \(y\)축과 평행하다. \(\overline{AD}=\overline{BE}\)일 때 \(16(a^2+b^2+c^2)\)의 값을 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$75$}
+\Solution{%
+\textbf{출처 : } 2015년 제29회 KMO 중등부 1차 1번 (대수)\par
+\textbf{정답풀이 : } \(A=(a,a^2)\), \(B=(b,b^2)\), \(C=(c,c^2)\)이고 \(D=\left(\dfrac{b+c}2,\dfrac{b^2+c^2}2\right)\), \(E=\left(\dfrac{c+a}2,\dfrac{c^2+a^2}2\right)\)이다.\\
+\(AD\parallel x\)축: \(a^2=\dfrac{b^2+c^2}{2}\)\qquad \(BE\parallel y\)축: \(b=\dfrac{c+a}{2}\)\\
+두 번째 식을 첫 번째 식에 대입하면\\
+\(8a^2=(a+c)^2+4c^2\ \Longrightarrow\ 7a^2-2ac-5c^2=0\ \Longrightarrow\ (7a+5c)(a-c)=0\)\\
+\(a\ne c\)이므로 \(a=-\dfrac{5c}{7}\), \(b=\dfrac{a+c}{2}=\dfrac c7\)이다. (\(a<b<c\)에서 \(c>0\))\\
+길이를 계산하면\\
+\(\overline{AD}=\dfrac{b+c}2-a=\dfrac{4c}7+\dfrac{5c}7=\dfrac{9c}7\)\\
+\(\overline{BE}=\dfrac{c^2+a^2}2-b^2=\dfrac{37c^2}{49}-\dfrac{c^2}{49}=\dfrac{36c^2}{49}\)\\
+\(\overline{AD}=\overline{BE}\)에서 \(\dfrac{9c}{7}=\dfrac{36c^2}{49}\), 즉 \(c=\dfrac74\)이고 \(a=-\dfrac54\), \(b=\dfrac14\)\\
+따라서\\
+\(16(a^2+b^2+c^2)=16\times\dfrac{25+1+49}{16}=75\)
+\begin{flushright}
+  정답 $75$
+\end{flushright}
+}
+\end{problem}
+
+% 4번 [4점] — 정수 (2021년 한국주니어수학올림피아드 2교시 2번)
+\begin{problem}{}
+분수 \(\dfrac{2 \times n + 2021}{2 \times n + 1}\)이 자연수가 되도록 하는 가장 큰 자연수 \(n\)은?
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$252$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 2번 (정수)\par
+\textbf{정답풀이 : } 분자를 분모로 나누어 정리하면\\
+\(\dfrac{2n + 2021}{2n + 1} = \dfrac{(2n + 1) + 2020}{2n + 1} = 1 + \dfrac{2020}{2n + 1}\)\\
+이므로, 이 값이 자연수가 되려면 \(2n + 1\)이 \(2020\)의 약수이어야 한다.\\
+\(2020 = 2^2 \times 5 \times 101\)이고 \(2n + 1\)은 \(3\) 이상의 홀수이므로,
+가능한 \(2n + 1\)은 \(2020\)의 홀수 약수인 \(5, 101, 505\)이다.\\
+가장 큰 값은 \(2n + 1 = 505\)일 때이고, 이때 \(n = 252\)이다.
+\begin{flushright}
+  정답 $252$
+\end{flushright}
+}
+\end{problem}
+
+% 5번 [4점] — 정수 (2022년 한국주니어수학올림피아드 2번)
+\begin{problem}{}
+자연수 1부터 10까지를 모두 붙여 적으면 \(12345678910\)인데, 이는 11자리 수이다.
+1부터 \(n\)까지의 자연수를 모두 붙여 적었더니 2022자리 수가 되었다면,
+자연수 \(n\)의 값은?
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$710$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 2번 (정수)\par
+\textbf{정답풀이 : } 한 자리 수 \(1\)~\(9\)는 모두 \(9\)개의 자릿수를 차지한다.\\
+두 자리 수 \(10\)~\(99\)는 \(90\times2=180\)개의 자릿수를 차지하므로,
+\(99\)까지 붙여 적으면 \(9+180=189\)자리이다.\\
+남은 자릿수는 \(2022-189=1833\)개이고, \(100\)부터는 모두 세 자리 수이므로
+\(1833\div3=611\)개의 세 자리 수가 더 붙는다.\\
+\(100\)부터 \(611\)번째 세 자리 수는 \(100+611-1=710\)이다.\\
+따라서 \(n=710\)이다.
+\begin{flushright}
+  정답 $710$
+\end{flushright}
+}
+\end{problem}
+
+% 6번 [5점] — 기하 (2009년 제23회 KMO 중등부 1차 2번)
+\begin{problem}{}
+직사각형 \(ABCD\)에서 \(\overline{AD}=400\), \(\overline{AB}=222\)이다. 두 변 \(AD\)와 \(BC\)의 중점을 각각 \(E\), \(F\)라 하고 \(BF\)의 중점을 \(G\)라 하자. 선분 \(EG\)와 \(AF\)의 교점을 \(X\)라 하고 \(EF\)와 \(XD\)의 교점을 \(H\)라고 할 때, \(HF\)의 길이를 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$111$}
+\Solution{%
+\textbf{출처 : } 2009년 제23회 KMO 중등부 1차 2번 (기하)\par
+\textbf{정답풀이 : } \textbf{출제의도:} 직사각형 내부의 여러 중점과 교점을 좌표로 나타내어 선분의 길이를 구하는 문제이다.
+}
+\end{problem}
+
+% 7번 [5점] — 정수 (2021년 한국주니어수학올림피아드 2교시 3번)
+\begin{problem}{}
+자연수 \(a\), \(b\), \(c\)에 대해 다음이 성립한다.
+\[
+\dfrac{a}{60} + \dfrac{b}{60 \times 60} + \dfrac{c}{60 \times 60 \times 60} = \dfrac{641}{6000}
+\]
+이때, \(a + b + c\)의 값은? (단, \(a, b, c < 60\))
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$66$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 3번 (정수)\par
+\textbf{정답풀이 : } 양변에 \(60^3 = 216000\)을 곱하면\\
+\(3600a + 60b + c = \dfrac{641 \times 216000}{6000} = 641 \times 36 = 23076\)\\
+이다. \(b, c < 60\)이므로 \(60b + c < 3600\)이고, 좌변을 \(3600\)으로 나눈 몫이 \(a\)이다.\\
+\(23076 = 3600 \times 6 + 1476\)이므로 \(a = 6\)이고 \(60b + c = 1476\)이다.\\
+같은 방법으로 \(c < 60\)에서 \(1476 = 60 \times 24 + 36\)이므로 \(b = 24\), \(c = 36\)이다.\\
+따라서 \(a + b + c = 6 + 24 + 36 = 66\)이다.
+\begin{flushright}
+  정답 $66$
+\end{flushright}
+}
+\end{problem}
+
+% 8번 [5점] — 대수 (2022년 한국주니어수학올림피아드 3번)
+\begin{problem}{}
+비어있는 수영장에 물을 받아 가득 채우려고 한다.
+세 개의 호스 A, B, C를 이용할 수 있으며, 호스 A와 B를 동시에 이용하면 1시간 40분,
+B와 C를 동시에 이용하면 2시간, A와 C를 동시에 이용하면 2시간 30분이 걸린다.
+세 개의 호스 A, B, C를 동시에 이용해 30분간 물을 받은 후
+A를 제외하고 B와 C만을 동시에 이용하여 수영장에 물을 가득 채우려면 몇 분 더 받아야 하는가?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$75$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 3번 (대수)\par
+\textbf{정답풀이 : } 수영장 전체를 \(1\)이라 하고, 호스 A, B, C가 1분 동안 채우는 물의 양을 각각 \(a\), \(b\), \(c\)라 하자.\\
+1시간 40분은 \(100\)분이므로 \(a+b=\dfrac{1}{100}\)이고, \(b+c=\dfrac{1}{120}\), \(a+c=\dfrac{1}{150}\)이다.\\
+세 식을 모두 더하면
+\(2(a+b+c)=\dfrac{1}{100}+\dfrac{1}{120}+\dfrac{1}{150}=\dfrac{6+5+4}{600}=\dfrac{1}{40}\)
+이므로 \(a+b+c=\dfrac{1}{80}\)이다.\\
+세 호스로 30분간 받은 물의 양은 \(\dfrac{30}{80}=\dfrac{3}{8}\)이고, 남은 양은 \(\dfrac{5}{8}\)이다.\\
+B와 C가 1분에 \(\dfrac{1}{120}\)을 채우므로 걸리는 시간은
+\(\dfrac{5}{8}\div\dfrac{1}{120}=\dfrac{5}{8}\times120=75\)분이다.
+\begin{flushright}
+  정답 $75$
+\end{flushright}
+}
+\end{problem}
+
+% 9번 [5점] — 정수 (2023년 한국주니어수학올림피아드 3번)
+\begin{problem}{}
+다음 조건을 만족하는 두 자리 자연수 \(n\)의 개수를 구하시오.
+\begin{conditionbox}
+\(n\)의 십의 자릿수와 일의 자릿수를 바꾸면 \(n\)보다 작은 두 자리 자연수 \(m\)을 얻으며,
+두 수의 차 \(n-m\)은 어떤 자연수의 제곱이다.
+\end{conditionbox}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$13$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 3번 (정수)\par
+\textbf{정답풀이 : } \(n=10a+b\)라 하면 \(m=10b+a\)이고, \(m\)도 두 자리 수이므로 \(b\ge1\)이다.\\
+\(n-m=9(a-b)>0\)이므로 \(a>b\)이다.\\
+\(9(a-b)\)가 제곱수가 되려면 \(a-b\)가 제곱수여야 하는데 \(1\le a-b\le 8\)이므로
+\(a-b=1\) 또는 \(a-b=4\)이다.\\
+\(a-b=1\)인 경우: \((a,b)=(2,1),(3,2),\dots,(9,8)\)로 \(8\)개이다.\\
+\(a-b=4\)인 경우: \((a,b)=(5,1),(6,2),\dots,(9,5)\)로 \(5\)개이다.\\
+따라서 조건을 만족하는 \(n\)은 모두 \(8+5=13\)개이다.
+\begin{flushright}
+  정답 $13$
+\end{flushright}
+}
+\end{problem}
+
+% 10번 [5점] — 기하 (2010년 제24회 KMO 중등부 1차 3번)
+\begin{problem}{}
+두 삼각형 \(ABC\)와 \(DEF\)에서
+\[
+\angle A=60^\circ,\ \overline{AB}=36,\ \overline{AC}=40
+\]
+이고,
+\[
+\angle D=60^\circ,\ \overline{DE}=18
+\]
+이다. \(\angle ABC+\angle DEF=180^\circ\)일 때, 선분 \(DF\)의 길이를 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$180$}
+\Solution{%
+\textbf{출처 : } 2010년 제24회 KMO 중등부 1차 3번 (기하)\par
+\textbf{정답풀이 : } \textbf{출제의도:} 두 삼각형에서 크기가 같은 각과 보각 조건을 사인법칙으로 연결하여 변의 길이를 구하는 문제이다.
+}
+\end{problem}
+
+% 11번 [5점] — 정수 (2025년 제39회 KMO 중등부 1차 3번)
+\begin{problem}{}
+100 이하의 양의 정수 \(a\), \(b\)가 다음 등식을 만족할 때, 가능한 \(a\) 중 가장 큰 값을 구하여라.
+\[
+a^2 - a = 13(b^2-b)
+\]
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$78$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 3번 (정수)\par
+\textbf{정답풀이 : } \(a(a-1)=13b(b-1)\)에서 \(a\)와 \(a-1\)은 서로소이므로 \(13\)은 \(a\) 또는 \(a-1\) 중 하나만을 나눈다.\\
+즉 \(a\equiv0\) 또는 \(1\pmod{13}\)이어야 한다.\\
+\(100\) 이하에서 이를 만족하는 값을 큰 순서로 나열하면 \(92,\;91,\;79,\;78,\dots\)이다.\\
+각 후보에 대해 \(\dfrac{a(a-1)}{13}\)이 \(b(b-1)\) 꼴인지, 즉 \(1+4\times\dfrac{a(a-1)}{13}\)이 완전제곱수인지 확인한다.\\
+\(a=92\)일 때 \(\dfrac{a(a-1)}{13}=644\)이고 \(1+4\times644=2577\)은 완전제곱수가 아니다.\\
+\(a=91\)일 때 \(\dfrac{a(a-1)}{13}=630\)이고 \(1+4\times630=2521\)은 완전제곱수가 아니다.\\
+\(a=79\)일 때 \(\dfrac{a(a-1)}{13}=474\)이고 \(1+4\times474=1897\)은 완전제곱수가 아니다.\\
+\(a=78\)일 때 \(\dfrac{a(a-1)}{13}=462\)이고 \(1+4\times462=1849=43^2\)이므로\\
+\(b=\dfrac{1+43}{2}=22\)로 조건을 만족한다.\\
+따라서 가능한 \(a\)의 최댓값은 \(78\)이다.
+\begin{flushright}
+  정답 $78$
+\end{flushright}
+}
+\end{problem}
+
+% 12번 [5점] — 대수 (2021년 한국주니어수학올림피아드 2교시 4번)
+\begin{problem}{}
+다음 그림과 같이 직사각형 \(AEHD\)를 세 개의 작은 직사각형으로 분할했을 때,
+\(\overline{AC} = 14\), \(\overline{FH} = 20\)이고, 직사각형 \(AEFB\)의 넓이는 \(58\),
+직사각형 \(CGHD\)의 넓이는 \(100\)이다. 전체 직사각형 \(AEHD\)의 넓이는?
+
+\par\centering
+\begin{tikzpicture}[x=0.75cm, y=0.75cm, line width=0.6pt]
+  \fill[gray!40] (0,0) rectangle (2.8,1.6);
+  \fill[gray!40] (4.4,0) rectangle (9,1.6);
+  \draw (0,0) rectangle (9,1.6);
+  \draw (2.8,0) -- (2.8,1.6);
+  \draw (4.4,0) -- (4.4,1.6);
+  \node[above] at (0,1.6) {$A$};
+  \node[above] at (2.8,1.6) {$B$};
+  \node[above] at (4.4,1.6) {$C$};
+  \node[above] at (9,1.6) {$D$};
+  \node[below] at (0,0) {$E$};
+  \node[below] at (2.8,0) {$F$};
+  \node[below] at (4.4,0) {$G$};
+  \node[below] at (9,0) {$H$};
+  \node at (1.4,0.8) {$58$};
+  \node at (6.7,0.8) {$100$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$198$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 4번 (대수)\par
+\textbf{정답풀이 : } 세 직사각형의 가로를 왼쪽부터 \(x\), \(y\), \(z\), 세로(높이)를 \(h\)라 하자.\\
+\(\overline{AC} = x + y = 14\), \(\overline{FH} = y + z = 20\)이고 \(xh = 58\), \(zh = 100\)이다.\\
+두 식의 차에서 \(z - x = (y+z) - (x+y) = 6\)이고, 넓이의 차에서 \((z - x)h = 100 - 58 = 42\)이므로\\
+\(h = 42 \div 6 = 7\)이다.\\
+전체 넓이는\\
+\(h(x + y + z) = h(x + y) + hz = 7 \times 14 + 100 = 98 + 100 = 198\)\\
+이다.
+\begin{flushright}
+  정답 $198$
+\end{flushright}
+}
+\end{problem}
+
+% 13번 [5점] — 조합 (2010년 제24회 KMO 중등부 1차 4번)
+\begin{problem}{}
+\(8\)개의 수 \(1,1,1,1,2,3,4,5\) 중 \(4\)개를 택하여 만들 수 있는 네 자리 양의 정수의 개수를 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$209$}
+\Solution{%
+\textbf{출처 : } 2010년 제24회 KMO 중등부 1차 4번 (조합)\par
+\textbf{정답풀이 : } \textbf{출제의도:} 중복되는 원소가 있는 다중집합에서 만들 수 있는 서로 다른 정수의 개수를 세는 문제이다.
+}
+\end{problem}
+
+% 14번 [5점] — 기하 (2022년 한국주니어수학올림피아드 6번)
+\begin{problem}{}
+다음 그림에서 평행사변형 \(ABCD\)의 넓이는 36, \(\triangle ABE\)의 넓이는 6,
+\(\triangle AFD\)의 넓이는 9이다. 이때 \(\triangle AEF\)의 넓이는?
+
+\par\centering
+\begin{tikzpicture}[scale=1.0, line width=0.5pt]
+  \draw (0,0) -- (4.6,0) -- (5.6,2) -- (1,2) -- cycle;
+  \draw (1,2) -- (1.53,0) -- (5.1,1) -- cycle;
+  \node[above] at (1,2) {$A$};
+  \node[above] at (5.6,2) {$D$};
+  \node[below left] at (0,0) {$B$};
+  \node[below] at (4.6,0) {$C$};
+  \node[below] at (1.53,0) {$E$};
+  \node[right] at (5.1,1) {$F$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$15$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 6번 (기하)\par
+\textbf{정답풀이 : } 변 \(BC\)를 밑변으로 할 때 평행사변형의 높이를 \(h\)라 하면 \(\overline{BC}\times h=36\)이다.\\
+\(\triangle ABE\)의 넓이는 \(\dfrac{1}{2}\overline{BE}\times h=6\)이므로
+\(\overline{BE}\times h=12\), 즉 \(\overline{BE}=\dfrac{1}{3}\overline{BC}\)이고
+\(\overline{EC}=\dfrac{2}{3}\overline{BC}\)이다.\\
+마찬가지로 변 \(CD\)를 밑변으로 하면 \(A\)에서 직선 \(CD\)까지의 거리 \(h'\)에 대해
+\(\overline{CD}\times h'=2\times(\triangle ACD\text{의 넓이})=36\)이고,
+\(\triangle AFD\)의 넓이가 \(\dfrac{1}{2}\overline{FD}\times h'=9\)이므로
+\(\overline{FD}=\dfrac{1}{2}\overline{CD}\), 즉 \(F\)는 \(CD\)의 중점이다.\\
+\(\triangle ECF\)는 \(\triangle BCD\)와 꼭지각 \(C\)를 공유하고 두 변의 비가
+\(\dfrac{2}{3}\), \(\dfrac{1}{2}\)이므로 넓이는
+\(\dfrac{2}{3}\times\dfrac{1}{2}\times(\triangle BCD\text{의 넓이})
+=\dfrac{1}{3}\times18=6\)이다.\\
+따라서 \(\triangle AEF=36-6-9-6=15\)이다.
+\begin{flushright}
+  정답 $15$
+\end{flushright}
+}
+\end{problem}
+
+% 15번 [5점] — 기하 (2021년 한국주니어수학올림피아드 1교시 7번)
+\begin{problem}{}
+정육각형 \(ABCDEF\)의 변 \(AB\), \(BC\), \(CD\), \(DE\), \(EF\), \(FA\)에 대하여 각각
+꼭짓점 \(A\), \(B\), \(C\), \(D\), \(E\), \(F\)로부터 변의 길이의 \(\dfrac{1}{10}\)이 되는 지점에
+그림과 같이 점 \(P\), \(Q\), \(R\), \(S\), \(T\), \(U\)를 잡았다. 육각형 \(ABCDEF\)의 넓이가
+\(100\)이라면, 육각형 \(PQRSTU\)의 넓이는?
+
+\par\centering
+\begin{tikzpicture}[scale=1.0, line width=0.6pt]
+  \fill[gray!40] (-0.88,-1.905) -- (1.21,-1.7145) -- (2.09,0.1905)
+    -- (0.88,1.905) -- (-1.21,1.7145) -- (-2.09,-0.1905) -- cycle;
+  \draw (-1.1,-1.905) -- (1.1,-1.905) -- (2.2,0) -- (1.1,1.905)
+    -- (-1.1,1.905) -- (-2.2,0) -- cycle;
+  \foreach \x/\y in {-0.88/-1.905, 1.21/-1.7145, 2.09/0.1905, 0.88/1.905, -1.21/1.7145, -2.09/-0.1905}
+    \fill (\x,\y) circle (1.6pt);
+  \node[below] at (-1.15,-1.95) {$A$};
+  \node[below] at (1.15,-1.95) {$B$};
+  \node[right] at (2.25,0) {$C$};
+  \node[above] at (1.15,1.95) {$D$};
+  \node[above] at (-1.15,1.95) {$E$};
+  \node[left] at (-2.25,0) {$F$};
+  \node[above] at (-0.88,-1.85) {$P$};
+  \node[above left] at (1.16,-1.62) {$Q$};
+  \node[left] at (1.95,0.19) {$R$};
+  \node[below] at (0.88,1.85) {$S$};
+  \node[below right] at (-1.25,1.6) {$T$};
+  \node[right] at (-1.95,-0.19) {$U$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$91$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 7번 (기하)\par
+\textbf{정답풀이 : } 정육각형의 한 변의 길이를 \(s\)라 하자. 정육각형은 한 변의 길이가 \(s\)인 정삼각형 여섯 개로
+나뉘므로, 정삼각형 하나의 넓이를 \(T\)라 하면 \(6T = 100\)이다.\\
+육각형 \(PQRSTU\)는 정육각형에서 여섯 개의 귀퉁이 삼각형을 잘라낸 것이다.
+예를 들어 꼭짓점 \(B\)의 귀퉁이 삼각형 \(PBQ\)는
+\(\overline{PB} = \dfrac{9}{10}s\), \(\overline{BQ} = \dfrac{1}{10}s\)이고 끼인각이
+\(120^\circ\)이다.\\
+끼인각이 같은 두 삼각형의 넓이는 끼인각을 이루는 두 변의 곱에 비례한다.
+정삼각형 \(T\)를 끼인각 \(120^\circ\)로 다시 보면, 한 변 \(s\)인 정삼각형과
+두 변이 \(\dfrac{9}{10}s\), \(\dfrac{1}{10}s\)이고 끼인각 \(120^\circ\)인 삼각형을 비교할 수 있다:
+변 \(s\), \(s\), 끼인각 \(120^\circ\)인 삼각형의 넓이는 정삼각형과 같은 \(T\)이므로\\
+(귀퉁이 삼각형의 넓이) \(= \dfrac{9}{10} \times \dfrac{1}{10} \times T = \dfrac{9}{100}T\)\\
+이다. 귀퉁이 여섯 개의 넓이 합은
+\(6 \times \dfrac{9}{100}T = \dfrac{54}{100} \times \dfrac{100}{6} = 9\)이다.\\
+따라서 육각형 \(PQRSTU\)의 넓이는 \(100 - 9 = 91\)이다.
+\begin{flushright}
+  정답 $91$
+\end{flushright}
+}
+\end{problem}
+
+% 16번 [6점] — 기하 (2021년 한국주니어수학올림피아드 2교시 7번)
+\begin{problem}{}
+다음 그림에서 \(\angle ABC = 50^\circ\), \(\angle ACB = 25^\circ\)이고,
+\(\overline{AB} = \overline{CD}\)이다. \(\angle BAD\)는 몇 도(\(^\circ\))인가?
+
+\par\centering
+\begin{tikzpicture}[scale=1.05, line width=0.6pt]
+  \draw (0,0) -- (2.25,2.68) -- (8,0) -- cycle;
+  \draw (2.25,2.68) -- (4.5,0);
+  % 각 표시
+  \draw (0.85,0) arc (0:50:0.85);
+  \node at (1.35,0.4) {$50^\circ$};
+  \draw (6.8,0) arc (180:155:1.2);
+  \node at (6.35,0.33) {$25^\circ$};
+  \draw (2.9412,1.9078) arc (-49.98:-25:1.02);
+  \draw (3.0311,2.0148) arc (-49.98:-25:1.13);
+  % 같은 길이 표시 (AB, CD)
+  \draw (1.0555,1.4335) -- (1.1945,1.2465);
+  \draw (1.1755,1.5335) -- (1.3145,1.3465);
+  \draw (6.15,-0.14) -- (6.15,0.14);
+  \draw (6.35,-0.14) -- (6.35,0.14);
+  \node[below left] at (0,0) {$B$};
+  \node[above] at (2.25,2.68) {$A$};
+  \node[below] at (4.5,0) {$D$};
+  \node[below right] at (8,0) {$C$};
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$80$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 7번 (기하)\par
+\textbf{정답풀이 : } \(\angle BAC = 180^\circ - 50^\circ - 25^\circ = 105^\circ\)이다.\\
+선분 \(BC\) 위에 \(\angle AD'B = 50^\circ\)가 되는 점 \(D'\)을 잡자.
+삼각형 \(ABD'\)은 \(\angle ABD' = \angle AD'B = 50^\circ\)인 이등변삼각형이므로
+\(\overline{AD'} = \overline{AB}\)이다.\\
+삼각형 \(AD'C\)에서 \(\angle AD'C = 180^\circ - 50^\circ = 130^\circ\),
+\(\angle ACD' = 25^\circ\)이므로 \(\angle D'AC = 180^\circ - 130^\circ - 25^\circ = 25^\circ\)이다.\\
+즉 삼각형 \(AD'C\)는 \(\angle D'AC = \angle D'CA\)인 이등변삼각형이고
+\(\overline{D'C} = \overline{D'A} = \overline{AB}\)이다.\\
+그런데 선분 \(BC\) 위에서 \(\overline{CD} = \overline{AB}\)인 점 \(D\)는
+\(C\)로부터의 거리로 유일하게 정해지므로 \(D = D'\)이다.\\
+따라서 \(\angle BAD = \angle BAC - \angle DAC = 105^\circ - 25^\circ = 80^\circ\)이다.
+\begin{flushright}
+  정답 $80$
+\end{flushright}
+}
+\end{problem}
+
+% 17번 [6점] — 조합 (2021년 한국주니어수학올림피아드 2교시 8번)
+\begin{problem}{}
+\(1\)L의 휘발유로 \(10\)km를 갈 수 있는 차를 타고 직선도로를 주행하려고 한다.
+출발지점 \(A\)에는 \(90\)L의 휘발유가 있지만, 이 차의 연료통에는 휘발유를 \(60\)L까지만
+담을 수 있다. 최대한 \(A\)로부터 먼 곳까지 주행하기 위하여 일단 휘발유 \(60\)L를 담아
+출발한 후, 도로 상의 한 지점 \(B\)에 일정량의 휘발유를 꺼내어 내려놓고 \(A\)로 돌아와
+남아있는 휘발유 \(30\)L를 담아서 다시 \(B\)로 돌아가 내려놓았던 휘발유를 보충하여 계속
+주행하려고 한다. 이런 방법으로 \(A\)로부터 거리가 최대한 몇 km 되는 곳까지 갈 수 있는가?\\
+(단, 휘발유는 주행 중 연료통에만 담아야 하며, 다른 방법으로는 운반할 수 없다.)
+
+\par\centering
+\begin{tikzpicture}[line width=0.6pt]
+  \draw[->, rounded corners=4pt, line width=0.5pt]
+    (0.1,0.45) -- (1.9,0.45) -- (1.9,0.72) -- (0.18,0.72) -- (0.18,1.0) -- (5.6,1.0);
+  \draw[line width=0.8pt] (0,0) -- (6.6,0);
+  \draw[fill=white] (0,0) circle (2.2pt);
+  \draw[fill=white] (1.9,0) circle (2.2pt);
+  \node[below] at (0,-0.08) {$A$};
+  \node[below] at (1.9,-0.08) {$B$};
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$700$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 8번 (조합)\par
+\textbf{정답풀이 : } \(A\)에서 \(B\)까지의 거리를 \(d\)km라 하면 한 번 이동할 때마다 \(\dfrac{d}{10}\)L가 든다.\\
+차는 \(A \to B\), \(B \to A\), \(A \to B\)로 \(B\)까지의 구간을 세 번 지나므로,
+이 구간에서 소모되는 휘발유는 \(\dfrac{3d}{10}\)L이고, 두 번째로 \(B\)에 도착했을 때
+가진 휘발유(연료통 + 내려놓은 것)는 최대 \(90 - \dfrac{3d}{10}\)L이다.\\
+그런데 연료통에는 \(60\)L까지만 담을 수 있으므로 \(B\)에서 출발할 때 실을 수 있는
+휘발유는 최대 \(60\)L이다.\\
+(i) \(90 - \dfrac{3d}{10} \ge 60\), 즉 \(d \le 100\)이면 \(B\)에서 \(60\)L를 채워
+\(600\)km를 더 갈 수 있으므로 총거리는 \(d + 600\)km이다. \(d\)가 클수록 좋다.\\
+(ii) \(d > 100\)이면 \(B\)에서 채울 수 있는 양이 \(90 - \dfrac{3d}{10}\)L뿐이므로
+총거리는 \(d + 900 - 3d = 900 - 2d\)km로, \(d\)가 클수록 오히려 줄어든다.\\
+따라서 \(d = 100\)일 때가 최적이다: \(60\)L로 출발해 \(B\)에서 \(40\)L를 내려놓고 \(10\)L로
+귀환, 다시 \(30\)L로 출발해 \(B\)에서 \(20\)L가 남을 때 \(40\)L를 보충하면 정확히 \(60\)L가 되어\\
+\(100 + 600 = 700\)km 지점까지 갈 수 있다.
+\begin{flushright}
+  정답 $700$
+\end{flushright}
+}
+\end{problem}
+
+% 18번 [6점] — 조합 (2023년 한국주니어수학올림피아드 8번)
+\begin{problem}{}
+자연수 \(1,2,3,\dots,20\)을 차례로 이어 붙여 얻은 다음 자연수를 생각하자.
+\[
+N=1234567891011121314151617181920
+\]
+이제 \(N\)을 이루는 \(31\)개 숫자에서 \(20\)개를 지운 후 남은 \(11\)개의 숫자들을
+적힌 순서대로 이어 붙여 얻을 수 있는 가장 큰 자연수를 \(M\)이라 하자.
+이때 \(M\)의 각 자릿수의 합을 구하시오.
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$49$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 8번 (조합)\par
+\textbf{정답풀이 : } \(11\)자리 수가 가장 크려면 앞자리부터 차례로 가능한 가장 큰 숫자를 골라야 한다.\\
+첫 숫자는 뒤에 \(10\)개 이상이 남는 범위(\(1\)\(\sim\)\(21\)번째)에서 가장 큰 \(9\)
+(\(9\)번째 숫자)를 고른다.\\
+둘째 숫자는 \(10\)\(\sim\)\(22\)번째 범위에서 가장 큰 \(5\)(\(21\)번째, \(15\)의 일의 자리)를 고른다.\\
+셋째 숫자는 \(22\)\(\sim\)\(23\)번째 범위의 \(6\)(\(23\)번째)이고, 그 뒤로는 남은 숫자를
+모두 써야 하므로 \(16,17,18,19,20\)의 나머지 숫자들이 그대로 이어진다.\\
+따라서 \(M=95617181920\)이고, 각 자릿수의 합은\\
+\(9+5+6+1+7+1+8+1+9+2+0=49\)이다.
+\begin{flushright}
+  정답 $49$
+\end{flushright}
+}
+\end{problem}
+
+% 19번 [6점] — 조합 (2021년 한국주니어수학올림피아드 2교시 9번)
+\begin{problem}{}
+각 면의 대각선의 길이가 \(1\)인 정육면체 모양의 뼈대를 아래 그림과 같이 쌓아올려 만든
+정글짐이 있다. 이 정글짐에 있는 \(36\)개의 빨간색 점 중 세 개를 꼭짓점으로 하여
+한 변의 길이가 \(1\)인 정삼각형을 만들려고 한다. 모두 몇 개의 정삼각형을 만들 수 있는가?
+
+\par\centering
+\begin{tikzpicture}[x={(0.85cm,0cm)}, y={(0.42cm,0.26cm)}, z={(0cm,0.75cm)}, line width=0.5pt]
+  % 아래 블록(3x3x1)의 가로 뼈대
+  \foreach \z in {0,1}{
+    \foreach \i in {0,...,3}{
+      \draw (0,\i,\z) -- (3,\i,\z);
+      \draw (\i,0,\z) -- (\i,3,\z);
+    }
+  }
+  % 세로 기둥 (다리 포함)
+  \foreach \x in {0,...,3}
+    \foreach \y in {0,...,3}
+      \draw (\x,\y,-0.8) -- (\x,\y,1);
+  % 꼭대기 정육면체
+  \draw (1,1,2) -- (2,1,2) -- (2,2,2) -- (1,2,2) -- cycle;
+  \foreach \x/\y in {1/1, 2/1, 1/2, 2/2}
+    \draw (\x,\y,1) -- (\x,\y,2);
+  % 면 대각선 표시
+  \draw[densely dotted, line width=0.7pt] (0,0,0) -- (0,1,1);
+  \node[left, font=\small] at (-0.6,0.3,0.5) {길이 $1$};
+  \draw[->, line width=0.4pt] (-0.55,0.3,0.5) -- (-0.05,0.5,0.5);
+  % 빨간 점
+  \foreach \x in {0,...,3}
+    \foreach \y in {0,...,3}
+      \foreach \z in {0,1}
+        \fill[red] (\x,\y,\z) circle (2pt);
+  \foreach \x/\y in {1/1, 2/1, 1/2, 2/2}
+    \fill[red] (\x,\y,2) circle (2pt);
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$92$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 9번 (조합)\par
+\textbf{정답풀이 : } 작은 정육면체의 모서리를 좌표축과 나란히 놓고 모서리 길이를 한 칸으로 하는 좌표를 쓰자.
+빨간 점은 아래 블록의 격자점 \((x, y, z)\) (\(x, y = 0, 1, 2, 3\), \(z = 0, 1\))
+\(32\)개와 꼭대기 정육면체의 윗면 네 점 \((x, y, 2)\) (\(x, y = 1, 2\))이다.\\
+두 점 사이의 거리가 \(1\)(면 대각선)이 되는 것은 두 좌표가 \(1\)씩 차이나고 한 좌표가 같은
+경우이다. 세 점이 서로 거리 \(1\)이려면, 어떤 격자점 \(q\)에서 세 좌표축 방향으로 한 칸씩
+간 세 점 \(q + (\pm 1, 0, 0)\), \(q + (0, \pm 1, 0)\), \(q + (0, 0, \pm 1)\) 꼴이어야 한다
+(정육면체 한 귀퉁이를 잘라낸 단면). 이때 세 점 중 두 점은 같은 높이 \(z\)에, 한 점은
+한 층 위나 아래에 있다.\\
+(i) 두 점이 \(z = 0\), 한 점이 \(z = 1\): 기준점 \(q\)의 \(x\)는 \(x\), \(x \pm 1\)이 모두
+\(0{\sim}3\)에 들도록 부호마다 \(3\)가지, \(y\)도 \(3\)가지, 부호 \(4\)가지로 \(36\)개.\\
+(ii) 두 점이 \(z = 1\), 한 점이 \(z = 0\): 같은 이유로 \(36\)개.\\
+(iii) 두 점이 \(z = 1\), 한 점이 \(z = 2\): 위층 점 \((q_x, q_y, 2)\)가 윗면 네 점에
+들어야 하므로 \(q_x, q_y = 1, 2\)의 \(4\)가지이고, 이때 아래층 두 점은 부호와 무관하게
+항상 격자 안에 있으므로 부호 \(4\)가지: \(16\)개.\\
+(iv) 두 점이 \(z = 2\), 한 점이 \(z = 1\): 윗면 두 점이 모두 \(x, y = 1, 2\) 안에 있어야
+하므로 \(x\) 방향 \(2\)가지, \(y\) 방향 \(2\)가지: \(4\)개.\\
+따라서 모두 \(36 + 36 + 16 + 4 = 92\)개이다.
+\begin{flushright}
+  정답 $92$
+\end{flushright}
+}
+\end{problem}
+
+% 20번 [6점] — 조합 (2023년 한국주니어수학올림피아드 9번)
+\begin{problem}{}
+자연수 \(1,2,3,\dots,99\)가 적힌 \(99\)개의 카드가 들어있는 상자에 다음 과정을 수행하였다.
+\begin{conditionbox}
+상자에서 세 장의 카드를 꺼내어 버리고, 세 카드에 적힌 수가 \(a\), \(b\), \(c\)였다면
+\(a+b+c-1\)이 적힌 새로운 카드를 상자에 추가한다.\\[2pt]
+상자에 세 장 이상의 카드가 남아있다면 위 과정을 반복하고, 그렇지 않다면 종료한다.
+\end{conditionbox}
+과정이 종료된 후, 상자에 한 장의 카드가 남았다. 이 카드에 적힌 수를 구하시오.
+(답안에는 \(1000\)으로 나눈 나머지를 쓰시오.)
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$901$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 9번 (조합)\par
+\textbf{정답풀이 : } 한 번의 과정마다 카드 수는 세 장 줄고 한 장 늘어 모두 \(2\)장씩 감소한다.\\
+\(99\)장에서 \(1\)장이 남았으므로 과정은 \(\dfrac{99-1}{2}=49\)번 수행되었다.\\
+한 번의 과정마다 상자 속 카드에 적힌 수들의 합은 \(a+b+c\)가 빠지고 \(a+b+c-1\)이
+들어오므로 정확히 \(1\)씩 감소한다.\\
+처음 합은 \(1+2+\cdots+99=\dfrac{99\times100}{2}=4950\)이므로,
+마지막 카드에 적힌 수는 \(4950-49=4901\)이다.\\
+답안 기입 규칙에 따라 \(1000\)으로 나눈 나머지 \(901\)을 쓴다.
+\begin{flushright}
+  정답 $901$
+\end{flushright}
+}
+\end{problem}
+
+% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{3.5pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    배점 & 4 & 4 & 4 & 4 & 4 & 5 & 5 & 5 & 5 & 5 \\ \hline
+    정답 & $4$ & $970$ & $75$ & $252$ & $710$ & $111$ & $66$ & $75$ & $13$ & $180$ \\ \hline\hline
+    문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\ \hline
+    배점 & 5 & 5 & 5 & 5 & 5 & 6 & 6 & 6 & 6 & 6 \\ \hline
+    정답 & $78$ & $198$ & $209$ & $15$ & $91$ & $80$ & $700$ & $49$ & $92$ & $901$ \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions

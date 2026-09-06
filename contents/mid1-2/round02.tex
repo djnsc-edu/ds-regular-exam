@@ -1,0 +1,969 @@
+% ========================================================================
+%  contents/mid1-2/round02.tex — 의대반 정기고사 중1-2 제2회
+%  시험 범위: II. 작도와 합동 / III. 평면도형
+%  30문항 · 80분 · 100점 (1~3번 2점 / 4~17번 3점 / 18~30번 4점)
+%
+%  30문항 전부 「에이급수학 중등 1-하」 원문 문항이다.
+%  출처(책 쪽수·단계·번호)는 해설지의 「출처 : 」 줄에 표시된다.
+%  문항 소스: sources/agp2-작도와합동-원문.tex, sources/agp3-평면도형-원문.tex
+% ========================================================================
+
+%%%%%%%%%%  1번 [2점]  (agp3 1번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 94쪽 B단계 02번 (1)> (기본)}
+다음 그림의 정오각형 $\mathrm{ABCDE}$에서 $\angle\mathrm{ACB}$의 크기를 구하여라.
+\probpoints{2}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+  \coordinate (A) at (90:1.2); \coordinate (B) at (162:1.2);
+  \coordinate (C) at (234:1.2); \coordinate (D) at (306:1.2);
+  \coordinate (E) at (18:1.2);
+  \draw (A) -- (B) -- (C) -- (D) -- (E) -- cycle;
+  \draw (A) -- (C); \draw (B) -- (E);
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[below] at (D) {$\mathrm{D}$};
+  \node[right] at (E) {$\mathrm{E}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$36$}
+\Solution{%
+\textbf{출제의도 : } 정다각형의 내각과 이등변삼각형의 성질을 이어 쓸 수 있는가?\par
+\textbf{정답풀이 : } 정오각형의 한 내각의 크기는
+$\dfrac{(5-2)\times180^\circ}{5}=108^\circ$이다.\\
+$\triangle\mathrm{ABC}$에서 $\overline{\mathrm{AB}}=\overline{\mathrm{BC}}$이므로 이등변삼각형이고
+$\angle\mathrm{ABC}=108^\circ$이므로
+$$\angle\mathrm{ACB}=\angle\mathrm{BAC}=\frac{180^\circ-108^\circ}{2}=36^\circ$$\par
+\begin{flushright}정답 $36$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  2번 [2점]  (agp3 3번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 94쪽 B단계 03번 (1)> (기본)}
+다음 그림에서 원 $\mathrm{O}$의 둘레를 $8$등분하는 점을 차례로
+$\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$, $\mathrm{D}$, $\mathrm{E}$, $\mathrm{F}$, $\mathrm{G}$, $\mathrm{H}$라 하자.
+$\angle\mathrm{DOE}$의 크기를 구하여라.
+\probpoints{2}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+  \draw (0,0) circle (1.2);
+  \foreach \a/\n/\p in {90/A/above, 135/B/above left, 180/C/left, 225/D/below left,
+                        270/E/below, 315/F/below right, 0/G/right, 45/H/above right}
+    { \filldraw (\a:1.2) circle (0.7pt); \node[\p] at (\a:1.2) {$\mathrm{\n}$}; }
+  \draw (135:1.2) -- (315:1.2); \draw (180:1.2) -- (0:1.2);
+  \draw (90:1.2) -- (270:1.2); \draw (225:1.2) -- (45:1.2);
+  \node[below right] at (0,0) {$\mathrm{O}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$45$}
+\Solution{%
+\textbf{출제의도 : } 원의 중심각이 호의 길이에 비례함을 이해하고 있는가?\par
+\textbf{정답풀이 : } 원의 둘레를 $8$등분하였으므로 이웃한 두 점이 이루는 중심각은
+$$360^\circ\div8=45^\circ$$
+$\mathrm{D}$와 $\mathrm{E}$는 이웃한 점이므로 $\angle\mathrm{DOE}=45^\circ$.\par
+\begin{flushright}정답 $45$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  3번 [2점]  (agp3 4번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 94쪽 B단계 03번 (2)> (기본)}
+원 $\mathrm{O}$의 둘레를 $8$등분하는 점을 차례로
+$\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$, $\mathrm{D}$, $\mathrm{E}$, $\mathrm{F}$, $\mathrm{G}$, $\mathrm{H}$라 할 때,
+$\angle\mathrm{BOE}$의 크기를 구하여라.
+\probpoints{2}
+\vfill
+\answerline
+\Answer{$135$}
+\Solution{%
+\textbf{출제의도 : } 여러 칸에 걸친 중심각을 셀 수 있는가?\par
+\textbf{정답풀이 : } $\mathrm{B}$에서 $\mathrm{E}$까지는 $\mathrm{B}\to\mathrm{C}\to\mathrm{D}\to\mathrm{E}$로
+세 칸이므로
+$$\angle\mathrm{BOE}=45^\circ\times3=135^\circ$$\par
+\begin{flushright}정답 $135$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  4번 [3점]  (agp3 2번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 94쪽 B단계 02번 (2)> (표준)}
+정오각형 $\mathrm{ABCDE}$에서 $\overline{\mathrm{AC}}$와 $\overline{\mathrm{BE}}$의 교점을 $\mathrm{F}$라 할 때,
+$\angle\mathrm{AFB}$의 크기를 구하여라.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$108$}
+\Solution{%
+\textbf{출제의도 : } 정오각형의 두 대각선이 만드는 각을 구할 수 있는가?\par
+\textbf{정답풀이 : } $\triangle\mathrm{ABC}$에서 $\angle\mathrm{BAC}=36^\circ$이고,
+$\triangle\mathrm{ABE}$에서 $\overline{\mathrm{AB}}=\overline{\mathrm{AE}}$,
+$\angle\mathrm{BAE}=108^\circ$이므로
+$$\angle\mathrm{ABE}=\angle\mathrm{AEB}=\frac{180^\circ-108^\circ}{2}=36^\circ$$
+따라서 $\triangle\mathrm{ABF}$에서
+$$\angle\mathrm{AFB}=180^\circ-36^\circ-36^\circ=108^\circ$$\par
+\begin{flushright}정답 $108$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  5번 [3점]  (agp3 5번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 94쪽 B단계 03번 (3)> (표준)}
+원 $\mathrm{O}$의 둘레를 $8$등분하는 점을 차례로
+$\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$, $\mathrm{D}$, $\mathrm{E}$, $\mathrm{F}$, $\mathrm{G}$, $\mathrm{H}$라 할 때,
+$\angle\mathrm{EOH}$는 $\angle\mathrm{BOD}$의 몇 배인지 구하여라.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$\frac{3}{2}$}
+\Solution{%
+\textbf{출제의도 : } 두 중심각의 비를 구할 수 있는가?\par
+\textbf{정답풀이 : } $\mathrm{E}$에서 $\mathrm{H}$까지는 세 칸이므로
+$\angle\mathrm{EOH}=45^\circ\times3=135^\circ$,
+$\mathrm{B}$에서 $\mathrm{D}$까지는 두 칸이므로
+$\angle\mathrm{BOD}=45^\circ\times2=90^\circ$이다.
+따라서
+$$\frac{135^\circ}{90^\circ}=\frac{3}{2}\ (\text{배})$$\par
+\begin{flushright}정답 $\frac{3}{2}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  6번 [3점]  (agp3 6번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 95쪽 B단계 04번> (표준)}
+다음 그림에서 $\angle\mathrm{A}=80^\circ$이고
+$\angle\mathrm{ABI}=\angle\mathrm{IBC}$, $\angle\mathrm{ACI}=\angle\mathrm{ICB}$일 때,
+$\angle x$의 크기를 구하여라.
+\probpoints{3}
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+  \coordinate (A) at (0,1.9); \coordinate (B) at (-1.9,0); \coordinate (C) at (1.9,0);
+  \coordinate (I) at (0,0.62);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (B) -- (I) -- (C); \draw (A) -- (I);
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[right] at (C) {$\mathrm{C}$}; \node[above right] at (I) {$\mathrm{I}$};
+  \node at (0,1.6) {\scriptsize $80^\circ$};
+  \node at (0,0.38) {\scriptsize $x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$130$}
+\Solution{%
+\textbf{출제의도 : } 두 내각의 이등분선이 만드는 각을 일반적으로 구할 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{B}=2b$, $\angle\mathrm{C}=2c$라 하면
+$80^\circ+2b+2c=180^\circ$이므로 $b+c=50^\circ$이다.
+$\triangle\mathrm{IBC}$에서
+$$\angle x=180^\circ-(b+c)=180^\circ-50^\circ=130^\circ$$
+(일반적으로 $\angle\mathrm{BIC}=90^\circ+\dfrac{1}{2}\angle\mathrm{A}$이다.)\par
+\begin{flushright}정답 $130$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  7번 [3점]  (agp3 7번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 95쪽 B단계 05번> (표준)}
+다음 그림에서 $\angle x$의 크기를 구하여라.
+\probpoints{3}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (L) at (0,0); \coordinate (R) at (5.2,0);
+  \coordinate (M) at (3.3,0); \coordinate (T) at (2.4,1.6);
+  \draw (L) -- (R); \draw (L) -- (T) -- (R); \draw (T) -- (M);
+  \node at (0.55,0.2) {\scriptsize $40^\circ$};
+  \node at (3.62,0.22) {\scriptsize $150^\circ$};
+  \node at (4.78,0.24) {\scriptsize $20^\circ$};
+  \node at (2.4,1.3) {\scriptsize $x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$120$}
+\Solution{%
+\textbf{출제의도 : } 삼각형의 외각의 성질을 두 번 적용할 수 있는가?\par
+\textbf{정답풀이 : } 꼭짓점을 $\mathrm{T}$, 밑변의 왼쪽 끝을 $\mathrm{L}$,
+가운데 점을 $\mathrm{M}$, 오른쪽 끝을 $\mathrm{R}$라 하자.\\
+$\angle\mathrm{TMR}=150^\circ$는 $\triangle\mathrm{TLM}$의 외각이므로
+$$150^\circ=40^\circ+\angle\mathrm{LTM},\qquad \angle\mathrm{LTM}=110^\circ$$
+$\triangle\mathrm{TMR}$에서
+$$\angle\mathrm{MTR}=180^\circ-150^\circ-20^\circ=10^\circ$$
+따라서 $\angle x=\angle\mathrm{LTM}+\angle\mathrm{MTR}=110^\circ+10^\circ=120^\circ$.\par
+\begin{flushright}정답 $120$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  8번 [3점]  (agp3 10번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 96쪽 B단계 08번> (표준)}
+다음 그림에서 $\angle\mathrm{ABC}$의 이등분선과 $\angle\mathrm{ACD}$의 이등분선의 교점을
+$\mathrm{E}$라 하자. $\angle\mathrm{BEC}=54^\circ$일 때, $\angle x$의 크기를 구하여라.
+\probpoints{3}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (B) at (0,0); \coordinate (C) at (3.4,0); \coordinate (D) at (4.1,0);
+  \coordinate (A) at (1.5,1.15); \coordinate (E) at (4.05,1.5);
+  \draw (B) -- (D); \draw (B) -- (A) -- (C);
+  \draw (B) -- (E); \draw (C) -- (E); \draw (A) -- (C);
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[below right] at (D) {$\mathrm{D}$};
+  \node[above right] at (E) {$\mathrm{E}$};
+  \node at (1.5,0.86) {\scriptsize $x$};
+  \node at (3.72,1.28) {\scriptsize $54^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$108$}
+\Solution{%
+\textbf{출제의도 : } 내각의 이등분선과 외각의 이등분선이 만드는 각의 성질을 아는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{ABC}=2b$, $\angle\mathrm{ACD}=2c$라 하면
+$2c$는 $\triangle\mathrm{ABC}$의 외각이므로
+$$2c=\angle x+2b$$
+$\triangle\mathrm{EBC}$에서 $\angle\mathrm{ECD}=c$는 외각이므로
+$$c=b+\angle\mathrm{BEC}$$
+두 식에서 $\angle x=2c-2b=2(c-b)=2\angle\mathrm{BEC}$이다.
+따라서
+$$\angle x=2\times54^\circ=108^\circ$$\par
+\begin{flushright}정답 $108$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  9번 [3점]  (agp3 11번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 96쪽 B단계 09번> (표준)}
+다음 그림에서 $\angle x$의 크기를 구하여라.
+\probpoints{3}
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (P1) at (0.3,1.9); \coordinate (P2) at (4.1,1.9);
+  \coordinate (P3) at (2.95,0); \coordinate (P4) at (0,0);
+  \coordinate (V) at (1.15,1.28);
+  \draw (P1) -- (P2) -- (P3) -- (P4) -- (V) -- cycle;
+  \node at (0.55,1.72) {\scriptsize $50^\circ$};
+  \node at (3.72,1.72) {\scriptsize $60^\circ$};
+  \node at (2.66,0.22) {\scriptsize $120^\circ$};
+  \node at (0.36,0.2) {\scriptsize $50^\circ$};
+  \node at (0.93,1.24) {\scriptsize $x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$100$}
+\Solution{%
+\textbf{출제의도 : } 오목한 다각형에서 내각의 합을 이용할 수 있는가?\par
+\textbf{정답풀이 : } 이 도형은 오목한 오각형이므로 내각의 크기의 합은
+$$(5-2)\times180^\circ=540^\circ$$
+움푹 들어간 꼭짓점의 내각은 $360^\circ-\angle x$이므로
+$$50^\circ+60^\circ+120^\circ+50^\circ+(360^\circ-\angle x)=540^\circ$$
+$640^\circ-\angle x=540^\circ$에서 $\angle x=100^\circ$.\par
+\begin{flushright}정답 $100$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  10번 [3점]  (agp3 16번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 97쪽 B단계 12번 (2)> (표준)}
+호 $\mathrm{AB}$와 호 $\mathrm{CD}$의 길이의 비가 $2:3$이고 $\angle\mathrm{COD}=75^\circ$이다.
+네 점이 원 위에 $\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$, $\mathrm{D}$의 순서로 있고
+$\overset{\frown}{\mathrm{BC}}=2\,\overset{\frown}{\mathrm{AB}}$일 때, $\angle\mathrm{AOC}$의 크기를 구하여라.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$150$}
+\Solution{%
+\textbf{출제의도 : } 호의 길이의 비를 중심각으로 옮겨 더할 수 있는가?\par
+\textbf{정답풀이 : } (1)에서 $\angle\mathrm{AOB}=50^\circ$이다.
+$\overset{\frown}{\mathrm{BC}}=2\,\overset{\frown}{\mathrm{AB}}$이므로
+$$\angle\mathrm{BOC}=2\times50^\circ=100^\circ$$
+따라서
+$$\angle\mathrm{AOC}=\angle\mathrm{AOB}+\angle\mathrm{BOC}=50^\circ+100^\circ=150^\circ$$\par
+\begin{flushright}정답 $150$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  11번 [3점]  (agp3 17번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 97쪽 B단계 12번 (3)> (표준)}
+$\angle\mathrm{COD}=75^\circ$인 부채꼴 $\mathrm{COD}$에서 반지름의 길이가 $6\,$cm일 때,
+호 $\mathrm{CD}$의 길이는 $k\pi\,$cm이다. $k$의 값을 구하여라.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$2.5$}
+\Solution{%
+\textbf{출제의도 : } 중심각으로부터 호의 길이를 구할 수 있는가?\par
+\textbf{정답풀이 : }
+$$2\pi\times6\times\frac{75}{360}=12\pi\times\frac{5}{24}=2.5\pi$$
+따라서 $k=2.5$.\par
+\begin{flushright}정답 $2.5$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  12번 [3점]  (agp3 18번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 97쪽 B단계 12번 (4)> (표준)}
+$\angle\mathrm{AOB}=50^\circ$인 부채꼴 $\mathrm{AOB}$에서 반지름의 길이가 $9\,$cm일 때,
+그 넓이는 $k\pi\,\mathrm{cm}^2$이다. $k$의 값을 구하여라.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$11.25$}
+\Solution{%
+\textbf{출제의도 : } 중심각으로부터 부채꼴의 넓이를 구할 수 있는가?\par
+\textbf{정답풀이 : }
+$$\pi\times9^2\times\frac{50}{360}=81\pi\times\frac{5}{36}=11.25\pi$$
+따라서 $k=11.25$.\par
+\begin{flushright}정답 $11.25$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  13번 [3점]  (agp3 20번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 98쪽 B단계 13번 (2)> (표준)}
+중심각의 크기가 $100^\circ$이고 반지름의 길이가 각각 $6\,$cm, $12\,$cm인
+부채꼴 $\mathrm{A}$, $\mathrm{B}$가 있다.
+부채꼴 $\mathrm{B}$의 넓이는 부채꼴 $\mathrm{A}$의 넓이의 몇 배인지 구하여라.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$4$}
+\Solution{%
+\textbf{출제의도 : } 중심각이 같을 때 넓이가 반지름의 제곱에 비례함을 아는가?\par
+\textbf{정답풀이 : } 부채꼴의 넓이는 $\pi r^2\times\dfrac{(\text{중심각})}{360}$이므로
+중심각이 같으면 넓이는 반지름의 제곱에 정비례한다.
+$$\left(\frac{12}{6}\right)^2=2^2=4\ (\text{배})$$\par
+\begin{flushright}정답 $4$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  14번 [3점]  (agp3 21번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 98쪽 B단계 14번> (표준)}
+다음 그림에서 점 $\mathrm{D}$는 $\overline{\mathrm{AC}}$와 $\overline{\mathrm{BP}}$의 교점이다.
+$\angle\mathrm{ADP}=97^\circ$, $\angle\mathrm{DPC}=57^\circ$일 때,
+$\angle\mathrm{DCP}+\angle\mathrm{ACB}+\angle\mathrm{ABC}+\angle\mathrm{BAC}$의 크기를 구하여라.
+\probpoints{3}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (1.9,2.1); \coordinate (B) at (0,0); \coordinate (C) at (3.1,0);
+  \coordinate (P) at (3.75,1.5); \coordinate (D) at (2.63,0.86);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (B) -- (P) -- (C);
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[right] at (P) {$\mathrm{P}$};
+  \node[below left] at (D) {$\mathrm{D}$};
+  \node at (2.42,1.28) {\scriptsize $97^\circ$};
+  \node at (3.28,1.16) {\scriptsize $57^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$220$}
+\Solution{%
+\textbf{출제의도 : } 삼각형의 내각의 합을 통째로 묶어 계산을 줄일 수 있는가?\par
+\textbf{정답풀이 : } $\triangle\mathrm{ABC}$에서
+$$\angle\mathrm{ACB}+\angle\mathrm{ABC}+\angle\mathrm{BAC}=180^\circ$$
+점 $\mathrm{D}$는 $\overline{\mathrm{AC}}$ 위에 있으므로
+$\angle\mathrm{PDC}=180^\circ-97^\circ=83^\circ$이고,
+$\triangle\mathrm{DPC}$에서
+$$\angle\mathrm{DCP}=180^\circ-83^\circ-57^\circ=40^\circ$$
+따라서 구하는 값은 $40^\circ+180^\circ=220^\circ$.\par
+\begin{flushright}정답 $220$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  15번 [3점]  (agp3 22번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 99쪽 B단계 16번> (표준)}
+다음 그림의 원 $\mathrm{O}$에서 $\overline{\mathrm{AB}}$는 원의 지름이고
+$\overline{\mathrm{AC}}\parallel\overline{\mathrm{DO}}$이다.
+원의 둘레의 길이를 $9x$라 하고 $\overset{\frown}{\mathrm{AD}}=x$라 할 때,
+$\overset{\frown}{\mathrm{AC}}+\overset{\frown}{\mathrm{BD}}$의 길이는 $kx$이다. $k$의 값을 구하여라.
+\probpoints{3}
+\begin{center}
+\begin{tikzpicture}[scale=1.35]
+  \draw (0,0) circle (1.2);
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (70:1.2); \coordinate (B) at (250:1.2);
+  \coordinate (C) at (170:1.2); \coordinate (D) at (30:1.2);
+  \draw (A) -- (B); \draw (A) -- (C); \draw (O) -- (D);
+  \node[above] at (A) {$\mathrm{A}$}; \node[below] at (B) {$\mathrm{B}$};
+  \node[left] at (C) {$\mathrm{C}$}; \node[right] at (D) {$\mathrm{D}$};
+  \node[below right] at (O) {$\mathrm{O}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$6$}
+\Solution{%
+\textbf{출제의도 : } 평행선의 엇각과 이등변삼각형으로 중심각을 구해 호의 길이로 옮길 수 있는가?\par
+\textbf{정답풀이 : } 원의 둘레가 $9x$이고 $\overset{\frown}{\mathrm{AD}}=x$이므로
+$$\angle\mathrm{AOD}=360^\circ\times\frac{x}{9x}=40^\circ$$
+$\overline{\mathrm{AC}}\parallel\overline{\mathrm{DO}}$이므로 엇각에 의해
+$\angle\mathrm{OAC}=\angle\mathrm{AOD}=40^\circ$이고,
+$\overline{\mathrm{OA}}=\overline{\mathrm{OC}}$(반지름)이므로
+$\angle\mathrm{OCA}=40^\circ$, 따라서 $\angle\mathrm{AOC}=100^\circ$이다.\\
+또 $\overline{\mathrm{AB}}$가 지름이므로 $\angle\mathrm{BOD}=180^\circ-40^\circ=140^\circ$이다.\\
+호의 길이는 중심각에 정비례하므로
+$$\overset{\frown}{\mathrm{AC}}+\overset{\frown}{\mathrm{BD}}
+=9x\times\frac{100+140}{360}=9x\times\frac{2}{3}=6x$$
+따라서 $k=6$.
+(원문은 「$x$로 나타내어라」이며 답은 $6x$이다.)\par
+\begin{flushright}정답 $6$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  16번 [3점]  (agp3 23번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 99쪽 B단계 17번> (표준)}
+다음 그림과 같이 정육각형 내부에, 정육각형의 한 변을 한 변으로 하는
+정오각형과 정삼각형이 놓여 있다. 이때 $\angle x$의 크기를 구하여라.
+\probpoints{3}
+\begin{center}
+\begin{tikzpicture}[scale=1.7]
+  \draw[line width=0.8pt] (0:1) -- (60:1) -- (120:1) -- (180:1) -- (240:1) -- (300:1) -- cycle;
+  % 위쪽 변 위의 정삼각형 (아래로 향함)
+  \draw (120:1) -- (0,0) -- (60:1);
+  % 아래쪽 변 위의 정오각형 (위로 향함)
+  \draw (240:1) -- (-0.809,0.085) -- (0,0.673) -- (0.809,0.085) -- (300:1);
+  \node at (0.40,0.55) {\scriptsize $x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$96$}
+\Solution{%
+\textbf{출제의도 : } 정다각형의 외각을 이용해 두 변이 이루는 각을 구할 수 있는가?\par
+\textbf{정답풀이 : } 정육각형의 위쪽 변과 아래쪽 변은 모두 수평이다.
+각 변이 수평선과 이루는 방향을 「방향각」으로 재어 보자.\\
+정삼각형은 위쪽 수평 변에서 시작해 한 번 꺾이고, 정삼각형의 외각은
+$\dfrac{360^\circ}{3}=120^\circ$이므로 그 오른쪽 변의 방향각은
+$180^\circ-120^\circ=60^\circ$이다.\\
+정오각형은 아래쪽 수평 변에서 시작해 두 번 꺾이고, 정오각형의 외각은
+$\dfrac{360^\circ}{5}=72^\circ$이므로 오른쪽 위 변의 방향각은
+$2\times72^\circ=144^\circ$이다.\\
+따라서 두 변이 이루는 각은 $144^\circ-60^\circ=84^\circ$이고,
+$\angle x$는 두 변이 만나는 점에서 오른쪽으로 열린 각이므로 그 보각이다.
+$$\angle x=180^\circ-84^\circ=96^\circ$$\par
+\begin{flushright}정답 $96$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  17번 [3점]  (agp3 24번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 99쪽 B단계 18번> (표준)}
+다음 그림에서 표시된 다섯 각의 크기의 합을 구하여라.
+\probpoints{3}
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+  \coordinate (A) at (90:1.15); \coordinate (B) at (162:1.15);
+  \coordinate (C) at (234:1.15); \coordinate (D) at (306:1.15);
+  \coordinate (E) at (18:1.15);
+  \draw (A) -- (B) -- (D) -- (C) -- (E) -- cycle;
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[below] at (D) {$\mathrm{D}$};
+  \node[right] at (E) {$\mathrm{E}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$180$}
+\Solution{%
+\textbf{출제의도 : } 별 모양 도형에서 외각의 성질을 반복해 적용할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{BD}}$와 $\overline{\mathrm{CE}}$의 교점을 $\mathrm{P}$라 하자.
+$\triangle\mathrm{PCD}$에서 $\angle\mathrm{BPC}$는 외각이므로
+$$\angle\mathrm{BPC}=\angle\mathrm{C}+\angle\mathrm{D}$$
+또 $\triangle\mathrm{ABE}$와 점 $\mathrm{P}$를 함께 보면
+$\triangle$의 내각의 합에서
+$$\angle\mathrm{A}+\angle\mathrm{B}+\angle\mathrm{E}+\angle\mathrm{BPC}=180^\circ$$
+두 식을 합하면
+$$\angle\mathrm{A}+\angle\mathrm{B}+\angle\mathrm{C}+\angle\mathrm{D}+\angle\mathrm{E}=180^\circ$$\par
+\begin{flushright}정답 $180$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  18번 [4점]  (agp3 8번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 95쪽 B단계 06번> (발전)}
+다음 그림에서 $\triangle\mathrm{ABC}$와 $\triangle\mathrm{BED}$는 정삼각형이다.
+$\overline{\mathrm{BC}}$와 $\overline{\mathrm{DE}}$의 교점을 $\mathrm{F}$라 할 때,
+$\angle x+\angle y$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \coordinate (B) at (0,0); \coordinate (C) at (3,0); \coordinate (A) at (1.5,2.598);
+  \coordinate (D) at (1.685,1.414); \coordinate (E) at (2.068,-0.752);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (B) -- (D) -- (E) -- (B);
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[right] at (C) {$\mathrm{C}$}; \node[above right] at (D) {$\mathrm{D}$};
+  \node[below] at (E) {$\mathrm{E}$};
+  \node[below right] at (1.935,0) {$\mathrm{F}$};
+  \node at (0.42,0.34) {\scriptsize $x$};
+  \node at (2.02,0.28) {\scriptsize $y$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$120$}
+\Solution{%
+\textbf{출제의도 : } 정삼각형의 각과 외각의 성질을 결합해 두 각의 합을 구할 수 있는가?\par
+\textbf{정답풀이 : } $\angle x=\angle\mathrm{ABD}$이고 $\angle\mathrm{ABC}=60^\circ$이므로
+$$\angle\mathrm{DBF}=\angle\mathrm{DBC}=60^\circ-\angle x$$
+$\triangle\mathrm{BED}$가 정삼각형이므로 $\angle\mathrm{BDF}=\angle\mathrm{BDE}=60^\circ$이다.\\
+$\angle y=\angle\mathrm{DFC}$는 $\triangle\mathrm{BDF}$의 외각이므로
+$$\angle y=\angle\mathrm{DBF}+\angle\mathrm{BDF}=(60^\circ-\angle x)+60^\circ=120^\circ-\angle x$$
+따라서 $\angle x+\angle y=120^\circ$이다. (두 정삼각형의 크기나 기울기에 관계없이 일정하다.)\par
+\begin{flushright}정답 $120$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  19번 [4점]  (agp3 9번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 96쪽 B단계 07번> (발전)}
+다음 그림의 $\triangle\mathrm{ABC}$에서 $\overline{\mathrm{AD}}$는 $\angle\mathrm{A}$의 이등분선이고
+점 $\mathrm{E}$는 $\overline{\mathrm{CA}}$의 연장선 위의 점이다.
+$\angle\mathrm{EAB}=98^\circ$, $\angle\mathrm{ACG}=125^\circ$일 때,
+$\angle x+\angle y$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (F) at (-0.9,0); \coordinate (B) at (-0.35,0);
+  \coordinate (D) at (1.55,0); \coordinate (C) at (3.3,0); \coordinate (G) at (3.9,0);
+  \coordinate (A) at (1.35,2.15); \coordinate (E) at (0.95,2.63);
+  \draw (F) -- (G);
+  \draw (B) -- (A) -- (C); \draw (A) -- (D); \draw (A) -- (E);
+  \filldraw (F) circle (1.0pt); \filldraw (G) circle (1.0pt);
+  \node[below] at (F) {$\mathrm{F}$}; \node[below] at (B) {$\mathrm{B}$};
+  \node[below] at (D) {$\mathrm{D}$}; \node[below] at (C) {$\mathrm{C}$};
+  \node[below] at (G) {$\mathrm{G}$};
+  \node[right] at (A) {$\mathrm{A}$}; \node[above] at (E) {$\mathrm{E}$};
+  \node at (0.72,2.05) {\scriptsize $98^\circ$};
+  \node at (2.98,0.3) {\scriptsize $125^\circ$};
+  \node at (1.28,0.3) {\scriptsize $x$};
+  \node at (-0.6,0.28) {\scriptsize $y$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$233$}
+\Solution{%
+\textbf{출제의도 : } 외각의 성질과 각의 이등분선을 함께 써서 여러 각을 구할 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{ACG}=125^\circ$이므로
+$\angle\mathrm{ACB}=180^\circ-125^\circ=55^\circ$이다.\\
+$\mathrm{E}$가 $\overline{\mathrm{CA}}$의 연장선 위에 있으므로 $\angle\mathrm{EAB}$는
+$\triangle\mathrm{ABC}$의 꼭짓점 $\mathrm{A}$에서의 외각이다. 따라서
+$$98^\circ=\angle\mathrm{ABC}+\angle\mathrm{ACB}=\angle\mathrm{ABC}+55^\circ,
+\qquad \angle\mathrm{ABC}=43^\circ$$
+$\angle\mathrm{BAC}=180^\circ-43^\circ-55^\circ=82^\circ$이고
+$\overline{\mathrm{AD}}$가 이등분선이므로 $\angle\mathrm{BAD}=41^\circ$이다.\\
+$\triangle\mathrm{ABD}$에서
+$$\angle x=\angle\mathrm{ADB}=180^\circ-43^\circ-41^\circ=96^\circ$$
+또 $\angle y=\angle\mathrm{ABF}=180^\circ-43^\circ=137^\circ$이므로
+$$\angle x+\angle y=96^\circ+137^\circ=233^\circ$$\par
+\begin{flushright}정답 $233$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  20번 [4점]  (agp3 12번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 94쪽 B단계 01번> (발전)}
+다음 그림은 $\angle\mathrm{B}=90^\circ$인 직각이등변삼각형 $\mathrm{ABC}$에서
+$\angle\mathrm{B}$의 이등분선과 $\angle\mathrm{C}$의 외각의 이등분선의 교점을 $\mathrm{D}$라 한 것이다.
+$\angle x$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (B) at (0,0); \coordinate (C) at (2,0); \coordinate (A) at (0,2);
+  \coordinate (D) at (3.414,3.414);
+  \draw (-0.5,0) -- (4.2,0);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (B) -- (D); \draw (C) -- (D);
+  \node[left] at (A) {$\mathrm{A}$}; \node[below left] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[above] at (D) {$\mathrm{D}$};
+  \node at (3.25,3.0) {\scriptsize $x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$22.5$}
+\Solution{%
+\textbf{출제의도 : } 내각의 이등분선과 외각의 이등분선이 만드는 각을 구할 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{B}=90^\circ$인 직각이등변삼각형이므로
+$\angle\mathrm{A}=\angle\mathrm{C}=45^\circ$이다.\\
+$\angle\mathrm{DBC}=\dfrac{90^\circ}{2}=45^\circ$이고,
+$\angle\mathrm{C}$의 외각은 $180^\circ-45^\circ=135^\circ$이므로
+그 이등분선이 $\overline{\mathrm{BC}}$의 연장선과 이루는 각은 $67.5^\circ$이다.
+즉 $\triangle\mathrm{DBC}$에서 $\angle\mathrm{DCB}=180^\circ-67.5^\circ=112.5^\circ$이므로
+$$\angle x=\angle\mathrm{BDC}=180^\circ-45^\circ-112.5^\circ=22.5^\circ$$
+(일반적으로 이 각은 $\dfrac{1}{2}\angle\mathrm{A}$와 같다.)\par
+\begin{flushright}정답 $22.5$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  21번 [4점]  (agp3 13번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 97쪽 B단계 10번> (발전)}
+다음 그림의 $\triangle\mathrm{ABC}$에서 $\angle\mathrm{B}$, $\angle\mathrm{C}$의 이등분선을 각각
+$\overline{\mathrm{BD}}$, $\overline{\mathrm{CE}}$라 하고 $\overline{\mathrm{BD}}$와 $\overline{\mathrm{CE}}$의 교점을
+$\mathrm{P}$라 할 때, $\angle\mathrm{ADP}+\angle\mathrm{AEP}=195^\circ$이다.
+이때 $\angle\mathrm{A}$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (0,2.0); \coordinate (B) at (-1.7,0); \coordinate (C) at (1.7,0);
+  \coordinate (D) at (0.72,1.15); \coordinate (E) at (-0.72,1.15);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (B) -- (D); \draw (C) -- (E);
+  \node[above] at (A) {$\mathrm{A}$}; \node[left] at (B) {$\mathrm{B}$};
+  \node[right] at (C) {$\mathrm{C}$};
+  \node[right] at (D) {$\mathrm{D}$}; \node[left] at (E) {$\mathrm{E}$};
+  \node[below] at (0,0.62) {$\mathrm{P}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$50$}
+\Solution{%
+\textbf{출제의도 : } 사각형의 내각의 합과 이등분선이 만드는 각을 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } 두 내각의 이등분선이 만나는 각은
+$\angle\mathrm{BPC}=90^\circ+\dfrac{1}{2}\angle\mathrm{A}$이고,
+$\angle\mathrm{EPD}$는 그 맞꼭지각이므로 크기가 같다.\\
+사각형 $\mathrm{AEPD}$의 네 내각의 크기의 합은 $360^\circ$이므로
+$$\angle\mathrm{A}+\angle\mathrm{AEP}+\angle\mathrm{EPD}+\angle\mathrm{ADP}=360^\circ$$
+$$\angle\mathrm{A}+195^\circ+\left(90^\circ+\frac{1}{2}\angle\mathrm{A}\right)=360^\circ$$
+$\dfrac{3}{2}\angle\mathrm{A}=75^\circ$이므로 $\angle\mathrm{A}=50^\circ$.\par
+\begin{flushright}정답 $50$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  22번 [4점]  (agp3 14번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 97쪽 B단계 11번> (발전)}
+다음 그림에서 $\angle x$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (L) at (0,0); \coordinate (R) at (4.6,0); \coordinate (T) at (2.6,3.3);
+  \coordinate (S) at (3.55,1.7); \coordinate (U) at (1.25,1.6);
+  \draw (L) -- (R) -- (T) -- cycle;
+  \draw (L) -- (S); \draw (R) -- (U);
+  \node at (0.55,0.42) {\scriptsize $25^\circ$};
+  \node at (3.9,0.24) {\scriptsize $42^\circ$};
+  \node at (1.95,0.9) {\scriptsize $135^\circ$};
+  \node at (2.6,2.9) {\scriptsize $x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$68$}
+\Solution{%
+\textbf{출제의도 : } 두 선분의 교점에서 만들어지는 삼각형으로 각을 나누어 볼 수 있는가?\par
+\textbf{정답풀이 : } 왼쪽 아래 꼭짓점을 $\mathrm{L}$, 오른쪽 아래 꼭짓점을 $\mathrm{R}$,
+위 꼭짓점을 $\mathrm{T}$, 두 선분의 교점을 $\mathrm{P}$라 하자.\\
+$\triangle\mathrm{LPR}$에서 $\angle\mathrm{LPR}=135^\circ$이므로
+$$\angle\mathrm{PLR}+\angle\mathrm{PRL}=180^\circ-135^\circ=45^\circ$$
+한편 $\angle\mathrm{TLR}=25^\circ+\angle\mathrm{PLR}$,
+$\angle\mathrm{TRL}=42^\circ+\angle\mathrm{PRL}$이므로
+$$\angle x=180^\circ-\angle\mathrm{TLR}-\angle\mathrm{TRL}
+=180^\circ-(25^\circ+42^\circ)-(\angle\mathrm{PLR}+\angle\mathrm{PRL})$$
+$$=180^\circ-67^\circ-45^\circ=68^\circ$$\par
+\begin{flushright}정답 $68$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  23번 [4점]  (agp2 3번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 68쪽 A단계 03번> (발전)}
+다음 그림에서 사각형 $\mathrm{ABCD}$는 평행사변형이고
+$\triangle\mathrm{ABF}$, $\triangle\mathrm{ADE}$가 정삼각형일 때,
+$\angle\mathrm{FEC}$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (-0.5,-1.5);
+  \coordinate (D) at (2,0);  \coordinate (C) at (1.5,-1.5);
+  \coordinate (F) at (-1.549,-0.317); \coordinate (E) at (1,1.732);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (B) -- (F) -- (A);
+  \draw (A) -- (D) -- (E) -- (A);
+  \draw (E) -- (F); \draw (E) -- (C); \draw (F) -- (C);
+  \node[above right] at (A) {$\mathrm{A}$}; \node[below] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[right] at (D) {$\mathrm{D}$};
+  \node[above] at (E) {$\mathrm{E}$}; \node[left] at (F) {$\mathrm{F}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 여러 합동을 이어 붙여 삼각형이 정삼각형임을 밝힐 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{FAE}=360^\circ-60^\circ-60^\circ-\angle\mathrm{BAD}
+=240^\circ-\angle\mathrm{BAD}$이고, 평행사변형이므로
+$\angle\mathrm{ABC}=180^\circ-\angle\mathrm{BAD}$, $\angle\mathrm{ADC}=180^\circ-\angle\mathrm{BAD}$이다.
+따라서
+$$\angle\mathrm{FBC}=60^\circ+\angle\mathrm{ABC}=240^\circ-\angle\mathrm{BAD}=\angle\mathrm{FAE},\qquad
+\angle\mathrm{EDC}=60^\circ+\angle\mathrm{ADC}=\angle\mathrm{FAE}$$
+$\overline{\mathrm{AF}}=\overline{\mathrm{AB}}=\overline{\mathrm{DC}}$,
+$\overline{\mathrm{AE}}=\overline{\mathrm{AD}}=\overline{\mathrm{BC}}$이므로
+$$\triangle\mathrm{FAE}\equiv\triangle\mathrm{FBC}\equiv\triangle\mathrm{EDC}\quad(\mathrm{SAS})$$
+세 대응변이 모두 같으므로 $\overline{\mathrm{FE}}=\overline{\mathrm{FC}}=\overline{\mathrm{EC}}$,
+즉 $\triangle\mathrm{FEC}$는 정삼각형이다.
+따라서 $\angle\mathrm{FEC}=60^\circ$.\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  24번 [4점]  (agp2 4번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 69쪽 A단계 04번> (발전)}
+다음 그림에서 $\triangle\mathrm{ABC}$는 정삼각형이고 점 $\mathrm{E}$는 $\overline{\mathrm{BA}}$의 연장선 위에,
+점 $\mathrm{D}$는 $\overline{\mathrm{BC}}$의 연장선 위에 있다.
+$\overline{\mathrm{AE}}=\overline{\mathrm{BD}}$이고 $\angle\mathrm{EDB}=83^\circ$일 때,
+$\angle\mathrm{AEC}$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (B) at (0,0); \coordinate (C) at (1,0);
+  \coordinate (A) at (0.5,0.866);
+  \coordinate (D) at (1.54,0); \coordinate (E) at (1.27,2.2);
+  \draw (B) -- (D); \draw (B) -- (E);
+  \draw (A) -- (C); \draw (E) -- (C); \draw (E) -- (D);
+  \node[left] at (B) {$\mathrm{B}$}; \node[below] at (C) {$\mathrm{C}$};
+  \node[below right] at (D) {$\mathrm{D}$};
+  \node[left] at (A) {$\mathrm{A}$}; \node[above] at (E) {$\mathrm{E}$};
+  \node at (1.36,0.19) {$83^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$23$}
+\Solution{%
+\textbf{출제의도 : } 주어진 길이 조건에서 이등변삼각형을 찾아 외각의 성질로 연결할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{BE}}=\overline{\mathrm{BA}}+\overline{\mathrm{AE}}
+=\overline{\mathrm{BC}}+\overline{\mathrm{BD}}$이다.
+점 $\mathrm{E}$에서 직선 $\mathrm{BD}$에 내린 수선의 발을 $\mathrm{H}$라 하면
+$\angle\mathrm{EBD}=60^\circ$이므로
+$$\overline{\mathrm{BH}}=\overline{\mathrm{BE}}\cos60^\circ=\frac{\overline{\mathrm{BC}}+\overline{\mathrm{BD}}}{2}$$
+이고, 이는 $\overline{\mathrm{CD}}$의 중점의 위치와 같다.
+즉 $\mathrm{E}$는 $\overline{\mathrm{CD}}$의 수직이등분선 위에 있으므로
+$\overline{\mathrm{EC}}=\overline{\mathrm{ED}}$이고 $\angle\mathrm{ECD}=\angle\mathrm{EDC}=83^\circ$이다.\\
+$\angle\mathrm{ECD}$는 $\triangle\mathrm{BEC}$의 외각이므로
+$$\angle\mathrm{ECD}=\angle\mathrm{EBC}+\angle\mathrm{BEC},\qquad
+83^\circ=60^\circ+\angle\mathrm{BEC}$$
+따라서 $\angle\mathrm{AEC}=\angle\mathrm{BEC}=23^\circ$.\par
+\begin{flushright}정답 $23$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  25번 [4점]  (agp2 6번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 70쪽 A단계 07번> (발전)}
+다음 그림은 정사각형 $\mathrm{ABCD}$의 대각선 $\mathrm{AC}$ 위에 점 $\mathrm{E}$를 잡아
+$\overline{\mathrm{DE}}$의 연장선과 $\overline{\mathrm{BC}}$의 연장선의 교점을 $\mathrm{F}$라 한 것이다.
+$\angle\mathrm{DFC}=30^\circ$일 때, $\angle\mathrm{EBC}$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (A) at (0,2); \coordinate (D) at (2,2);
+  \coordinate (B) at (0,0); \coordinate (C) at (2,0);
+  \coordinate (E) at (0.845,1.155); \coordinate (F) at (-1.464,0);
+  \draw (A) -- (D) -- (C) -- (B) -- cycle;
+  \draw (A) -- (C); \draw (B) -- (D);
+  \draw (F) -- (D); \draw (F) -- (C);
+  \draw (B) -- (E);
+  \node[above left] at (A) {$\mathrm{A}$}; \node[above right] at (D) {$\mathrm{D}$};
+  \node[below] at (B) {$\mathrm{B}$}; \node[below right] at (C) {$\mathrm{C}$};
+  \node[above right] at (E) {$\mathrm{E}$}; \node[left] at (F) {$\mathrm{F}$};
+  \node at (-1.02,0.19) {$30^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 정사각형의 대각선에 대한 대칭성을 합동으로 설명할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{CB}}=\overline{\mathrm{CD}}$, $\overline{\mathrm{CE}}$는 공통,
+$\angle\mathrm{BCE}=\angle\mathrm{DCE}=45^\circ$이므로
+$\triangle\mathrm{BCE}\equiv\triangle\mathrm{DCE}$(SAS)이고
+$$\angle\mathrm{EBC}=\angle\mathrm{EDC}$$
+한편 $\overline{\mathrm{DC}}\perp\overline{\mathrm{BC}}$이므로 $\triangle\mathrm{DCF}$에서
+$$\angle\mathrm{EDC}=\angle\mathrm{FDC}=180^\circ-90^\circ-30^\circ=60^\circ$$
+따라서 $\angle\mathrm{EBC}=60^\circ$.\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  26번 [4점]  (agp2 7번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 70쪽 A단계 08번> (발전)}
+다음 그림과 같이 한 변의 길이가 $20\,$cm인 정사각형 $\mathrm{ABCD}$에서
+네 점 $\mathrm{I}$, $\mathrm{J}$, $\mathrm{K}$, $\mathrm{L}$은 각각 네 변의 중점이다.
+$\triangle\mathrm{ABF}$의 넓이가 $80\,\mathrm{cm}^2$일 때,
+사각형 $\mathrm{EFGH}$의 넓이는 몇 $\mathrm{cm}^2$인지 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=0.135]
+  \coordinate (A) at (0,20); \coordinate (D) at (20,20);
+  \coordinate (B) at (0,0);  \coordinate (C) at (20,0);
+  \coordinate (I) at (0,10); \coordinate (J) at (10,0);
+  \coordinate (K) at (20,10);\coordinate (L) at (10,20);
+  \draw (A) -- (D) -- (C) -- (B) -- cycle;
+  \draw (A) -- (J); \draw (B) -- (K); \draw (C) -- (L); \draw (D) -- (I);
+  \node[above left] at (A) {$\mathrm{A}$}; \node[above right] at (D) {$\mathrm{D}$};
+  \node[below left] at (B) {$\mathrm{B}$}; \node[below right] at (C) {$\mathrm{C}$};
+  \node[left] at (I) {$\mathrm{I}$}; \node[below] at (J) {$\mathrm{J}$};
+  \node[right] at (K) {$\mathrm{K}$}; \node[above] at (L) {$\mathrm{L}$};
+  \node[left] at (4,12) {$\mathrm{E}$}; \node[below left] at (8,4) {$\mathrm{F}$};
+  \node[right] at (16,8) {$\mathrm{G}$}; \node[above right] at (12,16) {$\mathrm{H}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$80$}
+\Solution{%
+\textbf{출제의도 : } 합동인 네 삼각형으로 정사각형을 나누어 넓이를 비교할 수 있는가?\par
+\textbf{정답풀이 : } 네 선분 $\overline{\mathrm{AJ}}$, $\overline{\mathrm{BK}}$,
+$\overline{\mathrm{CL}}$, $\overline{\mathrm{DI}}$는 $90^\circ$ 회전으로 서로 옮겨지므로
+$\triangle\mathrm{ABF}$, $\triangle\mathrm{BCG}$, $\triangle\mathrm{CDH}$, $\triangle\mathrm{DAE}$는
+모두 합동이고 넓이가 각각 $80\,\mathrm{cm}^2$이다.\\
+이때 세 점 $\mathrm{A}$, $\mathrm{E}$, $\mathrm{F}$는 모두 선분 $\overline{\mathrm{AJ}}$ 위에 있으므로
+$\triangle\mathrm{ABF}$와 $\triangle\mathrm{DAE}$는 겹치지 않는다.
+같은 이유로 네 삼각형은 서로 겹치지 않고, 이들을 합하면 정사각형에서
+안쪽 사각형 $\mathrm{EFGH}$를 뺀 부분이 된다.
+$$\square\mathrm{EFGH}=20\times20-4\times80=400-320=80\ (\mathrm{cm}^2)$$\par
+\begin{flushright}정답 $80$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  27번 [4점]  (agp2 9번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 71쪽 A단계 12번> (발전)}
+다음 그림에서 사각형 $\mathrm{ABCD}$와 사각형 $\mathrm{BFGE}$는 정사각형이다.
+$\angle\mathrm{DAE}=65^\circ$, $\angle\mathrm{CBF}=35^\circ$일 때,
+$\angle\mathrm{GFC}$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=2.0]
+  \coordinate (B) at (0,0); \coordinate (C) at (1,0);
+  \coordinate (D) at (1,1); \coordinate (A) at (0,1);
+  \coordinate (E) at (0.280,0.3995); \coordinate (F) at (0.3995,-0.280);
+  \coordinate (G) at (0.6795,0.1195);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (B) -- (F) -- (G) -- (E) -- cycle;
+  \draw (A) -- (E); \draw (C) -- (G);
+  \node[above left] at (A) {$\mathrm{A}$}; \node[above right] at (D) {$\mathrm{D}$};
+  \node[left] at (B) {$\mathrm{B}$}; \node[right] at (C) {$\mathrm{C}$};
+  \node[above right] at (E) {$\mathrm{E}$}; \node[below] at (F) {$\mathrm{F}$};
+  \node[right] at (G) {$\mathrm{G}$};
+  \node at (0.17,0.86) {\scriptsize $65^\circ$};
+  \node at (0.20,-0.10) {\scriptsize $35^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$30$}
+\Solution{%
+\textbf{출제의도 : } 두 정사각형이 만드는 합동을 찾아 각을 옮길 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{EBF}=90^\circ$이고 $\angle\mathrm{CBF}=35^\circ$이므로
+$\angle\mathrm{EBC}=55^\circ$, 따라서 $\angle\mathrm{ABE}=90^\circ-55^\circ=35^\circ$이다.\\
+$\overline{\mathrm{AB}}=\overline{\mathrm{CB}}$, $\overline{\mathrm{BE}}=\overline{\mathrm{BF}}$,
+$\angle\mathrm{ABE}=\angle\mathrm{CBF}=35^\circ$이므로
+$\triangle\mathrm{ABE}\equiv\triangle\mathrm{CBF}$(SAS)이고,
+$\angle\mathrm{EAB}=90^\circ-65^\circ=25^\circ$이므로 $\angle\mathrm{FCB}=25^\circ$이다.\\
+$\triangle\mathrm{BCF}$에서 $\angle\mathrm{BFC}=180^\circ-35^\circ-25^\circ=120^\circ$이고,
+정사각형 $\mathrm{BFGE}$에서 $\angle\mathrm{BFG}=90^\circ$이므로
+$$\angle\mathrm{GFC}=\angle\mathrm{BFC}-\angle\mathrm{BFG}=120^\circ-90^\circ=30^\circ$$\par
+\begin{flushright}정답 $30$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  28번 [4점]  (agp2 10번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 72쪽 A단계 13번> (발전)}
+다음 그림과 같이 $\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$인 이등변삼각형 $\mathrm{ABC}$에서
+$\angle\mathrm{B}$의 이등분선과 $\overline{\mathrm{AC}}$의 교점을 $\mathrm{D}$라 하고,
+$\overline{\mathrm{BD}}$를 연장하여 $\overline{\mathrm{BA}}=\overline{\mathrm{BE}}$가 되는 점 $\mathrm{E}$를 잡았다.
+$\overline{\mathrm{BD}}=\overline{\mathrm{BC}}$일 때, $\angle\mathrm{AEC}$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=2.1]
+  \coordinate (A) at (0,0); \coordinate (B) at (-0.309,-0.951);
+  \coordinate (C) at (0.309,-0.951); \coordinate (D) at (0.191,-0.588);
+  \coordinate (E) at (0.5,-0.363);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (B) -- (E); \draw (A) -- (E); \draw (C) -- (E);
+  \node[above] at (A) {$\mathrm{A}$}; \node[below left] at (B) {$\mathrm{B}$};
+  \node[below] at (C) {$\mathrm{C}$}; \node[left] at (D) {$\mathrm{D}$};
+  \node[right] at (E) {$\mathrm{E}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$108$}
+\Solution{%
+\textbf{출제의도 : } 이등변삼각형의 조건에서 각을 결정하고 합동으로 각을 옮길 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{ABC}=\angle\mathrm{ACB}=\beta$라 하면
+$\angle\mathrm{DBC}=\dfrac{\beta}{2}$이다.
+$\overline{\mathrm{BD}}=\overline{\mathrm{BC}}$이므로 $\triangle\mathrm{BDC}$는 이등변삼각형이고
+$\angle\mathrm{BDC}=\angle\mathrm{BCD}=\beta$이다. $\triangle\mathrm{BDC}$에서
+$$\beta+\beta+\frac{\beta}{2}=180^\circ,\qquad \beta=72^\circ$$
+따라서 $\angle\mathrm{BAC}=36^\circ$, $\angle\mathrm{ABD}=\angle\mathrm{DBC}=36^\circ$이다.\\
+$\overline{\mathrm{AB}}=\overline{\mathrm{EB}}$, $\overline{\mathrm{BD}}=\overline{\mathrm{BC}}$,
+$\angle\mathrm{ABD}=\angle\mathrm{EBC}=36^\circ$이므로
+$\triangle\mathrm{ABD}\equiv\triangle\mathrm{EBC}$(SAS)이고
+$\angle\mathrm{BEC}=\angle\mathrm{BAD}=36^\circ$이다.\\
+또 $\overline{\mathrm{BA}}=\overline{\mathrm{BE}}$, $\angle\mathrm{ABE}=36^\circ$이므로
+$\angle\mathrm{BEA}=\dfrac{180^\circ-36^\circ}{2}=72^\circ$이다.\\
+따라서 $\angle\mathrm{AEC}=\angle\mathrm{AEB}+\angle\mathrm{BEC}=72^\circ+36^\circ=108^\circ$.\par
+\begin{flushright}정답 $108$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  29번 [4점]  (agp2 11번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 72쪽 A단계 14번 (1)> (발전)}
+다음 그림은 $\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$인 이등변삼각형 $\mathrm{ABC}$의 두 변
+$\mathrm{AB}$, $\mathrm{AC}$를 각각 한 변으로 하는 정삼각형 $\mathrm{ABD}$, $\mathrm{ACE}$를 그린 것이다.
+$\overline{\mathrm{DC}}$와 $\overline{\mathrm{BE}}$의 교점을 $\mathrm{F}$,
+$\overline{\mathrm{DC}}$와 $\overline{\mathrm{AB}}$의 교점을 $\mathrm{G}$라 할 때,
+$\angle\mathrm{GFB}$의 크기를 구하여라.
+\probpoints{4}
+\begin{center}
+\begin{tikzpicture}[scale=2.0]
+  \coordinate (A) at (0,0); \coordinate (B) at (-0.225,-0.974);
+  \coordinate (C) at (0.225,-0.974);
+  \coordinate (D) at (-0.956,-0.292); \coordinate (E) at (0.956,-0.292);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (A) -- (D) -- (B); \draw (A) -- (E) -- (C);
+  \draw (D) -- (C); \draw (B) -- (E);
+  \node[above] at (A) {$\mathrm{A}$}; \node[below left] at (B) {$\mathrm{B}$};
+  \node[below right] at (C) {$\mathrm{C}$};
+  \node[left] at (D) {$\mathrm{D}$}; \node[right] at (E) {$\mathrm{E}$};
+  \node[below left] at (-0.172,-0.745) {$\mathrm{G}$};
+  \node[below] at (0,-0.844) {$\mathrm{F}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 두 선분이 회전으로 옮겨짐을 이용해 이루는 각을 구할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AD}}=\overline{\mathrm{AB}}=\overline{\mathrm{AC}}=\overline{\mathrm{AE}}$이고
+$$\angle\mathrm{DAC}=60^\circ+\angle\mathrm{BAC}=\angle\mathrm{BAE}$$
+이므로 $\triangle\mathrm{DAC}\equiv\triangle\mathrm{BAE}$(SAS)이다.\\
+즉 점 $\mathrm{A}$를 중심으로 $60^\circ$만큼 회전하면 $\overline{\mathrm{DC}}$가 $\overline{\mathrm{BE}}$로 옮겨지므로
+두 선분이 이루는 각은 회전한 각과 같은 $60^\circ$이다.
+따라서 $\angle\mathrm{GFB}=60^\circ$.\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  30번 [4점]  (agp2 12번)
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 72쪽 A단계 14번 (2)> (발전)}
+$\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$인 이등변삼각형 $\mathrm{ABC}$의 두 변
+$\mathrm{AB}$, $\mathrm{AC}$를 각각 한 변으로 하는 정삼각형 $\mathrm{ABD}$, $\mathrm{ACE}$를 그렸다.
+$\angle\mathrm{BCA}=77^\circ$일 때, $\angle\mathrm{BDC}$의 크기를 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$13$}
+\Solution{%
+\textbf{출제의도 : } 한 점에서 같은 거리에 있는 세 점을 찾아 각을 구할 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{BCA}=\angle\mathrm{ABC}=77^\circ$이므로
+$\angle\mathrm{BAC}=180^\circ-2\times77^\circ=26^\circ$이다.\\
+$\overline{\mathrm{AD}}=\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$이므로 세 점
+$\mathrm{D}$, $\mathrm{B}$, $\mathrm{C}$는 점 $\mathrm{A}$에서 같은 거리에 있다.
+$\overline{\mathrm{AD}}=\overline{\mathrm{AB}}$에서 $\triangle\mathrm{ADB}$는 이등변삼각형이고,
+$\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$에서 $\triangle\mathrm{ABC}$도 이등변삼각형이므로
+$\angle\mathrm{ADB}$와 $\angle\mathrm{ADC}$를 차례로 구하면
+$$\angle\mathrm{BDC}=\angle\mathrm{ADC}-\angle\mathrm{ADB}=\frac{1}{2}\angle\mathrm{BAC}=13^\circ$$
+(점 $\mathrm{A}$를 중심으로 하고 $\overline{\mathrm{AB}}$를 반지름으로 하는 원에서
+$\angle\mathrm{BDC}$는 $\angle\mathrm{BAC}$의 절반이다.)\par
+\begin{flushright}정답 $13$\end{flushright}
+}
+\end{problem}
+
+%% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\answerkey{$36$ & $45$ & $135$ & $108$ & $\frac{3}{2}$ & $130$ & $120$ & $108$ & $100$ & $150$}%
+{$2.5$ & $11.25$ & $4$ & $220$ & $6$ & $96$ & $180$ & $120$ & $233$ & $22.5$}%
+{$50$ & $68$ & $60$ & $23$ & $60$ & $80$ & $30$ & $108$ & $60$ & $13$}
+\bigskip
+\PrintSolutions

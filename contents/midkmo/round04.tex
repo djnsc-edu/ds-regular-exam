@@ -1,0 +1,668 @@
+% ======================================================================
+%  contents/midkmo/round04.tex — 영재반 정기고사 제4회
+%  (scripts/genrounds.py 자동 생성 — 직접 고치면 다음 생성 때 덮어쓰인다)
+%  문제 출처: workspace\KMO문제은행 — KJMO 13문항 + KMO 중등부 1차 7문항
+%  20문항 · 120분 · 100점 만점, 원본 대회의 앞번호 문제일수록 앞에 배치
+%  배점: 1~5번 4점 / 6~15번 5점 / 16~20번 6점
+%  분야 구성: 대수 5 · 기하 5 · 정수 5 · 조합 5
+% ======================================================================
+
+% 1번 [4점] — 대수 (2021년 제35회 KMO 중등부 1차 2번)
+\begin{problem}{}
+다음 조건을 만족하는 정수 계수 이차다항식 \(f(x)=x^2+ax+b\)의 개수를 구하여라.
+\begin{conditionbox}
+모든 양의 정수 \(n\)에 대하여 \(0\le f(2n+1)-2f(n)-2f(n-1)\le4n+3\)이다.
+\end{conditionbox}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$8$}
+\Solution{%
+\textbf{출처 : } 2021년 제35회 KMO 중등부 1차 2번 (대수)\par
+\textbf{정답풀이 : } 직접 전개하여 정리한다.\\
+\(f(2n+1)=4n^2+4n+1+2an+a+b\)\\
+\(2f(n)+2f(n-1)=4n^2+4an-4n-2a+4b+2\)\\
+이므로\\
+\(f(2n+1)-2f(n)-2f(n-1)=(8-2a)n+3a-3b-1\)\\
+모든 양의 정수 \(n\)에 대해 \(0\le(8-2a)n+3a-3b-1\le4n+3\)이어야 한다.\\
+오른쪽 부등식은 \((4-2a)n\le3b-3a+4\)로 정리되는데, \(n\)이 커질 때 성립하려면 \(4-2a\le0\), 즉 \(a\ge2\)이고 \(n=1\)에서 \(3b\ge a\)\\
+왼쪽 부등식은 \(n\)이 커질 때 성립하려면 \(8-2a\ge0\), 즉 \(a\le4\)이고 \(n=1\)에서 \(3b\le3a+7\)\\
+각 경우를 확인하면:\\
+\(a=2\): \(\dfrac23\le b\le3\)에서 \(b\in\{1,2,3\}\) (3개)\\
+\(a=3\): \(1\le b\le\dfrac{10}{3}\)에서 \(b\in\{1,2,3\}\) (3개)\\
+\(a=4\): \(\dfrac43\le b\le\dfrac{11}{3}\)에서 \(b\in\{2,3\}\) (2개)\\
+따라서 구하는 개수는 \(3+3+2=8\)이다.
+\begin{flushright}
+  정답 $8$
+\end{flushright}
+}
+\end{problem}
+
+% 2번 [4점] — 대수 (2022년 제36회 KMO 중등부 1차 2번)
+\begin{problem}{}
+함수 \(f(x)\)가 다음과 같이 정의된다.
+\[
+f(x)=ax+|x-1|+3|x-2|+5|x-3|+7|x-4|
+\]
+모든 실수 \(x\)에 대하여 \(f(x)\ge f(2)\)가 성립하도록 하는 정수 \(a\)의 개수를 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$7$}
+\Solution{%
+\textbf{출처 : } 2022년 제36회 KMO 중등부 1차 2번 (대수)\par
+\textbf{정답풀이 : } \(f\)는 절댓값 함수들의 합에 일차식을 더한 것이므로 꺾은선 모양의 볼록함수이고, 꺾이는 점은 \(x=1,2,3,4\)이다.\\
+구간 \((1,2)\)에서의 기울기: \(a+1-3-5-7=a-14\)\\
+구간 \((2,3)\)에서의 기울기: \(a+1+3-5-7=a-8\)\\
+볼록함수가 \(x=2\)에서 최소가 될 조건은 왼쪽 기울기 \(\le0\), 오른쪽 기울기 \(\ge0\)이므로\\
+\(a-14\le0\quad\text{그리고}\quad a-8\ge0\ \Longrightarrow\ 8\le a\le14\)\\
+따라서 정수 \(a\)는 \(8,9,\ldots,14\)의 \(7\)개이다.
+\begin{flushright}
+  정답 $7$
+\end{flushright}
+}
+\end{problem}
+
+% 3번 [4점] — 대수 (2024년 제38회 KMO 중등부 1차 2번)
+\begin{problem}{}
+다음 식의 값을 구하여라.
+\[
+\left(1+\dfrac15\right)\left(1+\dfrac16\right)\left(1+\dfrac17\right)\cdots\left(1+\dfrac1{2023}\right)\left(1+\dfrac1{2024}\right)
+\]
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$405$}
+\Solution{%
+\textbf{출처 : } 2024년 제38회 KMO 중등부 1차 2번 (대수)\par
+\textbf{정답풀이 : } 각 인수를 \(1+\dfrac1k=\dfrac{k+1}{k}\)로 쓰면 망원곱이 된다.\\
+\(\dfrac65\times\dfrac76\times\dfrac87\times\cdots\times\dfrac{2025}{2024}=\dfrac{2025}{5}=405\)
+\begin{flushright}
+  정답 $405$
+\end{flushright}
+}
+\end{problem}
+
+% 4번 [4점] — 정수 (2023년 한국주니어수학올림피아드 4번)
+\begin{problem}{}
+다음 조건을 만족하는 두 자연수 \(m\)과 \(n\)의 순서쌍 \((m,n)\)은 모두 몇 개인가?
+\begin{conditionbox}
+\(m\)과 \(n\)의 곱은 \(990^2=990\times990\)이다.
+\end{conditionbox}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$135$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 4번 (정수)\par
+\textbf{정답풀이 : } \(990=2\times3^2\times5\times11\)이므로 \(990^2=2^2\times3^4\times5^2\times11^2\)이다.\\
+순서쌍 \((m,n)\)은 \(m\)이 \(990^2\)의 약수이기만 하면 \(n\)이 하나로 정해지므로,
+순서쌍의 개수는 \(990^2\)의 약수의 개수와 같다.\\
+약수의 개수는 각 소인수의 지수에 \(1\)을 더해 곱한
+\((2+1)(4+1)(2+1)(2+1)=3\times5\times3\times3=135\)이다.
+\begin{flushright}
+  정답 $135$
+\end{flushright}
+}
+\end{problem}
+
+% 5번 [4점] — 기하 (2009년 제23회 KMO 중등부 1차 4번)
+\begin{problem}{}
+외심이 \(O\)인 예각삼각형 \(ABC\)가 있다. 점 \(B\)에서 변 \(AC\)에 내린 수선의 연장선 위에 점 \(D\)를 \(\overline{BC}=\overline{CD}\)가 되도록 잡고 직선 \(AO\)와 \(CD\)의 교점을 \(E\)라 하자. \(\angle AED=35^\circ\), \(\angle BDE=30^\circ\), \(\angle ABC=x^\circ\)일 때, \(x\)를 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$65$}
+\Solution{%
+\textbf{출처 : } 2009년 제23회 KMO 중등부 1차 4번 (기하)\par
+\textbf{정답풀이 : } \textbf{출제의도:} 외심과 수선의 발, 등변삼각형 조건을 결합해 미지의 각의 크기를 구하는 문제이다.
+}
+\end{problem}
+
+% 6번 [5점] — 정수 (2021년 한국주니어수학올림피아드 2교시 5번)
+\begin{problem}{}
+다음 세 조건을 모두 만족하는 자연수는 몇 개인가?
+\begin{conditionbox}
+\begin{itemize}
+  \item 네 자리 수이다.
+  \item \(9\)로 나누어 떨어진다.
+  \item 십의 자릿수는 \(5\)이다.
+\end{itemize}
+\end{conditionbox}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$100$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 5번 (정수)\par
+\textbf{정답풀이 : } 조건을 만족하는 수를 \(\overline{ab5d}\)라 하자 (\(a\)는 \(1{\sim}9\), \(b\), \(d\)는 \(0{\sim}9\)).\\
+\(9\)의 배수일 조건은 자릿수 합 \(a + b + 5 + d\)가 \(9\)의 배수인 것이다.\\
+\(a\), \(b\)를 먼저 정하면(모두 \(9 \times 10 = 90\)가지) \(d\)는 \(9\)로 나눈 나머지가 정해진 수여야 한다.\\
+\(0{\sim}9\) 중에서 \(9\)로 나눈 나머지가 \(1{\sim}8\)인 수는 각각 \(1\)개씩이지만,
+나머지가 \(0\)인 수는 \(0\)과 \(9\)로 \(2\)개이다.\\
+\(d \equiv 0\)이 되는 경우는 \(a + b + 5\)가 \(9\)의 배수, 즉 \(a + b\)가 \(4\) 또는 \(13\)일 때이다.\\
+\(a + b = 4\)인 \((a,b)\)는 \(a = 1, 2, 3, 4\)의 \(4\)가지, \(a + b = 13\)인 \((a,b)\)는 \(a = 4, 5, \ldots, 9\)의 \(6\)가지로
+모두 \(10\)가지이다.\\
+따라서 구하는 개수는 \(90 \times 1 + 10 = 100\)개이다.
+\begin{flushright}
+  정답 $100$
+\end{flushright}
+}
+\end{problem}
+
+% 7번 [5점] — 대수 (2023년 한국주니어수학올림피아드 5번)
+\begin{problem}{}
+연속된 열 개의 자연수 중 하나를 제외한 아홉 개를 더하였더니 \(3000\)이었다.
+제외한 수는 무엇인가?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$335$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 5번 (대수)\par
+\textbf{정답풀이 : } 열 개의 연속된 자연수를 \(a,\ a+1,\ \dots,\ a+9\)라 하면 전체 합은 \(10a+45\)이다.\\
+제외한 수를 \(x\)라 하면 \(10a+45-x=3000\), 즉 \(x=10a-2955\)이다.\\
+\(x\)는 열 수 중 하나이므로 \(a\le 10a-2955\le a+9\)이다.\\
+왼쪽 부등식에서 \(9a\ge 2955\), 즉 \(a\ge 329\)이고,
+오른쪽 부등식에서 \(9a\le 2964\), 즉 \(a\le 329\)이다.\\
+따라서 \(a=329\)이고 \(x=3290-2955=335\)이다.\\
+검산: \(329+330+\cdots+338=3335\)이고 \(3335-335=3000\)이다.
+\begin{flushright}
+  정답 $335$
+\end{flushright}
+}
+\end{problem}
+
+% 8번 [5점] — 조합 (2009년 제23회 KMO 중등부 1차 5번)
+\begin{problem}{}
+다섯 개의 수 \(1,2,3,4,5\)를 모두 한 번씩 사용하여 만든 다섯 자리 양의 정수 중, 만의 자리 수가 \(1,2\)가 아니고 일의 자리 수가 \(1,5\)가 아닌 것의 개수를 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$42$}
+\Solution{%
+\textbf{출처 : } 2009년 제23회 KMO 중등부 1차 5번 (조합)\par
+\textbf{정답풀이 : } \textbf{출제의도:} 양 끝자리에 금지 조건이 있는 순열의 개수를 세는 문제이다.
+}
+\end{problem}
+
+% 9번 [5점] — 대수 (2023년 한국주니어수학올림피아드 6번)
+\begin{problem}{}
+네 개의 두 자리 자연수 중 두 개씩 골라 평균을 계산하였더니 각각
+\[
+79,\ 84,\ 85,\ 89,\ 90,\ 95
+\]
+이었다. 네 개의 수 중 가장 큰 수는 무엇인가?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$96$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 6번 (대수)\par
+\textbf{정답풀이 : } 두 수씩의 합은 평균의 두 배이므로 \(158,\ 168,\ 170,\ 178,\ 180,\ 190\)이다.\\
+네 수를 \(w<x<y<z\)라 하면 여섯 합의 총합에는 각 수가 세 번씩 나타나므로\\
+\(3(w+x+y+z)=1044\), 즉 \(w+x+y+z=348\)이다.\\
+가장 작은 합은 \(w+x=158\), 가장 큰 합은 \(y+z=190\),
+두 번째로 작은 합은 \(w+y=168\)이므로 \(x+z=348-168=180\)이다.\\
+남은 두 합 \(170,\ 178\)이 \(w+z\)와 \(x+y\)인데,
+\(x+y=178\)로 두면 \(w+x=158\), \(w+y=168\)에서 \(y-x=10\)이므로 \(x=84\), \(y=94\)이고
+\(w=74\), \(z=190-94=96\)이다.\\
+이때 \(w+z=170\)도 맞아떨어지고 네 수 모두 두 자리 수이다.
+(반대로 \(x+y=170\)으로 두면 \(z=100\)이 되어 두 자리 수가 아니다.)\\
+따라서 네 수는 \(74,\ 84,\ 94,\ 96\)이고 가장 큰 수는 \(96\)이다.
+\begin{flushright}
+  정답 $96$
+\end{flushright}
+}
+\end{problem}
+
+% 10번 [5점] — 기하 (2010년 제24회 KMO 중등부 1차 6번)
+\begin{problem}{}
+두 동점 \(P\), \(Q\)가 \(\overline{AB}=3\text{m}\), \(\overline{BC}=4\text{m}\)인 직사각형 \(ABCD\)의 둘레를 각각 분속 \(2\text{m}\)와 \(3\text{m}\)로 움직인다. 시각 \(t=0\)분에 점 \(A\)에서 동시에 출발하여 \(A\to B\to C\to D\to A\to\cdots\) 방향으로 \(60\)분 동안 움직일 때 두 동점 사이의 거리(선분 \(PQ\)의 길이)가 \(5\text{m}\)가 되는 모든 시각 \(t\)(분)의 합을 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$112$}
+\Solution{%
+\textbf{출처 : } 2010년 제24회 KMO 중등부 1차 6번 (기하)\par
+\textbf{정답풀이 : } \textbf{출제의도:} 직사각형의 대각선이 곧 최대 거리임을 이용해, 두 동점이 대각으로 마주보는 순간을 찾아 시각의 합을 구하는 문제이다.
+}
+\end{problem}
+
+% 11번 [5점] — 정수 (2025년 제39회 KMO 중등부 1차 6번)
+\begin{problem}{}
+\(N=2025\times2023\times2021\times\cdots\times3\times1\)이라 하자. \(5^m\)이 \(N\)을 나누는 가장 큰 정수 \(m\)을 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$254$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 6번 (정수)\par
+\textbf{정답풀이 : } \(N\)은 \(1\)부터 \(2025\)까지의 홀수를 모두 곱한 것이므로\\
+\(2025!=N\times(2\times4\times6\times\cdots\times2024)=N\times2^{1012}\times1012!\)\\
+따라서 \(N=\dfrac{2025!}{2^{1012}\times1012!}\)이고, \(2^{1012}\)은 \(5\)의 배수가 아니므로\\
+\(N\)에 포함된 \(5\)의 지수는 \(2025!\)에 포함된 \(5\)의 지수에서 \(1012!\)에 포함된 \(5\)의 지수를 뺀 값과 같다.\\
+\(2025!\)에서 \(5\)의 지수는\\
+\(\left\lfloor\dfrac{2025}{5}\right\rfloor+\left\lfloor\dfrac{2025}{25}\right\rfloor+\left\lfloor\dfrac{2025}{125}\right\rfloor+\left\lfloor\dfrac{2025}{625}\right\rfloor=405+81+16+3=505\)\\
+\(1012!\)에서 \(5\)의 지수는\\
+\(\left\lfloor\dfrac{1012}{5}\right\rfloor+\left\lfloor\dfrac{1012}{25}\right\rfloor+\left\lfloor\dfrac{1012}{125}\right\rfloor+\left\lfloor\dfrac{1012}{625}\right\rfloor=202+40+8+1=251\)\\
+따라서 \(m=505-251=254\)이다.
+\begin{flushright}
+  정답 $254$
+\end{flushright}
+}
+\end{problem}
+
+% 12번 [5점] — 정수 (2022년 한국주니어수학올림피아드 7번)
+\begin{problem}{}
+자연수 \(a,b,c,d,e,f\)에 대하여
+\[
+a+b+c+d+e+f = a\times b\times c\times d\times e\times f
+\]
+가 성립한다. 이때 \(a+b+c+d+e+f\)의 값은?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$12$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 7번 (정수)\par
+\textbf{정답풀이 : } 크기 순서를 바꾸어도 합과 곱은 변하지 않으므로 \(a\le b\le c\le d\le e\le f\)라 해도 된다.\\
+여섯 수가 모두 \(f\) 이하이므로 합은 \(6f\) 이하이다. 곱이 합과 같으므로
+\(a\times b\times c\times d\times e\times f\le 6f\), 즉 \(a\times b\times c\times d\times e\le 6\)이다.\\
+따라서 \(a,b,c,d\)는 모두 \(1\)이고 \(e\le 6\)이다. 이제 \(4+e+f=e\times f\)를 풀면 된다.\\
+\(e=1\)이면 \(5+f=f\)가 되어 불가능하다.
+\(e\ge2\)이면 \(f=\dfrac{4+e}{e-1}\)인데, \(e=2\)일 때 \(f=6\)으로 자연수가 되고,
+\(e=3,4,5\)일 때는 \(\dfrac{7}{2},\dfrac{8}{3},\dfrac{9}{4}\)로 자연수가 아니며,
+\(e=6\)일 때 \(f=2\)는 \(e\le f\)에 어긋난다.\\
+따라서 여섯 수는 \(1,1,1,1,2,6\)이고, 실제로 합과 곱이 모두 \(12\)로 같다.
+\begin{flushright}
+  정답 $12$
+\end{flushright}
+}
+\end{problem}
+
+% 13번 [5점] — 기하 (2023년 한국주니어수학올림피아드 7번)
+\begin{problem}{}
+그림의 전개도로 만든 직육면체에서 세 점 \(A, B, C\)를 꼭짓점으로 하는 삼각형의
+넓이를 구하시오.
+
+\par\centering
+\begin{tikzpicture}[x=0.27cm, y=0.27cm, line width=0.5pt]
+  \draw (0,12) rectangle (6,18);
+  \draw (6,12) rectangle (14,18);
+  \draw (6,6) rectangle (14,12);
+  \draw (14,6) rectangle (20,12);
+  \draw (14,-2) rectangle (20,6);
+  \draw (20,-2) rectangle (26,6);
+  \draw[densely dotted] (6,12) -- (14,18);
+  \node[above left=-3pt] at (10.5,15.2) {\small $10$};
+  \node[above] at (3,18) {\small $6$};
+  \node[above] at (10,18) {\small $8$};
+  \node[right] at (14,15) {\small $6$};
+  \node[above] at (17,12) {\small $6$};
+  \node[right] at (20,9) {\small $6$};
+  \node[below] at (17,-2) {\small $6$};
+  \node[right] at (26,2) {\small $8$};
+  \fill[red] (0,18) circle (3.2pt);
+  \fill[red] (14,6) circle (3.2pt);
+  \fill[red] (26,-2) circle (3.2pt);
+  \node[left] at (0,18) {$A$};
+  \node[below left] at (14,6) {$B$};
+  \node[below right] at (26,-2) {$C$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$30$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 7번 (기하)\par
+\textbf{정답풀이 : } 전개도를 접으면 세 모서리의 길이가 \(8,\ 6,\ 6\)인 직육면체가 된다.\\
+접었을 때 \(A\)와 \(B\)는 가로 \(8\), 세로 \(6\)인 한 면의 두 대각 꼭짓점이 되므로
+\(\overline{AB}\)는 그 면의 대각선이고, 길이는 \(\sqrt{8^2+6^2}=10\)이다
+(\(6\)-\(8\)-\(10\) 직각삼각형).\\
+또 \(C\)는 \(A\)에서 이 면에 수직인 길이 \(6\)의 모서리를 따라간 꼭짓점이 되므로
+\(\overline{AC}=6\)이고 \(\overline{AC}\perp\overline{AB}\)이다.\\
+따라서 삼각형 \(ABC\)는 \(\angle A=90^\circ\)인 직각삼각형이고, 넓이는
+\(\dfrac{1}{2}\times10\times6=30\)이다.
+\begin{flushright}
+  정답 $30$
+\end{flushright}
+}
+\end{problem}
+
+% 14번 [5점] — 정수 (2021년 한국주니어수학올림피아드 1교시 8번)
+\begin{problem}{}
+각 자릿수가 \(a\), \(b\), \(c\), \(d\)인 네 자리 자연수
+\[
+1000 \times a + 100 \times b + 10 \times c + d
+\]
+가 있다. 이 수는 자릿수가 거꾸로 된 네 자리 자연수인
+\[
+1000 \times d + 100 \times c + 10 \times b + a
+\]
+로 나누어 떨어진다. \(a\)와 \(d\)가 다를 때, \(a + b + c + d\)의 값은?
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$18$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 8번 (정수)\par
+\textbf{정답풀이 : } 원래 수를 \(N\), 뒤집힌 수를 \(M\)이라 하고 \(N = k \times M\)이라 하자. \(a \ne d\)이므로 \(N \ne M\), 즉 \(k \ge 2\)이다.\\
+\(M\)은 \(d\)로 시작하는 네 자리 수이므로 \(N = kM \ge 1000kd\)에서 \(kd \le a \le 9\)이고,
+\(N\)의 일의 자리가 \(d\)이므로 \(k \times a\)의 일의 자리는 \(d\)이다.\\
+\(k = 2, 3, 5, 6, 7, 8\)인 경우, 두 조건을 만족하는 \((a, d)\)를 찾아 \(N = kM\)을 자릿수 방정식으로 풀면 모두 모순이 생긴다.\\
+\(k = 4\)이면 \(4d \le 9\)에서 \(d \le 2\)이고, \(4a\)의 일의 자리가 \(d\)이므로 \(d = 2\), \(a = 8\)이다.
+\(N = 4M\)을 쓰면 \(8002 + 100b + 10c = 4(2008 + 10b + 100c)\), 정리하면 \(2b = 1 + 13c\)이므로 \(c = 1\), \(b = 7\):
+\(8712 = 4 \times 2178\)이다.\\
+\(k = 9\)이면 \(9d \le 9\)에서 \(d = 1\), \(a = 9\)이다.
+\(N = 9M\)을 쓰면 \(9001 + 100b + 10c = 9(1009 + 10b + 100c)\), 정리하면 \(b = 8 + 89c\)이므로 \(c = 0\), \(b = 8\):
+\(9801 = 9 \times 1089\)이다.\\
+가능한 수는 \(8712\)와 \(9801\)뿐이고, 어느 경우든\\
+\(a + b + c + d = 8 + 7 + 1 + 2 = 9 + 8 + 0 + 1 = 18\)이다.
+\begin{flushright}
+  정답 $18$
+\end{flushright}
+}
+\end{problem}
+
+% 15번 [5점] — 조합 (2021년 한국주니어수학올림피아드 1교시 10번)
+\begin{problem}{}
+행사장에 총 \(8\)명이 입장하였으며, \(1\)부터 \(8\)까지 서로 다른 번호를 하나씩 받았다.
+입장한 \(8\)명은 다음 규칙에 따라 서로 주먹 인사를 한다.
+\begin{conditionbox}
+\begin{itemize}
+  \item 번호가 짝수인 사람은 최대 본인의 번호만큼 주먹 인사를 할 수 있다.
+        (예를 들어 번호가 \(4\)인 사람은 \(0\)번 이상 \(4\)번 이하)
+  \item 번호가 홀수인 사람은 최대 \(3\)번까지 주먹 인사를 할 수 있다.
+  \item 한 번 주먹 인사한 사람과는 다시 하지 않는다.
+  \item 자기 자신과는 주먹 인사를 할 수 없다.
+\end{itemize}
+\end{conditionbox}
+이 행사장에서 진행될 수 있는 주먹 인사는 최대 몇 회까지 가능한가?\\
+(단, 두 명이 주먹을 부딪히는 행위를 \(1\)회의 주먹 인사로 센다. 예를 들어 모든 참가자가
+한 번씩 주먹 인사를 한다면, 총 \(4\)회의 주먹 인사가 진행된다.)
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$15$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 10번 (조합)\par
+\textbf{정답풀이 : } 각 사람이 할 수 있는 인사 횟수의 상한을 살펴보면, 홀수 번호 \(1, 3, 5, 7\)은 각각 \(3\)회,
+짝수 번호 \(2, 4, 6\)은 각각 \(2, 4, 6\)회이다. 번호 \(8\)은 \(8\)회까지 허용되지만 상대가
+자신을 제외한 \(7\)명뿐이므로 실제로는 \(7\)회가 최대이다.\\
+인사 \(1\)회마다 두 사람의 횟수가 \(1\)씩 늘어나므로, 전체 인사 횟수는 각자의 횟수 합의
+절반이다. 횟수 합은 최대\\
+\(3 + 2 + 3 + 4 + 3 + 6 + 3 + 7 = 31\)\\
+이므로 인사 횟수는 \(\dfrac{31}{2}\)회를 넘을 수 없다. 즉 최대 \(15\)회이다.\\
+실제로 \(15\)회가 가능하다: \(8\)번이 나머지 \(7\)명 모두와(7회), \(6\)번이 \(1, 2, 3, 4, 5\)번과(5회),
+\(4\)번이 \(3, 5\)번과(2회), \(7\)번이 \(1\)번과(1회) 인사하면
+각자의 횟수는 차례로 \(3, 2, 3, 4, 3, 6, 2, 7\)회로 모든 규칙을 만족하며 총 \(15\)회이다.
+\begin{flushright}
+  정답 $15$
+\end{flushright}
+}
+\end{problem}
+
+% 16번 [6점] — 조합 (2023년 한국주니어수학올림피아드 10번)
+\begin{problem}{}
+아래의 그림과 같이 \(36\)개의 네모칸이 기역자 모양으로 배치되어 있으며,
+가장 윗줄에는 \(0\)과 \(1\)이 번갈아 들어가 있다.
+
+\par\centering
+\begin{tikzpicture}[x=0.5cm, y=0.5cm, line width=0.4pt]
+  \foreach \r in {0,...,3}
+    \foreach \c in {0,...,5}
+      \draw (\c,-\r-1) rectangle ++(1,1);
+  \foreach \r in {4,...,6}
+    \foreach \c in {2,...,5}
+      \draw (\c,-\r-1) rectangle ++(1,1);
+  \foreach \c/\v in {0/0,1/1,2/0,3/1,4/0,5/1}
+    \node at (\c+0.5,-0.5) {\small \v};
+\end{tikzpicture}
+\par
+
+남은 칸마다 \(0\) 또는 \(1\)을 넣되, \(2\times2\) 모양으로 이웃한 네 칸에 있는
+수의 합이 항상 \(2\)가 되도록 하려고 한다. 아래의 그림은 각각 올바른 예와
+잘못된 예이다.
+
+\par\centering
+\begin{tikzpicture}[x=0.42cm, y=0.42cm, line width=0.4pt]
+  \begin{scope}
+    \foreach \r in {0,...,3}
+      \foreach \c in {0,...,5}
+        \draw (\c,-\r-1) rectangle ++(1,1);
+    \foreach \r in {4,...,6}
+      \foreach \c in {2,...,5}
+        \draw (\c,-\r-1) rectangle ++(1,1);
+    \foreach [count=\r from 0] \row in {{0,1,0,1,0,1},{1,0,1,0,1,0},{0,1,0,1,0,1},{1,0,1,0,1,0}}
+      \foreach [count=\c from 0] \v in \row
+        \node at (\c+0.5,-\r-0.5) {\scriptsize \v};
+    \foreach [count=\r from 4] \row in {{0,1,0,1},{0,1,0,1},{0,1,0,1}}
+      \foreach [count=\cc from 2] \v in \row
+        \node at (\cc+0.5,-\r-0.5) {\scriptsize \v};
+    \node at (3,-8.1) {\small 올바른 예};
+  \end{scope}
+  \begin{scope}[xshift=3.6cm]
+    \fill[gray!45] (3,-5) rectangle (5,-3);
+    \foreach \r in {0,...,3}
+      \foreach \c in {0,...,5}
+        \draw (\c,-\r-1) rectangle ++(1,1);
+    \foreach \r in {4,...,6}
+      \foreach \c in {2,...,5}
+        \draw (\c,-\r-1) rectangle ++(1,1);
+    \foreach [count=\r from 0] \row in {{0,1,0,1,0,1},{1,0,1,0,1,0},{0,1,0,1,0,1},{1,0,1,0,1,0}}
+      \foreach [count=\c from 0] \v in \row
+        \node at (\c+0.5,-\r-0.5) {\scriptsize \v};
+    \foreach [count=\r from 4] \row in {{1,0,0,1},{0,1,1,0},{1,0,0,1}}
+      \foreach [count=\cc from 2] \v in \row
+        \node at (\cc+0.5,-\r-0.5) {\scriptsize \v};
+    \node at (3,-8.1) {\small 잘못된 예};
+  \end{scope}
+\end{tikzpicture}
+\par
+
+이러한 규칙을 지키면서 남은 칸에 \(0\) 또는 \(1\)을 채워 넣을 수 있는 방법은
+몇 가지인가?
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$64$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 10번 (조합)\par
+\textbf{정답풀이 : } 어떤 줄이 \(0\)과 \(1\)이 번갈아 나오는 줄이면, 그 줄에서 이웃한 두 칸의 합은 항상
+\(1\)이다. 따라서 바로 아랫줄의 이웃한 두 칸의 합도 항상 \(1\)이어야 하므로
+아랫줄도 \(0\)과 \(1\)이 번갈아 나오는 줄이고, 첫 칸의 값에 따라 두 가지뿐이다.\\
+가장 윗줄이 \(010101\)로 번갈아 나오므로, 위쪽 여섯 칸짜리 두 번째\(\sim\)네 번째 줄은
+각각 두 가지씩 선택할 수 있어 \(2^3=8\)가지이다.\\
+아래쪽 네 칸짜리 줄도 마찬가지이다. 네 번째 줄의 오른쪽 네 칸이 번갈아 나오는 줄이므로
+다섯 번째\(\sim\)일곱 번째 줄도 각각 두 가지씩, 즉 \(2^3=8\)가지이다.\\
+따라서 전체 방법의 수는 \(8\times8=64\)가지이다.
+\begin{flushright}
+  정답 $64$
+\end{flushright}
+}
+\end{problem}
+
+% 17번 [6점] — 기하 (2022년 한국주니어수학올림피아드 11번)
+\begin{problem}{}
+한 변의 길이가 각각 \(27,36,15\)인 세 정사각형이 그림과 같이 놓여 있다.
+선분 \(OB\)가 색칠된 부분의 넓이를 이등분할 때, 선분 \(AB\)의 길이는?
+
+\par\centering
+\begin{tikzpicture}[x=0.055cm, y=0.055cm, line width=0.5pt]
+  \draw[fill=gray!30] (0,0) rectangle (27,27);
+  \draw[fill=gray!30] (27,0) rectangle (63,36);
+  \draw[fill=gray!30] (63,21) rectangle (78,36);
+  \draw (0,0) -- (72,36);
+  \fill (0,0) circle[radius=0.8] (27,36) circle[radius=0.8] (72,36) circle[radius=0.8];
+  \node[below left] at (0,0) {$O$};
+  \node[above] at (27,36) {$A$};
+  \node[above] at (72,36) {$B$};
+  \draw[<->, densely dashed] (-4,0) -- (-4,27);
+  \node[left] at (-4,13.5) {27};
+  \draw[<->, densely dashed] (27,-4) -- (63,-4);
+  \node[below] at (45,-4) {36};
+  \draw[<->, densely dashed] (82,21) -- (82,36);
+  \node[right] at (82,28.5) {15};
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$49$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 11번 (기하)\par
+\textbf{정답풀이 : } \(O\)를 원점으로 하고 아래변을 \(x\)축에 놓으면, 세 정사각형은 각각
+\(0\le x\le27\), \(27\le x\le63\), \(63\le x\le78\) 구간에 놓이고
+셋째 정사각형은 \(21\le y\le36\) 부분을 차지한다.\\
+전체 넓이는 \(27^2+36^2+15^2=729+1296+225=2250\)이므로 절반은 \(1125\)이다.\\
+\(B=(b,36)\)이라 하자. 선분 \(OB\) 아랫부분의 넓이는, 삼각형 \(O(b,36)(b,0)\)의 넓이에서
+색칠되지 않은 부분을 빼고 \(B\) 오른쪽의 남은 띠를 더한 것이다.\\
+삼각형의 넓이는 \(\dfrac{1}{2}\times b\times36=18b\)이다.
+이 삼각형 중 색칠 영역 밖에 있는 부분은 \(63\le x\le b\)에서 \(y<21\)인 직사각형뿐이므로
+넓이 \(21(b-63)\)을 빼고, \(B\)보다 오른쪽 부분 \(b\le x\le78\), \(21\le y\le36\)은
+전부 선분의 연장선 아래에 있으므로 \(15(78-b)\)를 더한다.\\
+따라서 \(18b-21(b-63)+15(78-b)=2493-18b=1125\)에서 \(b=76\)이다.\\
+\(A=(27,36)\)이므로 \(\overline{AB}=76-27=49\)이다.
+\begin{flushright}
+  정답 $49$
+\end{flushright}
+}
+\end{problem}
+
+% 18번 [6점] — 기하 (2023년 한국주니어수학올림피아드 11번)
+\begin{problem}{}
+정사각형 \(ABCD\)의 한 변 \(AB\)에서 점 \(E\)를 잡고, 점 \(A\)와 점 \(C\)에서
+선분 \(DE\)에 내린 수선의 발을 각각 \(P\)와 \(Q\)라 하자.
+\(\overline{AP}=7\), \(\overline{CQ}=16\)일 때, 정사각형 \(ABCD\)의 넓이는 얼마인가?
+
+\par\centering
+\begin{tikzpicture}[x=1.05cm, y=1.05cm, line width=0.5pt]
+  \draw (0,0) rectangle (4.2,4.2);
+  \draw (4.2,4.2) -- (0,2.36);
+  \draw (0,4.2) -- (0.68,2.66);
+  \draw (4.2,0) -- (2.66,3.52);
+  % 직각 표시 (P)
+  \draw (0.845,2.732) -- (0.772,2.897) -- (0.607,2.825);
+  % 직각 표시 (Q)
+  \draw (2.825,3.592) -- (2.897,3.427) -- (2.732,3.435);
+  \node[above left] at (0,4.2) {$A$};
+  \node[above right] at (4.2,4.2) {$D$};
+  \node[below left] at (0,0) {$B$};
+  \node[below right] at (4.2,0) {$C$};
+  \node[left] at (0,2.36) {$E$};
+  \node[below] at (0.72,2.56) {$P$};
+  \node[above] at (2.6,3.66) {$Q$};
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$305$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 11번 (기하)\par
+\textbf{정답풀이 : } 직각삼각형 \(APD\)와 \(DQC\)를 비교하자.\\
+점 \(D\)에서 \(\angle ADE+\angle QDC=\angle ADC=90^\circ\)이고,
+직각삼각형 \(APD\)에서 \(\angle PAD=90^\circ-\angle ADP=\angle QDC\)이다.\\
+빗변에 대하여 \(\overline{AD}=\overline{DC}\)이므로 두 직각삼각형은 합동이고,
+따라서 \(\overline{DP}=\overline{CQ}=16\), \(\overline{DQ}=\overline{AP}=7\)이다.\\
+직각삼각형 \(APD\)에서 피타고라스 정리에 의해\\
+\(\overline{AD}^2=\overline{AP}^2+\overline{PD}^2=7^2+16^2=49+256=305\)\\
+이고, 정사각형 \(ABCD\)의 넓이는 \(\overline{AD}^2=305\)이다.
+\begin{flushright}
+  정답 $305$
+\end{flushright}
+}
+\end{problem}
+
+% 19번 [6점] — 조합 (2022년 한국주니어수학올림피아드 15번)
+\begin{problem}{}
+아래의 왼쪽 표에서 비어 있는 13개의 칸에 A, B, C, D 중 하나를 적어 넣되,
+각 가로줄과 세로줄에 A, B, C, D가 모두 나타나도록 하는 표의 개수는?
+(오른쪽 표는 이러한 조건을 만족하는 표의 한 예이다.)
+
+\par\centering
+\begin{tikzpicture}[scale=0.55, line width=0.5pt]
+  \draw (0,0) grid (4,4);
+  \node at (0.5,3.5) {A}; \node at (1.5,3.5) {B};
+  \node at (0.5,2.5) {B};
+\end{tikzpicture}
+\qquad\qquad
+\begin{tikzpicture}[scale=0.55, line width=0.5pt]
+  \draw (0,0) grid (4,4);
+  \node at (0.5,3.5) {A}; \node at (1.5,3.5) {B}; \node at (2.5,3.5) {C}; \node at (3.5,3.5) {D};
+  \node at (0.5,2.5) {B}; \node at (1.5,2.5) {C}; \node at (2.5,2.5) {D}; \node at (3.5,2.5) {A};
+  \node at (0.5,1.5) {D}; \node at (1.5,1.5) {A}; \node at (2.5,1.5) {B}; \node at (3.5,1.5) {C};
+  \node at (0.5,0.5) {C}; \node at (1.5,0.5) {D}; \node at (2.5,0.5) {A}; \node at (3.5,0.5) {B};
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$16$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 15번 (조합)\par
+\textbf{정답풀이 : } 첫 가로줄은 A, B가 이미 있으므로 남은 두 칸에 C, D를 넣는 방법이 \(2\)가지,
+첫 세로줄도 A, B가 이미 있으므로 남은 두 칸에 C, D를 넣는 방법이 \(2\)가지이다.\\
+이제 첫 줄과 첫 열이 정해졌을 때 나머지 \(3\times3\) 부분을 채우는 방법의 수를 세자.
+문자 이름을 바꾸어도 개수는 같으므로 첫 줄과 첫 열이 모두 A, B, C, D 순서라고 하자.\\
+둘째 줄 둘째 칸에 들어갈 수 있는 문자는 A, C, D이다.\\
+(i) A인 경우: 둘째 줄은 B\,A\,D\,C, 셋째 줄 둘째 칸은 D 또는 C가 되어 각각 표가 하나씩
+완성되므로 \(2\)가지.\\
+(ii) C인 경우: 둘째 줄은 B\,C\,D\,A로 정해지고, 이후 셋째·넷째 줄도 유일하게 정해져 \(1\)가지.\\
+(iii) D인 경우: (ii)와 마찬가지로 유일하게 정해져 \(1\)가지.\\
+따라서 나머지 부분을 채우는 방법은 \(2+1+1=4\)가지이고,
+전체 개수는 \(2\times2\times4=16\)이다.
+\begin{flushright}
+  정답 $16$
+\end{flushright}
+}
+\end{problem}
+
+% 20번 [6점] — 조합 (2023년 한국주니어수학올림피아드 15번)
+\begin{problem}{}
+자연수 \(19\)를 자연수의 합으로 표현한 뒤 합에 사용된 수를 모두 곱하여 새로운 수를
+얻으려고 한다. 예를 들어 \(19=1+18\)이므로 \(1\times18=18\)을 얻을 수 있고,
+\(19=2+3+14\)이므로 \(2\times3\times14=84\)도 얻을 수 있다.
+이렇게 하여 얻을 수 있는 가장 큰 수는 무엇인가?
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$972$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 15번 (조합)\par
+\textbf{정답풀이 : } 곱을 최대로 만드는 분할의 모양을 따져 보자.\\
+\(1\)을 쓰면 곱이 늘지 않으므로 \(1\)은 쓰지 않는다.\\
+\(5\) 이상의 수 \(k\)는 \(2+(k-2)\)로 쪼개면 \(2(k-2)=2k-4>k\)이므로 쪼개는 것이 이득이다.
+따라서 최적 분할은 \(2\)와 \(3\), (그리고 \(2+2\)와 곱이 같은 \(4\))로만 이루어진다.\\
+또 \(2\)를 세 개 쓰면 곱이 \(8\)이지만 같은 합 \(6\)을 \(3\) 두 개로 쓰면 곱이 \(9\)이므로,
+\(2\)는 많아야 두 개만 쓰고 \(3\)을 최대한 많이 쓴다.\\
+\(19=3\times5+4\)이므로 \(19=3+3+3+3+3+4\)로 분할하면 곱은
+\(3^5\times4=243\times4=972\)이다.\\
+따라서 얻을 수 있는 가장 큰 수는 \(972\)이다.
+\begin{flushright}
+  정답 $972$
+\end{flushright}
+}
+\end{problem}
+
+% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{3.5pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    배점 & 4 & 4 & 4 & 4 & 4 & 5 & 5 & 5 & 5 & 5 \\ \hline
+    정답 & $8$ & $7$ & $405$ & $135$ & $65$ & $100$ & $335$ & $42$ & $96$ & $112$ \\ \hline\hline
+    문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\ \hline
+    배점 & 5 & 5 & 5 & 5 & 5 & 6 & 6 & 6 & 6 & 6 \\ \hline
+    정답 & $254$ & $12$ & $30$ & $18$ & $15$ & $64$ & $49$ & $305$ & $16$ & $972$ \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions

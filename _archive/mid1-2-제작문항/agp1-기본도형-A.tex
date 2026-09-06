@@ -1,0 +1,684 @@
+% ========================================================================
+%  contents/mid1-2/sources/agp1-기본도형-A.tex
+%  「에이급수학 중등 수학 1-하 · I. 기본 도형 · STEP A(3단계) 최고수준문제」
+%  (원본 PDF 37~47쪽 / 책 35~45쪽, 33문항) 대응 세트 — 33문항
+%
+%  ※ 원본을 그대로 옮기지 않고, 같은 개념·유형·난이도로 수치와 상황을
+%     새로 구성하고 정답을 직접 계산해 재작성한 변형 문제이다.
+%  ※ 배점(\probpoints)은 회차에 편성할 때 문항 위치에 맞추어 붙인다.
+%  ※ problem 첫 인자(출처 태그)는 시험지에 인쇄되지 않고 해설의 「출처 : 」 줄로 나온다.
+% ========================================================================
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 점, 선, 면> (발전)}
+한 평면 $\alpha$ 위에 서로 다른 네 점이 있고, 평면 $\alpha$ 밖에 서로 다른 세 점이 있다.
+이 $7$개의 점 중 어느 세 점도 한 직선 위에 있지 않고, 평면 $\alpha$ 위의 네 점을 제외하면
+어느 네 점도 한 평면 위에 있지 않다. 이때 세 점으로 정해지는 서로 다른 평면의 개수를 구하여라.
+\vfill
+\answerline
+\Answer{$32$}
+\Solution{%
+\textbf{출제의도 : } 세 점이 하나의 평면을 정한다는 사실을 중복을 고려하여 셀 수 있는가?\par
+\textbf{정답풀이 : } $7$개의 점 중 세 점을 뽑는 경우는 $\binom{7}{3}=35$(가지)이다.
+이 중 평면 $\alpha$ 위의 네 점에서 세 점을 뽑는 $\binom{4}{3}=4$(가지)는 모두 평면 $\alpha$ 하나를 정한다.
+나머지 $35-4=31$(가지)는 각각 서로 다른 평면을 정한다.
+따라서 서로 다른 평면의 개수는 $1+31=32$.\par
+\begin{flushright}정답 $32$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 맞꼭지각> (발전)}
+한 점에서 서로 다른 $9$개의 직선이 만날 때, 이때 생기는 맞꼭지각은 모두 몇 쌍인지 구하여라.
+\vfill
+\answerline
+\Answer{$72$}
+\Solution{%
+\textbf{출제의도 : } 맞꼭지각의 개수를 일반적인 방법으로 셀 수 있는가?\par
+\textbf{정답풀이 : } 직선 $9$개가 한 점에서 만나면 반직선이 $18$개 생긴다.
+두 반직선이 이루는 각은 $\binom{18}{2}=153$(개)이고, 그중 평각인 것이 $9$개이다.
+남은 $153-9=144$(개)의 각이 둘씩 짝을 지어 맞꼭지각을 이루므로 $144\div2=72$(쌍).
+(직선이 $n$개이면 $n(n-1)$쌍이다.)\par
+\begin{flushright}정답 $72$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 직선, 반직선, 선분> (표준)}
+한 직선 위에 서로 다른 $6$개의 점이 있다. 이 점들로 정해지는 서로 다른 반직선의 개수를 $a$,
+서로 다른 선분의 개수를 $b$라 할 때, $a+b$의 값을 구하여라.
+\vfill
+\answerline
+\Answer{$27$}
+\Solution{%
+\textbf{출제의도 : } 직선 위의 점으로 만들어지는 반직선과 선분을 구별하여 셀 수 있는가?\par
+\textbf{정답풀이 : } 반직선은 시작점과 방향으로 정해지므로 각 점마다 $2$개씩,
+$6\times2=12$(개)이다. 즉 $a=12$.
+선분은 두 점을 택하면 정해지므로 $\binom{6}{2}=15$(개), 즉 $b=15$.
+따라서 $a+b=12+15=27$.\par
+\begin{flushright}정답 $27$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평행선과 꺾은선> (표준)}
+다음 그림에서 $l\parallel m$이고 두 직선 사이의 점 $\mathrm{P}$에서 선이 한 번 꺾여 있다.
+$l$과 이루는 각이 $42^\circ$, $m$과 이루는 각이 $37^\circ$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.1) -- (5.4,2.1) node[right] {$l$};
+  \draw (0,0) -- (5.4,0) node[right] {$m$};
+  \coordinate (P) at (1.4,1.05);
+  \draw (4.0,2.1) -- (P) -- (3.6,0);
+  \node at (3.45,1.9) {$42^\circ$};
+  \node at (3.1,0.2) {$37^\circ$};
+  \node at (1.85,1.05) {$x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$79$}
+\Solution{%
+\textbf{출제의도 : } 꺾인 점을 지나는 평행선을 그어 각을 두 부분으로 나눌 수 있는가?\par
+\textbf{정답풀이 : } 점 $\mathrm{P}$를 지나고 $l$에 평행한 직선을 그으면 이 직선은 $m$과도 평행하다.
+이 보조선이 $\angle x$를 두 부분으로 나누는데, 엇각에 의해 각각 $42^\circ$, $37^\circ$이다.
+따라서 $\angle x=42^\circ+37^\circ=79^\circ$.\par
+\begin{flushright}정답 $79$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평행선과 꺾은선> (발전)}
+다음 그림에서 $l\parallel m$이고 선이 두 번 꺾여 있다.
+$l$과 이루는 각이 $28^\circ$, 두 꺾인 각의 크기가 각각 $97^\circ$, $124^\circ$일 때,
+$m$과 이루는 각 $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.7) -- (5.6,2.7) node[right] {$l$};
+  \draw (0,0) -- (5.6,0) node[right] {$m$};
+  \coordinate (A) at (4.4,2.7);
+  \coordinate (P) at (1.5,1.8);
+  \coordinate (Q) at (4.1,0.9);
+  \coordinate (B) at (1.2,0);
+  \draw (A) -- (P) -- (Q) -- (B);
+  \node at (3.95,2.5) {$28^\circ$};
+  \node at (2.52,1.78) {$97^\circ$};
+  \node at (3.28,0.94) {$124^\circ$};
+  \node at (1.78,0.18) {$x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$55$}
+\Solution{%
+\textbf{출제의도 : } 꺾인 점마다 평행선을 그어 각을 분해할 수 있는가?\par
+\textbf{정답풀이 : } 두 꺾인 점에서 각각 $l$에 평행한 보조선을 긋는다.
+가운데 선분이 보조선과 이루는 각을 $c$라 하면
+첫 번째 꺾인 각은 $28^\circ+c=97^\circ$이므로 $c=69^\circ$이다.
+두 번째 꺾인 각은 $c+\angle x=124^\circ$이므로 $\angle x=124^\circ-69^\circ=55^\circ$.\par
+\begin{flushright}정답 $55$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 직각과 각의 크기> (발전)}
+다음 그림에서 $\overline{\mathrm{OA}}\perp\overline{\mathrm{OC}}$,
+$\overline{\mathrm{OB}}\perp\overline{\mathrm{OD}}$이고
+$\angle\mathrm{AOB}+\angle\mathrm{COD}=50^\circ$일 때, $\angle\mathrm{BOC}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (O) at (0,0);
+  \draw (O) -- (3.2,0) node[right] {$\mathrm{D}$};
+  \draw (O) -- (-0.55,2.2) node[above] {$\mathrm{A}$};
+  \draw (O) -- (0.35,2.2) node[above] {$\mathrm{B}$};
+  \draw (O) -- (2.55,1.35) node[right] {$\mathrm{C}$};
+  \node at (0,-0.25) {$\mathrm{O}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$65$}
+\Solution{%
+\textbf{출제의도 : } 겹치는 직각을 이용해 각 사이의 관계식을 세울 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{BOC}=z$라 하자.
+$\angle\mathrm{AOC}=\angle\mathrm{AOB}+z=90^\circ$,
+$\angle\mathrm{BOD}=z+\angle\mathrm{COD}=90^\circ$이므로 두 식을 더하면
+$\angle\mathrm{AOB}+\angle\mathrm{COD}+2z=180^\circ$이다.
+$\angle\mathrm{AOB}+\angle\mathrm{COD}=50^\circ$이므로 $2z=130^\circ$, 따라서 $z=65^\circ$.\par
+\begin{flushright}정답 $65$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 공간에서의 위치 관계> (표준)}
+직육면체 $\mathrm{ABCD}$--$\mathrm{EFGH}$에서 모서리 $\overline{\mathrm{AB}}$와 꼬인 위치에 있는
+모서리의 개수를 $a$, 면 $\mathrm{ABCD}$와 평행한 모서리의 개수를 $b$라 할 때,
+$a+b$의 값을 구하여라.
+\vfill
+\answerline
+\Answer{$8$}
+\Solution{%
+\textbf{출제의도 : } 모서리끼리, 모서리와 면 사이의 위치 관계를 구별할 수 있는가?\par
+\textbf{정답풀이 : } 모서리는 모두 $12$개이다. $\overline{\mathrm{AB}}$와 만나는 모서리는
+$\overline{\mathrm{AD}}$, $\overline{\mathrm{AE}}$, $\overline{\mathrm{BC}}$, $\overline{\mathrm{BF}}$의 $4$개이고,
+평행한 모서리는 $\overline{\mathrm{DC}}$, $\overline{\mathrm{EF}}$, $\overline{\mathrm{HG}}$의 $3$개이므로
+꼬인 위치에 있는 모서리는 $12-1-4-3=4$개, 즉 $a=4$이다.
+면 $\mathrm{ABCD}$와 평행한 모서리는 $\overline{\mathrm{EF}}$, $\overline{\mathrm{FG}}$,
+$\overline{\mathrm{GH}}$, $\overline{\mathrm{HE}}$의 $4$개이므로 $b=4$이다.
+따라서 $a+b=8$.\par
+\begin{flushright}정답 $8$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평행선과 엇각> (표준)}
+두 직선 $l$, $m$이 평행하고 한 직선이 이 두 직선과 만난다.
+이때 생기는 두 엇각의 크기가 각각 $(3x-10)^\circ$, $(x+50)^\circ$일 때,
+$x$의 값을 구하여라.
+\vfill
+\answerline
+\Answer{$30$}
+\Solution{%
+\textbf{출제의도 : } 엇각의 성질을 방정식으로 옮길 수 있는가?\par
+\textbf{정답풀이 : } 평행선에서 엇각의 크기는 같으므로
+$3x-10=x+50$, $2x=60$, 따라서 $x=30$.\par
+\begin{flushright}정답 $30$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평행선과 삼각형> (표준)}
+다음 그림에서 $l\parallel m$이고, 두 직선이 $l$, $m$과 각각 만나 삼각형을 이룬다.
+$l$과 이루는 각이 $30^\circ$, $m$과 이루는 각이 $45^\circ$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.2) -- (5.4,2.2) node[right] {$l$};
+  \draw (0,0) -- (5.4,0) node[right] {$m$};
+  \coordinate (A) at (2.7,2.2);
+  \coordinate (B) at (0.8,0);
+  \coordinate (C) at (4.6,0);
+  \draw (B) -- (A) -- (C);
+  \node at (2.2,2.02) {$30^\circ$};
+  \node at (4.15,0.2) {$45^\circ$};
+  \node at (2.72,1.82) {$x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$105$}
+\Solution{%
+\textbf{출제의도 : } 엇각과 삼각형의 내각의 합을 함께 활용할 수 있는가?\par
+\textbf{정답풀이 : } $l\parallel m$이므로 엇각에 의해
+삼각형의 왼쪽 밑각은 $30^\circ$, 오른쪽 밑각은 $45^\circ$이다.
+따라서 $\angle x=180^\circ-30^\circ-45^\circ=105^\circ$.\par
+\begin{flushright}정답 $105$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 각의 이등분선> (표준)}
+$\angle\mathrm{AOB}=132^\circ$이다. 반직선 $\mathrm{OC}$가 $\angle\mathrm{AOB}$의 이등분선이고,
+반직선 $\mathrm{OD}$가 $\angle\mathrm{BOC}$의 이등분선일 때, $\angle\mathrm{AOD}$의 크기를 구하여라.
+\vfill
+\answerline
+\Answer{$99$}
+\Solution{%
+\textbf{출제의도 : } 각의 이등분선을 연속해서 적용할 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{AOC}=\angle\mathrm{BOC}=\dfrac{132^\circ}{2}=66^\circ$이고,
+$\angle\mathrm{COD}=\dfrac{66^\circ}{2}=33^\circ$이다.
+따라서 $\angle\mathrm{AOD}=\angle\mathrm{AOC}+\angle\mathrm{COD}=66^\circ+33^\circ=99^\circ$.\par
+\begin{flushright}정답 $99$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 시계와 각> (발전)}
+$4$시와 $5$시 사이에서 시침과 분침이 이루는 각의 크기가 처음으로 $90^\circ$가 되는
+시각은 $4$시 $a$분이다. $a$의 값을 기약분수로 나타내어라.
+\vfill
+\answerline
+\Answer{$\frac{60}{11}$}
+\Solution{%
+\textbf{출제의도 : } 시침과 분침의 회전 속도를 이용해 각의 크기를 식으로 나타낼 수 있는가?\par
+\textbf{정답풀이 : } 분침은 $1$분에 $6^\circ$, 시침은 $1$분에 $0.5^\circ$ 움직인다.
+$4$시 정각에 시침은 $120^\circ$ 위치에 있으므로 $4$시 $m$분에 두 바늘이 이루는 각은
+$|120+0.5m-6m|=|120-5.5m|$이다.\\
+$120-5.5m=90$에서 $m=\dfrac{30}{5.5}=\dfrac{60}{11}$,
+$120-5.5m=-90$에서 $m=\dfrac{210}{5.5}=\dfrac{420}{11}$이다.
+이 중 먼저 오는 것은 $\dfrac{60}{11}$.\par
+\begin{flushright}정답 $\frac{60}{11}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 시계와 각> (발전)}
+$7$시와 $8$시 사이에서 시침과 분침이 이루는 각 중 작은 각의 크기가 $126^\circ$였다.
+이때의 시각은 $7$시 $a$분이다. $a$의 값을 기약분수로 나타내어라.
+\vfill
+\answerline
+\Answer{$\frac{168}{11}$}
+\Solution{%
+\textbf{출제의도 : } 시각을 미지수로 두고 각의 크기에 대한 방정식을 풀 수 있는가?\par
+\textbf{정답풀이 : } $7$시 정각에 시침은 $210^\circ$ 위치에 있으므로
+$7$시 $m$분에 두 바늘이 이루는 각은 $|210-5.5m|$이다.\\
+$210-5.5m=126$에서 $m=\dfrac{84}{5.5}=\dfrac{168}{11}$이고,
+$210-5.5m=-126$에서 $m=\dfrac{336}{5.5}=\dfrac{672}{11}>60$이므로 적당하지 않다.
+따라서 $a=\dfrac{168}{11}$.\par
+\begin{flushright}정답 $\frac{168}{11}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 종이접기와 각> (표준)}
+다음 그림과 같이 직사각형 모양의 종이를 접었다.
+접는 선이 종이의 가로변과 이루는 각의 크기가 $34^\circ$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,0) rectangle (5.2,1.7);
+  \coordinate (P) at (1.7,1.7);
+  \draw (P) -- (4.1,0);
+  \draw (P) -- (3.1,0);
+  \node at (3.72,0.22) {$34^\circ$};
+  \node at (2.45,1.42) {$x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$112$}
+\Solution{%
+\textbf{출제의도 : } 접은 각이 서로 같음과 평행선의 엇각을 함께 이용할 수 있는가?\par
+\textbf{정답풀이 : } 직사각형의 두 가로변은 평행하므로 엇각에 의해
+접힌 부분의 한 각의 크기는 $34^\circ$이고, 접었을 때 겹쳐지는 각의 크기는 같으므로
+그 옆의 각도 $34^\circ$이다.
+따라서 $\angle x=180^\circ-2\times34^\circ=112^\circ$.\par
+\begin{flushright}정답 $112$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평행선과 각> (발전)}
+폭이 같은 두 종이테이프를 다음 그림과 같이 겹쳐 놓았더니
+겹쳐진 부분이 마름모가 되었다. 이 마름모의 한 각의 크기가 $62^\circ$일 때,
+나머지 세 각의 크기의 합을 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,0.35) -- (5.4,0.35);
+  \draw (0,1.75) -- (5.4,1.75);
+  \draw (1.2,0) -- (3.3,2.1);
+  \draw (2.7,0) -- (4.8,2.1);
+  \node at (2.05,1.05) {$62^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$298$}
+\Solution{%
+\textbf{출제의도 : } 평행선 사이에 생기는 사각형의 내각의 합을 이해하고 있는가?\par
+\textbf{정답풀이 : } 겹쳐진 부분은 두 쌍의 대변이 각각 평행한 사각형이고,
+사각형의 네 내각의 크기의 합은 $360^\circ$이다.
+따라서 나머지 세 각의 크기의 합은 $360^\circ-62^\circ=298^\circ$.\par
+\begin{flushright}정답 $298$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 각의 이등분선> (표준)}
+세 점 $\mathrm{A}$, $\mathrm{O}$, $\mathrm{B}$가 한 직선 위에 이 순서로 있고,
+$\angle\mathrm{AOB}$의 내부에 반직선 $\mathrm{OC}$가 있다.
+반직선 $\mathrm{OD}$가 $\angle\mathrm{AOC}$의 이등분선, 반직선 $\mathrm{OE}$가 $\angle\mathrm{BOC}$의
+이등분선일 때, $\angle\mathrm{DOE}$의 크기를 구하여라.
+\vfill
+\answerline
+\Answer{$90$}
+\Solution{%
+\textbf{출제의도 : } 평각을 이등분선으로 나누어 일반적인 결과를 이끌어 낼 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{AOC}=2a$, $\angle\mathrm{BOC}=2b$라 하면
+$2a+2b=180^\circ$이므로 $a+b=90^\circ$이다.
+$\angle\mathrm{DOC}=a$, $\angle\mathrm{COE}=b$이므로
+$\angle\mathrm{DOE}=a+b=90^\circ$. (즉 $\angle\mathrm{AOC}$의 크기에 관계없이 항상 $90^\circ$이다.)\par
+\begin{flushright}정답 $90$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평각과 각의 비> (표준)}
+세 점 $\mathrm{A}$, $\mathrm{O}$, $\mathrm{B}$가 한 직선 위에 이 순서로 있고,
+$\angle\mathrm{AOB}$의 내부에 두 반직선 $\mathrm{OC}$, $\mathrm{OD}$가 이 순서로 있다.
+$\angle\mathrm{AOC}:\angle\mathrm{COD}:\angle\mathrm{DOB}=3:4:5$일 때,
+$\angle\mathrm{COD}$의 크기를 구하여라.
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 평각을 주어진 비로 나눌 수 있는가?\par
+\textbf{정답풀이 : } 세 각의 크기의 합이 $180^\circ$이고 비가 $3:4:5$이므로
+$\angle\mathrm{COD}=180^\circ\times\dfrac{4}{3+4+5}=180^\circ\times\dfrac{4}{12}=60^\circ$.\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 시계와 각> (발전)}
+$3$시와 $4$시 사이에서 시침과 분침이 시계의 중심을 지나는 한 직선 위에 놓이는
+시각은 $3$시 $a$분이다. $a$의 값을 기약분수로 나타내어라.
+\vfill
+\answerline
+\Answer{$\frac{540}{11}$}
+\Solution{%
+\textbf{출제의도 : } 두 바늘이 이루는 각이 $180^\circ$인 상황을 방정식으로 나타낼 수 있는가?\par
+\textbf{정답풀이 : } 두 바늘이 한 직선 위에 놓이려면 이루는 각이 $180^\circ$이어야 한다.
+$3$시 $m$분에 두 바늘이 이루는 각은 $|90-5.5m|$이므로 $90-5.5m=-180$에서
+$5.5m=270$, $m=\dfrac{270}{5.5}=\dfrac{540}{11}$이다.
+$\dfrac{540}{11}<60$이므로 조건을 만족한다.\par
+\begin{flushright}정답 $\frac{540}{11}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 공간에서의 위치 관계> (발전)}
+삼각기둥에서 꼬인 위치에 있는 두 모서리의 쌍은 모두 몇 쌍인지 구하여라.
+\vfill
+\answerline
+\Answer{$12$}
+\Solution{%
+\textbf{출제의도 : } 꼬인 위치에 있는 모서리의 쌍을 유형별로 나누어 셀 수 있는가?\par
+\textbf{정답풀이 : } 삼각기둥의 모서리는 밑면 $3$개, 윗면 $3$개, 옆모서리 $3$개로 모두 $9$개이다.\\
+(i) 밑면과 윗면의 모서리: $3\times3=9$(쌍) 중 서로 평행한 $3$쌍을 빼면 $6$쌍이 꼬인 위치이다.\\
+(ii) 밑면과 옆모서리: 밑면의 각 모서리는 그 양 끝에 있지 않은 옆모서리 $1$개와 꼬인 위치이므로 $3$쌍.\\
+(iii) 윗면과 옆모서리: 마찬가지로 $3$쌍.\\
+같은 면 위의 모서리끼리와 옆모서리끼리는 꼬인 위치가 아니므로
+모두 $6+3+3=12$(쌍).\par
+\begin{flushright}정답 $12$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 공간에서의 위치 관계> (발전)}
+사각뿔에서 꼬인 위치에 있는 두 모서리의 쌍은 모두 몇 쌍인지 구하여라.
+\vfill
+\answerline
+\Answer{$8$}
+\Solution{%
+\textbf{출제의도 : } 각뿔에서 꼬인 위치에 있는 모서리를 빠짐없이 셀 수 있는가?\par
+\textbf{정답풀이 : } 사각뿔 $\mathrm{O}$--$\mathrm{ABCD}$의 모서리는 밑면 $4$개와 옆모서리 $4$개로 모두 $8$개이다.
+밑면의 네 모서리는 모두 한 평면 위에 있고, 네 옆모서리는 모두 점 $\mathrm{O}$에서 만나므로
+이들끼리는 꼬인 위치가 아니다.
+밑면의 모서리 $\overline{\mathrm{AB}}$는 그 양 끝점을 지나지 않는 옆모서리
+$\overline{\mathrm{OC}}$, $\overline{\mathrm{OD}}$와 꼬인 위치에 있으므로 각 밑면 모서리마다 $2$쌍씩이다.
+따라서 $4\times2=8$(쌍).\par
+\begin{flushright}정답 $8$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평행선과 각> (발전)}
+평행한 두 직선이 다른 한 직선과 만나서 생기는 $8$개의 각이 있다.
+이 각들 중 크기가 $90^\circ$인 것은 없다고 할 때, 크기가 서로 같은 두 각의 쌍은
+모두 몇 쌍인지 구하여라.
+\vfill
+\answerline
+\Answer{$12$}
+\Solution{%
+\textbf{출제의도 : } 동위각, 엇각, 맞꼭지각을 종합하여 같은 크기의 각을 분류할 수 있는가?\par
+\textbf{정답풀이 : } 생기는 $8$개의 각은 크기가 $a^\circ$인 것 $4$개와
+$(180-a)^\circ$인 것 $4$개로 나누어진다. ($a\neq90$이므로 두 무리의 크기는 서로 다르다.)
+같은 크기의 두 각을 뽑는 경우는 각 무리에서 $\binom{4}{2}=6$(쌍)씩이므로
+모두 $6+6=12$(쌍).\par
+\begin{flushright}정답 $12$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평행선과 동측내각> (표준)}
+한 직선이 두 직선 $l$, $m$과 만날 때 생기는 두 동측내각의 크기가 각각
+$(2x+15)^\circ$, $(3x-10)^\circ$이다. $l\parallel m$일 때, $x$의 값을 구하여라.
+\vfill
+\answerline
+\Answer{$35$}
+\Solution{%
+\textbf{출제의도 : } 평행선에서 동측내각의 크기의 합이 $180^\circ$임을 이용할 수 있는가?\par
+\textbf{정답풀이 : } $l\parallel m$이면 동측내각의 크기의 합이 $180^\circ$이므로
+$(2x+15)+(3x-10)=180$, $5x+5=180$, $5x=175$, 따라서 $x=35$.\par
+\begin{flushright}정답 $35$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평행선과 삼각형> (표준)}
+다음 그림에서 $l\parallel m$이고 두 직선이 삼각형을 이룬다.
+$l$과 이루는 각이 $73^\circ$, $m$과 이루는 각이 $31^\circ$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.2) -- (5.4,2.2) node[right] {$l$};
+  \draw (0,0) -- (5.4,0) node[right] {$m$};
+  \coordinate (A) at (3.1,2.2);
+  \coordinate (B) at (1.0,0);
+  \coordinate (C) at (4.7,0);
+  \draw (B) -- (A) -- (C);
+  \node at (2.5,2.02) {$73^\circ$};
+  \node at (4.22,0.2) {$31^\circ$};
+  \node at (3.12,1.82) {$x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$76$}
+\Solution{%
+\textbf{출제의도 : } 엇각과 삼각형의 내각의 합을 함께 활용할 수 있는가?\par
+\textbf{정답풀이 : } $l\parallel m$이므로 엇각에 의해 삼각형의 왼쪽 밑각은 $73^\circ$,
+오른쪽 밑각은 $31^\circ$이다.
+따라서 $\angle x=180^\circ-73^\circ-31^\circ=76^\circ$.\par
+\begin{flushright}정답 $76$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 시계와 각> (발전)}
+$0$시부터 $24$시까지 하루 동안 시침과 분침이 이루는 각이 직각이 되는 횟수를 구하여라.
+\vfill
+\answerline
+\Answer{$44$}
+\Solution{%
+\textbf{출제의도 : } 두 바늘의 상대 속도로부터 주기적인 현상의 횟수를 셀 수 있는가?\par
+\textbf{정답풀이 : } 분침은 시침보다 $1$분에 $6^\circ-0.5^\circ=5.5^\circ$씩 빨리 움직이므로
+분침이 시침보다 정확히 한 바퀴 앞서는 데 $\dfrac{360}{5.5}=\dfrac{720}{11}$(분)이 걸린다.
+한 바퀴 앞서는 동안 두 바늘이 이루는 각은 $90^\circ$가 두 번 된다.
+$12$시간$=720$분 동안 분침은 시침보다 $\dfrac{720}{720/11}=11$(바퀴) 앞서므로
+직각이 되는 횟수는 $11\times2=22$(번)이고, 하루는 $12$시간의 두 배이므로
+$22\times2=44$(번).\par
+\begin{flushright}정답 $44$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 시계와 각> (발전)}
+시침과 분침이 완전히 겹쳐진 후 다시 겹쳐질 때까지 걸리는 시간은 몇 분인지
+기약분수로 나타내어라.
+\vfill
+\answerline
+\Answer{$\frac{720}{11}$}
+\Solution{%
+\textbf{출제의도 : } 두 바늘의 상대 속도를 이용해 주기를 구할 수 있는가?\par
+\textbf{정답풀이 : } 분침은 $1$분에 $6^\circ$, 시침은 $1$분에 $0.5^\circ$ 움직이므로
+분침은 시침보다 $1$분에 $5.5^\circ$씩 앞선다.
+다시 겹쳐지려면 분침이 시침보다 정확히 $360^\circ$ 더 돌아야 하므로
+걸리는 시간은 $\dfrac{360}{5.5}=\dfrac{720}{11}$(분)이다.\par
+\begin{flushright}정답 $\frac{720}{11}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 점, 선, 면> (표준)}
+한 평면 위에 서로 다른 $10$개의 직선이 있다. 어느 두 직선도 평행하지 않고
+어느 세 직선도 한 점에서 만나지 않을 때, 교점의 개수를 구하여라.
+\vfill
+\answerline
+\Answer{$45$}
+\Solution{%
+\textbf{출제의도 : } 두 직선마다 교점이 하나씩 생김을 이용해 개수를 셀 수 있는가?\par
+\textbf{정답풀이 : } 어느 두 직선도 평행하지 않으므로 두 직선을 뽑을 때마다 교점이 하나 생기고,
+어느 세 직선도 한 점에서 만나지 않으므로 이 교점들은 모두 서로 다르다.
+따라서 교점의 개수는 $\binom{10}{2}=45$.\par
+\begin{flushright}정답 $45$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평행선과 각> (발전)}
+다음 그림에서 $l\parallel m$이고, 직선 $p$는 $l$과 $110^\circ$를 이루며
+직선 $q$는 $m$과 $40^\circ$를 이룬다. 두 직선 $p$, $q$가 이루는 각 중
+작은 각의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.2) -- (5.6,2.2) node[right] {$l$};
+  \draw (0,0) -- (5.6,0) node[right] {$m$};
+  \draw (0.5,-0.4) -- (3.3,2.6) node[above] {$p$};
+  \draw (1.0,-0.4) -- (4.9,2.6) node[above] {$q$};
+  \node at (2.42,2.02) {$110^\circ$};
+  \node at (1.55,0.2) {$40^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$30$}
+\Solution{%
+\textbf{출제의도 : } 동위각을 이용해 두 직선이 기준선과 이루는 각을 통일할 수 있는가?\par
+\textbf{정답풀이 : } $p$가 $l$과 이루는 각이 $110^\circ$이므로 그 이웃한 각은 $70^\circ$이고,
+$l\parallel m$이므로 동위각에 의해 $p$가 $m$과 이루는 각도 $70^\circ$이다.
+$q$가 $m$과 이루는 각은 $40^\circ$이므로, $p$와 $q$가 $m$과 만나서 이루는
+삼각형의 한 외각 관계에서 두 직선이 이루는 각은 $70^\circ-40^\circ=30^\circ$.\par
+\begin{flushright}정답 $30$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 종이접기와 각> (표준)}
+직사각형 모양의 종이를 접었더니 접는 선이 종이의 가로변과 이루는 각의 크기가
+$63^\circ$가 되었다. 이때 접혀 올라간 부분이 가로변과 이루는 각 $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,0) rectangle (5.2,1.7);
+  \coordinate (P) at (1.5,1.7);
+  \draw (P) -- (2.36,0);
+  \draw (P) -- (3.9,0);
+  \node at (2.62,0.2) {$63^\circ$};
+  \node at (1.55,1.35) {$x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$54$}
+\Solution{%
+\textbf{출제의도 : } 접은 각이 서로 같음을 이용해 남은 각을 구할 수 있는가?\par
+\textbf{정답풀이 : } 접었을 때 겹쳐지는 두 각의 크기는 같으므로 그 두 각은 각각 $63^\circ$이다.
+세 각이 평각을 이루므로 $\angle x=180^\circ-2\times63^\circ=54^\circ$.\par
+\begin{flushright}정답 $54$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 시계와 각> (발전)}
+$0$시부터 $24$시까지 하루 동안 시침과 분침이 완전히 겹쳐지는 횟수를 구하여라.
+\vfill
+\answerline
+\Answer{$22$}
+\Solution{%
+\textbf{출제의도 : } 두 바늘이 겹치는 주기를 구해 횟수를 셀 수 있는가?\par
+\textbf{정답풀이 : } 두 바늘은 $\dfrac{720}{11}$분마다 한 번씩 겹친다.
+$12$시간$=720$분 동안 겹치는 횟수는 $720\div\dfrac{720}{11}=11$(번)이므로
+하루 $24$시간 동안은 $11\times2=22$(번)이다.\par
+\begin{flushright}정답 $22$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 각의 삼등분과 이등분> (표준)}
+세 점 $\mathrm{A}$, $\mathrm{O}$, $\mathrm{B}$가 한 직선 위에 이 순서로 있고,
+두 반직선 $\mathrm{OC}$, $\mathrm{OD}$가 $\angle\mathrm{AOB}$를 삼등분한다.
+($\angle\mathrm{AOC}=\angle\mathrm{COD}=\angle\mathrm{DOB}$)
+반직선 $\mathrm{OE}$가 $\angle\mathrm{COD}$의 이등분선일 때, $\angle\mathrm{AOE}$의 크기를 구하여라.
+\vfill
+\answerline
+\Answer{$90$}
+\Solution{%
+\textbf{출제의도 : } 평각의 삼등분과 이등분을 결합해 각을 계산할 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{AOB}=180^\circ$를 삼등분하였으므로
+$\angle\mathrm{AOC}=\angle\mathrm{COD}=\angle\mathrm{DOB}=60^\circ$이다.
+$\angle\mathrm{COE}=\dfrac{60^\circ}{2}=30^\circ$이므로
+$\angle\mathrm{AOE}=60^\circ+30^\circ=90^\circ$.\par
+\begin{flushright}정답 $90$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 시계와 각> (발전)}
+$5$시와 $6$시 사이에서 시침과 분침이 이루는 각의 크기가 $90^\circ$가 되는 시각은
+두 번 있다. 이 두 시각 사이의 시간은 몇 분인지 기약분수로 나타내어라.
+\vfill
+\answerline
+\Answer{$\frac{360}{11}$}
+\Solution{%
+\textbf{출제의도 : } 두 해를 모두 구하고 그 차를 계산할 수 있는가?\par
+\textbf{정답풀이 : } $5$시 $m$분에 두 바늘이 이루는 각은 $|150-5.5m|$이다.\\
+$150-5.5m=90$에서 $m=\dfrac{120}{11}$,
+$150-5.5m=-90$에서 $m=\dfrac{480}{11}$이다.
+따라서 두 시각 사이의 시간은
+$\dfrac{480}{11}-\dfrac{120}{11}=\dfrac{360}{11}$(분).\par
+\begin{flushright}정답 $\frac{360}{11}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 평각> (표준)}
+한 직선 위의 한 점에서 그은 세 반직선이 그 직선의 같은 쪽에 만드는 네 각의 크기가
+차례로 $(3x+10)^\circ$, $(2x-5)^\circ$, $(x+25)^\circ$일 때, $x$의 값을 구하여라.
+\vfill
+\answerline
+\Answer{$25$}
+\Solution{%
+\textbf{출제의도 : } 평각을 이용해 일차방정식을 세우고 풀 수 있는가?\par
+\textbf{정답풀이 : } 세 각의 크기의 합이 평각이므로
+$(3x+10)+(2x-5)+(x+25)=180$, 즉 $6x+30=180$이다.
+$6x=150$이므로 $x=25$.\par
+\begin{flushright}정답 $25$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 공간에서의 위치 관계> (발전)}
+정육각기둥에서 꼬인 위치에 있는 두 모서리의 쌍은 모두 몇 쌍인지 구하여라.
+\vfill
+\answerline
+\Answer{$72$}
+\Solution{%
+\textbf{출제의도 : } 꼬인 위치에 있는 모서리의 쌍을 유형별로 빠짐없이 셀 수 있는가?\par
+\textbf{정답풀이 : } 모서리는 아랫면 $6$개, 윗면 $6$개, 옆모서리 $6$개로 모두 $18$개이다.\\
+(i) 아랫면과 윗면: $6\times6=36$(쌍)이다. 정육각형에서는 한 변에 평행한 변이 자기 자신을 포함해
+$2$개이므로, 아랫면의 각 변은 윗면의 변 $2$개와 평행하다. 평행한 $6\times2=12$(쌍)을 빼면
+$36-12=24$(쌍)이 꼬인 위치이다.\\
+(ii) 아랫면과 옆모서리: 아랫면의 각 변은 그 양 끝점에 있는 옆모서리 $2$개와 만나므로
+나머지 $4$개와 꼬인 위치이다. $6\times4=24$(쌍).\\
+(iii) 윗면과 옆모서리: 마찬가지로 $24$쌍.\\
+같은 면 위의 모서리끼리, 옆모서리끼리는 꼬인 위치가 아니므로
+모두 $24+24+24=72$(쌍).\par
+\begin{flushright}정답 $72$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<중1-2 \textperiodcentered\ 시계와 각> (발전)}
+$2$시와 $3$시 사이에서 시침과 분침이 시계의 중심을 지나는 한 직선 위에 놓이는
+시각은 $2$시 $a$분이다. $a$의 값을 기약분수로 나타내어라.
+\vfill
+\answerline
+\Answer{$\frac{480}{11}$}
+\Solution{%
+\textbf{출제의도 : } 두 바늘이 반대 방향으로 일직선을 이루는 조건을 식으로 나타낼 수 있는가?\par
+\textbf{정답풀이 : } $2$시 정각에 시침은 $60^\circ$ 위치에 있으므로 $2$시 $m$분에
+두 바늘이 이루는 각은 $|60-5.5m|$이다.
+일직선 위에 놓이려면 이 각이 $180^\circ$이어야 하므로 $60-5.5m=-180$에서
+$5.5m=240$, $m=\dfrac{240}{5.5}=\dfrac{480}{11}$이다.
+$\dfrac{480}{11}<60$이므로 조건을 만족한다.\par
+\begin{flushright}정답 $\frac{480}{11}$\end{flushright}
+}
+\end{problem}

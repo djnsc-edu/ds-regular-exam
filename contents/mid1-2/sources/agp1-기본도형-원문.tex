@@ -1,0 +1,691 @@
+% ========================================================================
+%  contents/mid1-2/sources/agp1-기본도형-원문.tex
+%  「에이급수학 중등 수학 1-하 · I. 기본 도형」 원문 문항 — 23문항
+%
+%  ※ 출판사 이용 허락에 따라 원문 문항을 그대로 옮긴 것이다.
+%     이용 허락 조건에 맞추어 problem 첫 인자에 출처(책 쪽수·단계·번호)를 명기했다.
+%     책 쪽 = 스캔 PDF 쪽 - 2. B단계는 24~34쪽, A단계는 35~45쪽에 세 문항씩 실려 있다.
+%     출처는 시험지에 인쇄되지 않고 해설지의 「출처 : 」 줄로만 나온다.
+%  ※ 이 PDF에는 해설편이 없으므로 정답과 풀이는 직접 풀어서 작성했다.
+%  ※ 도형은 원본을 보고 TikZ로 다시 그렸다.
+%  ※ 판독이 확정된 문항만 수록했다. 나머지는 agp-판독노트.md 참고.
+% ========================================================================
+
+%%%%%%%%%%%%%%%%%%%%  B단계(내신만점문제)  %%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 24쪽 B단계 02번> (기본)}
+다음 그림에서 $l\parallel m$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.3) -- (5.0,2.3) node[right] {$l$};
+  \draw (0,0) -- (5.0,0) node[right] {$m$};
+  \draw (1.3,-0.5) -- (3.4,2.8);
+  \node at (3.0,2.5) {$2x$};
+  \node at (1.05,0.28) {$x+90^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$30$}
+\Solution{%
+\textbf{출제의도 : } 동위각과 평각을 함께 이용해 방정식을 세울 수 있는가?\par
+\textbf{정답풀이 : } $l\parallel m$이므로 $l$ 위쪽 오른쪽의 각 $2x$와
+$m$ 위쪽 오른쪽의 각은 동위각으로 크기가 같다.
+$m$ 위쪽 왼쪽의 각이 $(x+90)^\circ$이고 이 두 각은 평각을 이루므로
+$$2x+(x+90)=180,\qquad 3x=90,\qquad x=30$$\par
+\begin{flushright}정답 $30$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 24쪽 B단계 03번> (표준)}
+다음 그림에서 세 직선 $l$, $m$, $n$이 서로 평행할 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,3.0) -- (4.6,3.0) node[right] {$l$};
+  \draw (0,1.5) -- (4.6,1.5) node[right] {$m$};
+  \draw (0,0) -- (4.6,0) node[right] {$n$};
+  \coordinate (T) at (2.6,3.0);
+  \draw (0.6,0) -- (T);
+  \draw (T) -- (3.2,1.5);
+  \node at (1.15,0.22) {$45^\circ$};
+  \node at (3.05,1.85) {$105^\circ$};
+  \node at (2.5,2.65) {$x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 평행선의 동위각과 삼각형의 내각의 합을 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } 왼쪽 직선이 $n$과 이루는 각이 $45^\circ$이고 $m\parallel n$이므로
+동위각에 의해 이 직선이 $m$과 이루는 각도 $45^\circ$이다.
+오른쪽 직선이 $m$과 이루는 각이 $105^\circ$이므로 그 이웃한 각은
+$180^\circ-105^\circ=75^\circ$이다.
+두 직선과 $m$이 만드는 삼각형에서
+$$\angle x=180^\circ-45^\circ-75^\circ=60^\circ$$\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 25쪽 B단계 04번> (표준)}
+다음 그림에서 $\overline{\mathrm{AB}}\parallel\overline{\mathrm{CD}}$일 때,
+$\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.2) -- (2.8,2.2);
+  \draw (0,0) -- (2.8,0);
+  \filldraw (0.35,2.2) circle (1.2pt) node[above] {$\mathrm{A}$};
+  \filldraw (2.5,2.2) circle (1.2pt) node[above] {$\mathrm{B}$};
+  \filldraw (0.35,0) circle (1.2pt) node[below] {$\mathrm{C}$};
+  \filldraw (2.5,0) circle (1.2pt) node[below] {$\mathrm{D}$};
+  \coordinate (E) at (3.5,1.1);
+  \draw (2.5,2.2) -- (E) -- (2.5,0);
+  \node[right] at (E) {$\mathrm{E}$};
+  \node at (1.95,1.95) {$130^\circ$};
+  \node at (1.95,0.28) {$115^\circ$};
+  \node at (3.2,1.1) {$x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$115$}
+\Solution{%
+\textbf{출제의도 : } 평행선 사이의 꺾인 각을 보조선으로 분해할 수 있는가?\par
+\textbf{정답풀이 : } 점 $\mathrm{E}$를 지나고 $\overline{\mathrm{AB}}$에 평행한 보조선을 긋는다.
+$\angle\mathrm{ABE}=130^\circ$이므로 $\overline{\mathrm{BE}}$와 보조선이 이루는 각은
+$180^\circ-130^\circ=50^\circ$이고,
+$\angle\mathrm{CDE}=115^\circ$이므로 $\overline{\mathrm{DE}}$와 보조선이 이루는 각은
+$180^\circ-115^\circ=65^\circ$이다.
+따라서 $\angle x=50^\circ+65^\circ=115^\circ$.\par
+\begin{flushright}정답 $115$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 25쪽 B단계 05번> (기본)}
+다음 그림에서 $\overline{\mathrm{AB}}\parallel\overline{\mathrm{DE}}$,
+$\overline{\mathrm{EF}}\parallel\overline{\mathrm{BC}}$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (B) at (0,0);
+  \draw (B) -- (1.3,2.4); \filldraw (1.1,2.0) circle (1.2pt) node[left] {$\mathrm{A}$};
+  \draw (B) -- (2.6,0);   \filldraw (2.35,0) circle (1.2pt) node[below] {$\mathrm{C}$};
+  \node[below left] at (B) {$\mathrm{B}$};
+  \node at (0.42,0.28) {$x$};
+  \coordinate (E) at (3.0,1.2);
+  \draw (E) -- (4.3,3.6); \filldraw (4.1,3.2) circle (1.2pt) node[left] {$\mathrm{D}$};
+  \draw (E) -- (5.4,1.2); \filldraw (5.2,1.2) circle (1.2pt) node[below] {$\mathrm{F}$};
+  \node[left] at (E) {$\mathrm{E}$};
+  \node at (3.55,1.5) {$64^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$64$}
+\Solution{%
+\textbf{출제의도 : } 두 변이 각각 평행한 두 각의 관계를 판단할 수 있는가?\par
+\textbf{정답풀이 : } $\overrightarrow{\mathrm{BA}}$와 $\overrightarrow{\mathrm{ED}}$가 같은 방향으로 평행하고,
+$\overrightarrow{\mathrm{BC}}$와 $\overrightarrow{\mathrm{EF}}$도 같은 방향으로 평행하다.
+두 변이 각각 같은 방향으로 평행한 두 각의 크기는 같으므로
+$$\angle x=\angle\mathrm{DEF}=64^\circ$$\par
+\begin{flushright}정답 $64$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 25쪽 B단계 06번> (표준)}
+다음 그림에서 $\angle\mathrm{AOC}=\dfrac{2}{3}\angle\mathrm{AOD}$,
+$\angle\mathrm{EOB}=\dfrac{2}{3}\angle\mathrm{DOB}$일 때,
+$\angle\mathrm{COE}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (-2.6,0) -- (2.6,0);
+  \coordinate (O) at (0,0);
+  \draw (O) -- (-1.0,2.0) node[above] {$\mathrm{C}$};
+  \draw (O) -- (-0.1,2.2) node[above] {$\mathrm{D}$};
+  \draw (O) -- (1.5,1.5) node[right] {$\mathrm{E}$};
+  \filldraw (-2.2,0) circle (1.2pt) node[below] {$\mathrm{A}$};
+  \filldraw (2.2,0) circle (1.2pt) node[below] {$\mathrm{B}$};
+  \node at (0,-0.28) {$\mathrm{O}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 평각을 이용해 각의 비례 관계를 정리할 수 있는가?\par
+\textbf{정답풀이 : } 세 점 $\mathrm{A}$, $\mathrm{O}$, $\mathrm{B}$가 한 직선 위에 있으므로
+$\angle\mathrm{AOD}+\angle\mathrm{DOB}=180^\circ$이다.
+$$\angle\mathrm{COD}=\angle\mathrm{AOD}-\angle\mathrm{AOC}=\frac{1}{3}\angle\mathrm{AOD},\qquad
+\angle\mathrm{DOE}=\angle\mathrm{DOB}-\angle\mathrm{EOB}=\frac{1}{3}\angle\mathrm{DOB}$$
+따라서
+$\angle\mathrm{COE}=\dfrac{1}{3}(\angle\mathrm{AOD}+\angle\mathrm{DOB})
+=\dfrac{1}{3}\times180^\circ=60^\circ$.\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 26쪽 B단계 08번> (표준)}
+다음 그림에서 $\overline{\mathrm{AB}}\parallel\overline{\mathrm{DE}}$,
+$\overline{\mathrm{BC}}\parallel\overline{\mathrm{FE}}$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (B) at (0,1.5);
+  \draw (B) -- (1.5,3.3); \filldraw (1.3,3.06) circle (1.2pt) node[left] {$\mathrm{A}$};
+  \draw (B) -- (5.0,1.5);
+  \filldraw (4.55,1.5) circle (1.2pt) node[below] {$\mathrm{C}$};
+  \node[left] at (B) {$\mathrm{B}$};
+  \node at (0.62,1.72) {$41^\circ$};
+  \coordinate (E) at (1.5,0);
+  \draw (0,0) -- (3.3,0); \filldraw (0.35,0) circle (1.2pt) node[below] {$\mathrm{F}$};
+  \node[below] at (E) {$\mathrm{E}$};
+  \draw (E) -- (4.6,2.6); \filldraw (4.35,2.4) circle (1.2pt) node[above] {$\mathrm{D}$};
+  \filldraw (3.72,1.5) circle (1.2pt) node[below right] {$\mathrm{G}$};
+  \node at (1.35,0.3) {$x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$139$}
+\Solution{%
+\textbf{출제의도 : } 두 변이 각각 평행하되 방향이 반대인 두 각의 관계를 판단할 수 있는가?\par
+\textbf{정답풀이 : } $\overrightarrow{\mathrm{BA}}$와 $\overrightarrow{\mathrm{ED}}$는 같은 방향으로 평행하지만,
+$\overrightarrow{\mathrm{BC}}$와 $\overrightarrow{\mathrm{EF}}$는 서로 반대 방향으로 평행하다.
+이때 두 각의 크기의 합은 $180^\circ$이므로
+$$\angle x=180^\circ-\angle\mathrm{ABC}=180^\circ-41^\circ=139^\circ$$\par
+\begin{flushright}정답 $139$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 26쪽 B단계 09번> (표준)}
+다음 그림에서 $l\parallel m$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.6) -- (4.6,2.6) node[right] {$l$};
+  \draw (0,0) -- (4.6,0) node[right] {$m$};
+  \coordinate (P) at (2.3,2.6);
+  \coordinate (Q) at (1.6,1.35);
+  \coordinate (R) at (2.6,0);
+  \draw (P) -- (Q) -- (R);
+  \node at (2.02,2.36) {$x$};
+  \node at (2.25,1.35) {$120^\circ$};
+  \node at (3.0,0.25) {$2x$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 꺾인 각을 보조선으로 나누고 미지수로 방정식을 세울 수 있는가?\par
+\textbf{정답풀이 : } 꺾인 점을 지나고 $l$에 평행한 보조선을 그으면
+$120^\circ$는 두 부분으로 나누어진다.
+위쪽 부분은 엇각에 의해 $\angle x$와 같고,
+아래쪽 부분은 $2x$와 평각을 이루는 각과 엇각이므로 $180^\circ-2x$이다.
+따라서
+$$x+(180-2x)=120,\qquad 180-x=120,\qquad x=60$$\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 27쪽 B단계 10번> (표준)}
+한 직선 위에 세 점 $\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$가 차례대로 있다.
+$3\overline{\mathrm{AB}}=\overline{\mathrm{BC}}$이고 $\overline{\mathrm{AB}}$,
+$\overline{\mathrm{BC}}$의 중점을 각각 $\mathrm{M}$, $\mathrm{N}$이라 할 때,
+$\overline{\mathrm{MN}}=40\,$cm이면 $\overline{\mathrm{AB}}$의 길이는 몇 cm인지 구하여라.
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출제의도 : } 중점을 이용해 선분의 길이 관계를 식으로 세울 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AB}}=a$라 하면 $\overline{\mathrm{BC}}=3a$이다.
+$\overline{\mathrm{MB}}=\dfrac{a}{2}$, $\overline{\mathrm{BN}}=\dfrac{3a}{2}$이므로
+$$\overline{\mathrm{MN}}=\frac{a}{2}+\frac{3a}{2}=2a=40$$
+따라서 $a=20$(cm).\par
+\begin{flushright}정답 $20$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 28쪽 B단계 13번> (기본)}
+직육면체에서 한 모서리와 평행하지도 만나지도 않는 모서리의 개수를 구하여라.
+\vfill
+\answerline
+\Answer{$4$}
+\Solution{%
+\textbf{출제의도 : } 꼬인 위치의 뜻을 정확히 이해하고 있는가?\par
+\textbf{정답풀이 : } 직육면체의 모서리는 $12$개이다.
+한 모서리와 만나는 모서리는 그 양 끝점에서 각각 $2$개씩 모두 $4$개,
+평행한 모서리는 $3$개이므로 평행하지도 만나지도 않는(꼬인 위치의) 모서리는
+$$12-1-4-3=4\text{(개)}$$\par
+\begin{flushright}정답 $4$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 29쪽 B단계 16번> (표준)}
+다음 그림에서 $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (L) at (0,0);
+  \coordinate (R) at (4.0,0);
+  \coordinate (T) at (2.3,2.5);
+  \draw (-0.3,0) -- (5.0,0);
+  \draw (L) -- (T) -- (R);
+  \coordinate (M) at (1.05,0);
+  \draw (M) -- (1.05,3.0);
+  \draw (1.05,0.22) -- (1.27,0.22) -- (1.27,0);
+  \node at (0.72,1.72) {$40^\circ$};
+  \node at (2.28,2.16) {$x$};
+  \node at (4.5,0.28) {$120^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$70$}
+\Solution{%
+\textbf{출제의도 : } 수직 조건과 삼각형의 외각의 성질을 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } 세로선이 밑변과 수직이고 왼쪽 변과 $40^\circ$를 이루므로,
+왼쪽 변이 밑변과 이루는 각은 $90^\circ-40^\circ=50^\circ$이다.
+오른쪽 꼭짓점의 외각 $120^\circ$는 이웃하지 않는 두 내각의 합과 같으므로
+$$120^\circ=50^\circ+\angle x,\qquad \angle x=70^\circ$$\par
+\begin{flushright}정답 $70$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 29쪽 B단계 18번> (표준)}
+다음 그림에서 $\overline{\mathrm{AB}}\parallel\overline{\mathrm{CD}}$일 때,
+$\angle x+\angle y$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.6) -- (4.2,2.6);
+  \draw (0,0) -- (4.2,0);
+  \filldraw (0.4,2.6) circle (1.2pt) node[above] {$\mathrm{A}$};
+  \filldraw (3.3,2.6) circle (1.2pt) node[above] {$\mathrm{B}$};
+  \filldraw (0.4,0) circle (1.2pt) node[below] {$\mathrm{C}$};
+  \filldraw (3.3,0) circle (1.2pt) node[below] {$\mathrm{D}$};
+  \coordinate (P) at (2.5,2.6);
+  \coordinate (Q) at (1.5,1.85);
+  \coordinate (R) at (2.5,1.25);
+  \draw (P) -- (Q) -- (R) -- (0.4,0);
+  \node at (2.05,2.38) {$23^\circ$};
+  \node at (1.9,1.83) {$x$};
+  \node at (2.05,1.28) {$52^\circ$};
+  \node at (0.85,0.25) {$y$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$75$}
+\Solution{%
+\textbf{출제의도 : } 평행선 사이의 지그재그에서 각의 합 관계를 찾을 수 있는가?\par
+\textbf{정답풀이 : } 두 꺾인 점을 지나 $\overline{\mathrm{AB}}$에 평행한 보조선을 각각 긋고,
+가운데 선분이 보조선과 이루는 각을 $t$라 하자.\\
+위쪽 꺾인 점에서 $\angle x$는 보조선에 의해 $23^\circ$와 $t$로 나누어지므로
+$$\angle x=23^\circ+t$$
+아래쪽 꺾인 점에서 $52^\circ$는 보조선에 의해 $t$와 $\angle y$로 나누어지므로
+$$52^\circ=t+\angle y$$
+두 식을 변끼리 더하면 $t$가 상쇄되어
+$$\angle x+\angle y=23^\circ+52^\circ=75^\circ$$\par
+\begin{flushright}정답 $75$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 34쪽 B단계 33번> (표준)}
+$5$시와 $6$시 사이에서 시침과 분침이 겹쳐지는 시각은 $5$시 $a$분이다.
+$a$의 값을 기약분수로 나타내어라.
+\vfill
+\answerline
+\Answer{$\frac{300}{11}$}
+\Solution{%
+\textbf{출제의도 : } 시침과 분침의 회전 속도를 이용해 방정식을 세울 수 있는가?\par
+\textbf{정답풀이 : } 분침은 $1$분에 $6^\circ$, 시침은 $1$분에 $0.5^\circ$ 움직인다.
+$5$시 정각에 시침은 $150^\circ$ 위치에 있으므로 $5$시 $m$분에 두 바늘이 이루는 각은
+$|150-5.5m|$이다. 겹쳐지려면 이 값이 $0$이어야 하므로
+$$m=\frac{150}{5.5}=\frac{300}{11}$$\par
+\begin{flushright}정답 $\frac{300}{11}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%  A단계(최고수준문제)  %%%%%%%%%%%%%%%%%%%%
+
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 35쪽 A단계 02번> (발전)}
+다음 그림에서 $a\parallel b$, $c\parallel d$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.2) -- (4.4,2.2) node[right] {$a$};
+  \draw (0,0) -- (4.4,0) node[right] {$b$};
+  \draw (1.7,2.9) -- (0.85,-0.35);
+  \draw (3.3,2.9) -- (2.45,-0.35);
+  \node[above] at (1.7,2.9) {$c$};
+  \node[above] at (3.3,2.9) {$d$};
+  \draw (0.35,2.45) -- (4.3,0.2);
+  \node at (1.62,1.72) {$x$};
+  \node at (2.55,1.62) {$70^\circ$};
+  \node at (3.15,0.72) {$30^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$80$}
+\Solution{%
+\textbf{출제의도 : } 두 쌍의 평행선과 한 횡단선의 관계를 종합할 수 있는가?\par
+\textbf{정답풀이 : } 횡단선이 $b$와 이루는 각이 $30^\circ$이고 $a\parallel b$이므로
+횡단선이 $a$와 이루는 각도 $30^\circ$이다.
+또 $c$가 $a$와 이루는 각은 $d$가 $a$와 이루는 각과 같으므로 $70^\circ$이다.
+$a$, $c$, 횡단선이 만드는 삼각형에서 나머지 한 각은
+$180^\circ-70^\circ-30^\circ=80^\circ$이고,
+$\angle x$는 이 각의 맞꼭지각이므로 $\angle x=80^\circ$.\par
+\begin{flushright}정답 $80$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 35쪽 A단계 03번> (발전)}
+한 평면 위에 세 점 $\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$가 있고,
+그 평면 밖에 세 점 $\mathrm{D}$, $\mathrm{E}$, $\mathrm{F}$가 있다.
+어느 세 점도 한 직선 위에 있지 않을 때, 세 개의 점으로 이루어지는
+서로 다른 평면의 개수를 구하여라.
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출제의도 : } 세 점이 하나의 평면을 정한다는 사실을 중복을 고려해 셀 수 있는가?\par
+\textbf{정답풀이 : } $6$개의 점 중 세 점을 뽑는 경우는 $\binom{6}{3}=20$(가지)이다.
+이 중 $\{\mathrm{A},\mathrm{B},\mathrm{C}\}$는 처음에 주어진 평면 하나를 정하고,
+나머지 $19$가지는 각각 서로 다른 평면을 정한다.
+따라서 서로 다른 평면의 개수는 $1+19=20$.\par
+\begin{flushright}정답 $20$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 36쪽 A단계 04번> (발전)}
+다음 그림에서 $l\parallel m$일 때, $\angle x+\angle y$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.6) -- (4.6,2.6) node[right] {$l$};
+  \draw (0,0) -- (4.6,0) node[right] {$m$};
+  \coordinate (P) at (2.9,2.6);
+  \coordinate (Q) at (3.4,1.7);
+  \coordinate (R) at (2.6,0);
+  \draw (2.2,2.95) -- (P) -- (Q) -- (R);
+  \node at (2.35,2.38) {$20^\circ$};
+  \node at (3.02,2.15) {$x$};
+  \node at (3.05,1.55) {$y$};
+  \node at (3.05,0.25) {$40^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$240$}
+\Solution{%
+\textbf{출제의도 : } 꺾임이 두 번인 경우의 각의 합 관계를 이끌어 낼 수 있는가?\par
+\textbf{정답풀이 : } 두 꺾인 점을 지나 $l$에 평행한 보조선을 각각 긋고,
+가운데 선분이 보조선과 이루는 각을 $p$라 하자.\\
+위쪽 꺾인 점에서 $\angle x$는 보조선에 의해 $20^\circ$와 $p$로 나누어지므로
+$$\angle x=20^\circ+p$$
+아래쪽 꺾인 점에서 $\angle y$는 보조선에 의해 $(180^\circ-p)$와 $40^\circ$로 나누어지므로
+$$\angle y=(180^\circ-p)+40^\circ$$
+두 식을 변끼리 더하면 $p$가 상쇄되어
+$$\angle x+\angle y=20^\circ+180^\circ+40^\circ=240^\circ$$
+(같은 방향으로 두 번 꺾이면 두 꺾인 각의 합은 $180^\circ$에 두 끝각을 더한 값이다.)\par
+\begin{flushright}정답 $240$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 36쪽 A단계 05번> (발전)}
+다음 그림에서 $\overline{\mathrm{OA}}\perp\overline{\mathrm{OC}}$,
+$\overline{\mathrm{OB}}\perp\overline{\mathrm{OD}}$이고 $\angle x+\angle y=40^\circ$일 때,
+$\angle z$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \coordinate (O) at (0,0);
+  \draw (-0.6,0) -- (3.2,0);
+  \filldraw (2.9,0) circle (1.2pt) node[below] {$\mathrm{D}$};
+  \draw (O) -- (-0.55,2.2); \filldraw (-0.5,2.0) circle (1.2pt) node[above] {$\mathrm{A}$};
+  \draw (O) -- (0.35,2.2);  \filldraw (0.32,2.0) circle (1.2pt) node[above] {$\mathrm{B}$};
+  \draw (O) -- (2.4,1.3);   \filldraw (2.2,1.19) circle (1.2pt) node[above] {$\mathrm{C}$};
+  \node at (-0.28,1.15) {$x$};
+  \node at (0.42,0.85) {$z$};
+  \node at (1.28,0.24) {$y$};
+  \node at (0,-0.28) {$\mathrm{O}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$70$}
+\Solution{%
+\textbf{출제의도 : } 겹치는 두 직각을 더해 관계식을 만들 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{AOC}=\angle x+\angle z=90^\circ$,
+$\angle\mathrm{BOD}=\angle z+\angle y=90^\circ$이므로 두 식을 더하면
+$$(\angle x+\angle y)+2\angle z=180^\circ$$
+$\angle x+\angle y=40^\circ$이므로 $2\angle z=140^\circ$, 따라서 $\angle z=70^\circ$.\par
+\begin{flushright}정답 $70$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 36쪽 A단계 06번> (발전)}
+정육면체에서 한 면의 대각선과 꼬인 위치에 있는 모서리의 개수를 구하여라.
+\vfill
+\answerline
+\Answer{$6$}
+\Solution{%
+\textbf{출제의도 : } 면대각선과 모서리의 위치 관계를 빠짐없이 판단할 수 있는가?\par
+\textbf{정답풀이 : } 대각선이 놓인 면의 네 변은 모두 대각선의 양 끝점에서 만난다.
+마주 보는 면의 네 변은 대각선과 같은 평면 위에 있지 않고 평행하지도 않으므로
+모두 꼬인 위치이다($4$개).
+옆으로 이어지는 네 모서리 중 대각선의 양 끝점을 지나는 $2$개는 만나고,
+나머지 $2$개는 꼬인 위치이다.
+따라서 $4+2=6$(개).\par
+\begin{flushright}정답 $6$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 37쪽 A단계 08번> (발전)}
+다음 그림에서 $l\parallel m$일 때, $\angle x$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,3.0) -- (4.4,3.0) node[right] {$l$};
+  \draw (0,0) -- (4.4,0) node[right] {$m$};
+  \coordinate (A) at (2.5,3.0);
+  \coordinate (B) at (3.1,2.3);
+  \coordinate (C) at (2.2,1.5);
+  \draw (1.7,3.9) -- (A) -- (B) -- (C) -- (3.3,-0.5);
+  \node at (2.95,3.22) {$2x+20^\circ$};
+  \node at (2.62,2.32) {$x$};
+  \node at (2.72,1.48) {$x+10^\circ$};
+  \node at (3.35,0.26) {$x-10^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$60$}
+\Solution{%
+\textbf{출제의도 : } 꺾인 각들을 방향각으로 정리해 방정식을 세울 수 있는가?\par
+\textbf{정답풀이 : } 두 꺾인 점을 지나 $l$에 평행한 보조선을 각각 긋는다.\\
+$l$ 위에서 $(2x+20)^\circ$의 이웃한 각은 $180^\circ-(2x+20)^\circ=(160-2x)^\circ$이고,
+이것은 엇각에 의해 위쪽 꺾인 각 $\angle x$의 한 부분이 된다.
+나머지 부분을 $t$라 하면
+$$t=x-(160-2x)=3x-160$$
+$t$는 가운데 선분이 보조선과 이루는 각이므로, 아래쪽 꺾인 각 $(x+10)^\circ$도
+$t$와 나머지 $u$로 나누어진다.
+$$u=(x+10)-(3x-160)=170-2x$$
+$u$는 $m$ 위의 각 $(x-10)^\circ$와 엇각이므로
+$$170-2x=x-10,\qquad 3x=180,\qquad x=60$$
+검산: $x=60$이면 $2x+20=140^\circ$, $160-2x=40^\circ$, $t=20^\circ$,
+$x+10=70^\circ=20^\circ+50^\circ$, $u=50^\circ=x-10$으로 모두 들어맞는다.\par
+\begin{flushright}정답 $60$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 38쪽 A단계 10번> (발전)}
+다음 그림에서 $l\parallel m$일 때,
+$\angle a+\angle b+\angle c+\angle d+\angle e+\angle f+\angle g$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.3) -- (4.8,2.3) node[right] {$l$};
+  \draw (0,0) -- (4.8,0) node[right] {$m$};
+  \coordinate (T) at (2.45,3.1);
+  \draw (0.75,0) -- (T) -- (3.85,0);
+  \draw (T) -- (3.0,3.7);
+  \node at (2.05,2.9) {$130^\circ$};
+  \node at (2.42,2.62) {$a$};
+  \node at (2.05,2.52) {$b$};
+  \node at (1.72,2.1) {$60^\circ$};
+  \node at (2.72,2.1) {$c$};
+  \node at (3.12,2.12) {$70^\circ$};
+  \node at (0.55,0.28) {$g$};
+  \node at (1.02,0.26) {$f$};
+  \node at (3.6,0.26) {$e$};
+  \node at (4.05,0.28) {$d$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$640$}
+\Solution{%
+\textbf{출제의도 : } 평행선의 동위각·엇각과 평각을 결합해 여러 각을 한꺼번에 구할 수 있는가?\par
+\textbf{정답풀이 : } 두 직선이 $l$과 이루는 각이 각각 $60^\circ$, $70^\circ$이므로
+$l$, 두 직선이 만드는 삼각형에서 꼭짓점의 각은
+$\angle a=180^\circ-60^\circ-70^\circ=50^\circ$이고, $130^\circ$는 그 이웃한 각이다.\\
+$l$ 위에서 $b=180^\circ-60^\circ=120^\circ$, $c=180^\circ-70^\circ=110^\circ$이다.\\
+$l\parallel m$이므로 $m$ 위에서
+$f=60^\circ$, $g=180^\circ-60^\circ=120^\circ$,
+$e=70^\circ$, $d=180^\circ-70^\circ=110^\circ$이다.\\
+따라서
+$$50+120+110+110+70+60+120=640$$\par
+\begin{flushright}정답 $640$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 39쪽 A단계 13번> (발전)}
+다음 그림에서 $l\parallel m$이고 $\overline{\mathrm{CD}}$는 $\angle\mathrm{ACB}$의
+이등분선일 때, $\angle\mathrm{BAC}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.4) -- (4.8,2.4) node[right] {$l$};
+  \draw (0,0) -- (4.8,0) node[right] {$m$};
+  \filldraw (0.5,2.4) circle (1.2pt) node[above] {$\mathrm{D}$};
+  \filldraw (2.5,2.4) circle (1.2pt) node[above] {$\mathrm{A}$};
+  \filldraw (1.4,0) circle (1.2pt) node[below] {$\mathrm{B}$};
+  \filldraw (4.2,0) circle (1.2pt) node[below] {$\mathrm{C}$};
+  \draw (0.5,2.4) -- (4.2,0);
+  \draw (2.5,2.4) -- (1.4,0);
+  \draw (2.5,2.4) -- (4.2,0);
+  \node at (0.95,2.18) {$24^\circ$};
+  \node at (2.28,2.18) {$52^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$80$}
+\Solution{%
+\textbf{출제의도 : } 엇각과 각의 이등분선, 삼각형의 내각의 합을 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } $l\parallel m$이므로 엇각에 의해
+$\angle\mathrm{DCB}=\angle\mathrm{ADC}=24^\circ$이다.
+$\overline{\mathrm{CD}}$가 $\angle\mathrm{ACB}$의 이등분선이므로
+$\angle\mathrm{ACB}=2\times24^\circ=48^\circ$이다.
+또 엇각에 의해 $\angle\mathrm{ABC}=52^\circ$이므로 삼각형 $\mathrm{ABC}$에서
+$$\angle\mathrm{BAC}=180^\circ-52^\circ-48^\circ=80^\circ$$\par
+\begin{flushright}정답 $80$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 39쪽 A단계 15번> (발전)}
+다음 그림에서 $l\parallel m$이고 $\overline{\mathrm{BE}}$, $\overline{\mathrm{DE}}$는 각각
+$\angle\mathrm{ABF}$, $\angle\mathrm{CDF}$의 이등분선이다.
+$\angle\mathrm{BED}=80^\circ$이고 $\angle\mathrm{CDE}=45^\circ$일 때,
+$\angle\mathrm{BFD}+\angle\mathrm{ABE}$의 크기를 구하여라.
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw (0,2.6) -- (4.4,2.6) node[right] {$l$};
+  \draw (0,0) -- (4.4,0) node[right] {$m$};
+  \filldraw (0.4,2.6) circle (1.2pt) node[above] {$\mathrm{A}$};
+  \filldraw (2.9,2.6) circle (1.2pt) node[above] {$\mathrm{B}$};
+  \filldraw (0.4,0) circle (1.2pt) node[below] {$\mathrm{C}$};
+  \filldraw (2.9,0) circle (1.2pt) node[below] {$\mathrm{D}$};
+  \coordinate (E) at (1.0,1.3);
+  \coordinate (F) at (2.9,1.55);
+  \draw (E) -- (2.9,2.6); \draw (E) -- (2.9,0);
+  \draw (2.9,2.6) -- (F) -- (2.9,0);
+  \node[left] at (E) {$\mathrm{E}$};
+  \node[right] at (F) {$\mathrm{F}$};
+  \node at (1.35,1.3) {$80^\circ$};
+  \node at (2.5,0.3) {$45^\circ$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$195$}
+\Solution{%
+\textbf{출제의도 : } 이등분선과 평행선의 꺾인 각 성질을 결합할 수 있는가?\par
+\textbf{정답풀이 : } $\angle\mathrm{ABE}=\alpha$라 하자.
+점 $\mathrm{E}$는 두 평행선 사이에 있으므로 꺾인 각의 성질에 의해
+$$\angle\mathrm{BED}=\angle\mathrm{ABE}+\angle\mathrm{CDE}=\alpha+45^\circ=80^\circ$$
+이므로 $\alpha=35^\circ$이다.
+$\overline{\mathrm{BE}}$가 $\angle\mathrm{ABF}$의 이등분선이므로 $\angle\mathrm{ABF}=70^\circ$,
+$\overline{\mathrm{DE}}$가 $\angle\mathrm{CDF}$의 이등분선이므로 $\angle\mathrm{CDF}=90^\circ$이다.
+점 $\mathrm{F}$에 대해서도 같은 성질을 쓰면
+$$\angle\mathrm{BFD}=\angle\mathrm{ABF}+\angle\mathrm{CDF}=70^\circ+90^\circ=160^\circ$$
+따라서 $\angle\mathrm{BFD}+\angle\mathrm{ABE}=160^\circ+35^\circ=195^\circ$.\par
+\begin{flushright}정답 $195$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 44쪽 A단계 28번> (발전)}
+$7$시와 $8$시 사이의 시침과 분침이 이루는 각 중 작은 각의 크기가 $126^\circ$였다.
+이때의 시각은 $7$시 $a$분이다. $a$의 값을 기약분수로 나타내어라.
+\vfill
+\answerline
+\Answer{$\frac{168}{11}$}
+\Solution{%
+\textbf{출제의도 : } 시각을 미지수로 두고 각의 크기에 대한 방정식을 풀 수 있는가?\par
+\textbf{정답풀이 : } $7$시 정각에 시침은 $210^\circ$ 위치에 있으므로
+$7$시 $m$분에 두 바늘이 이루는 각은 $|210-5.5m|$이다.\\
+$210-5.5m=126$에서 $m=\dfrac{84}{5.5}=\dfrac{168}{11}$,
+$210-5.5m=-126$에서 $m=\dfrac{336}{5.5}=\dfrac{672}{11}>60$이므로 알맞지 않다.
+따라서 $a=\dfrac{168}{11}$.\par
+\begin{flushright}정답 $\frac{168}{11}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{problem}{<에이급수학 중등 1-하 \textperiodcentered\ 45쪽 A단계 33번> (발전)}
+혜나는 지원이와 영화를 보러 가기로 했는데 영화 상영시간은 $2$시간이고,
+집에서 영화관까지는 왕복 $1$시간 이상이 걸리지 않는다.
+학교에서 돌아와 시계를 보니 정각 $3$시였고 옷을 갈아입고 집을 나설 때는
+시침과 분침이 이루는 각도가 $76^\circ$였다.
+영화를 보고 바로 집에 돌아와서 시계를 보니 시침과 분침이 이루는 각도가 $158^\circ$였을 때,
+혜나가 집에 도착한 시각은 $5$시 $a$분이다. $a$의 값을 구하여라.
+(단, 혜나가 집에서 옷을 갈아입는 시간은 $30$분 이상 걸리지 않았다.)
+\vfill
+\answerline
+\Answer{$56$}
+\Solution{%
+\textbf{출제의도 : } 시계각 조건과 시간 범위 조건을 함께 따져 시각을 확정할 수 있는가?\par
+\textbf{정답풀이 : } 집을 나선 시각을 $3$시 $m$분이라 하면 $|90-5.5m|=76$이다.\\
+$90-5.5m=76$에서 $m=\dfrac{14}{5.5}=\dfrac{28}{11}$ (약 $2.5$분, 조건에 맞다)\\
+$90-5.5m=-76$에서 $m=\dfrac{332}{11}$ (약 $30.2$분, $30$분을 넘으므로 알맞지 않다)\\
+따라서 집을 나선 시각은 $3$시 $\dfrac{28}{11}$분이다.\\
+영화 $2$시간에 왕복 $1$시간 이내이므로 귀가 시각은 집을 나선 뒤 $2$시간 이상
+$3$시간 이하, 즉 $5$시 $\dfrac{28}{11}$분부터 $6$시 $\dfrac{28}{11}$분 사이이다.\\
+$5$시 $m$분에 $|150-5.5m|=158$이면 $150-5.5m=-158$에서 $m=\dfrac{308}{5.5}=56$이다.
+($6$시대의 해 $6$시 $4$분은 위 범위를 벗어난다.)\\
+따라서 집에 도착한 시각은 $5$시 $56$분이다.\par
+\begin{flushright}정답 $56$\end{flushright}
+}
+\end{problem}

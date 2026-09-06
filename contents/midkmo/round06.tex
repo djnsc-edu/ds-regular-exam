@@ -1,0 +1,798 @@
+﻿% ======================================================================
+%  contents/midkmo/round06.tex — 영재반 정기고사 제6회
+%  문제 출처: 2026년 제40회 한국수학올림피아드(KMO) 중등부 1차시험 유형 가 전 20문항
+%             (2026년 5월 16일 시행, 원본 파일: kmo_2026_중등A.pdf)
+%  20문항 · 120분 · 100점 만점, 원본 시험지의 문항 순서를 그대로 따랐다
+%  배점: 1~5번 4점 / 6~15번 5점 / 16~20번 6점 (원본 배점과 다르며 본 교재 규격을 따름)
+%  분야 구성: 대수 5 · 기하 5 · 정수 5 · 조합 5
+% ======================================================================
+
+\providecommand{\kmosqbox}{\framebox[3.0mm]{\rule{0pt}{3.0mm}}}
+
+% 1번 [4점] — 대수 (2026년 제40회 KMO 중등부 1차 유형 가 1번)
+\begin{problem}{}
+방정식 \(x^2-3x+1=0\)의 서로 다른 두 근을 \(a\), \(b\)라 할 때,
+\(\dfrac{a^4-b^4}{a-b}\)의 값을 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$21$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 1번 (대수)\par
+\textbf{정답풀이 : } 근과 계수의 관계에서 \(a+b=3\), \(ab=1\)이다.\\
+\(a^4-b^4=(a^2-b^2)(a^2+b^2)=(a-b)(a+b)(a^2+b^2)\)이고 \(a\ne b\)이므로\\
+\(\dfrac{a^4-b^4}{a-b}=(a+b)(a^2+b^2)=(a+b)\bigl\{(a+b)^2-2ab\bigr\}\)\\
+\(=3\times(9-2)=3\times7=21\)
+\begin{flushright}
+  정답 $21$
+\end{flushright}
+}
+\end{problem}
+
+% 2번 [4점] — 기하 (2026년 제40회 KMO 중등부 1차 유형 가 2번)
+\begin{problem}{}
+변 \(\mathrm{AB}\), \(\mathrm{BC}\), \(\mathrm{CD}\), \(\mathrm{DA}\)의 길이가 각각
+\(10\), \(20\), \(10\), \(8\)이고 두 변 \(\mathrm{AD}\)와 \(\mathrm{BC}\)가 평행한
+사각형 \(\mathrm{ABCD}\)가 있다. 변 \(\mathrm{AB}\), \(\mathrm{BC}\), \(\mathrm{CD}\), \(\mathrm{DA}\)의
+중점을 각각 \(\mathrm{P}\), \(\mathrm{Q}\), \(\mathrm{R}\), \(\mathrm{S}\)라 할 때,
+\(\overline{\mathrm{PR}}+\overline{\mathrm{QS}}\)의 값을 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$22$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 2번 (기하)\par
+\textbf{정답풀이 : } \(\overline{\mathrm{AD}}\parallel\overline{\mathrm{BC}}\)이고
+나머지 두 변의 길이가 \(\overline{\mathrm{AB}}=\overline{\mathrm{CD}}=10\)으로 같으므로
+\(\mathrm{ABCD}\)는 등변사다리꼴이다.\\
+\(\mathrm{B}(0,0)\), \(\mathrm{C}(20,0)\), \(\mathrm{A}(p,h)\), \(\mathrm{D}(p+8,h)\)로 놓으면\\
+\(p^2+h^2=100\), \((p+8-20)^2+h^2=100\)에서 \(p^2=(p-12)^2\)이므로 \(p=6\), \(h=8\)이다.\\
+따라서 \(\mathrm{A}(6,8)\), \(\mathrm{D}(14,8)\)이고\\
+\(\mathrm{P}(3,4)\), \(\mathrm{Q}(10,0)\), \(\mathrm{R}(17,4)\), \(\mathrm{S}(10,8)\)\\
+이다. \(\overline{\mathrm{PR}}\)는 사다리꼴의 중점연결선이므로\\
+\(\overline{\mathrm{PR}}=17-3=14=\dfrac{8+20}{2}\)\\
+이고, \(\overline{\mathrm{QS}}\)는 등변사다리꼴의 대칭축, 즉 높이이므로\\
+\(\overline{\mathrm{QS}}=8\)\\
+이다. 따라서 \(\overline{\mathrm{PR}}+\overline{\mathrm{QS}}=14+8=22\)
+\begin{flushright}
+  정답 $22$
+\end{flushright}
+}
+\end{problem}
+
+% 3번 [4점] — 정수 (2026년 제40회 KMO 중등부 1차 유형 가 3번)
+\begin{problem}{}
+양의 정수 \(a\)에 대하여 \(2^{24}\times3^{12}\)이 \(a^{10}\)의 약수일 때,
+가능한 \(a\) 중 가장 작은 값을 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$72$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 3번 (정수)\par
+\textbf{정답풀이 : } \(a\)의 소인수분해에서 \(2\)의 지수를 \(x\), \(3\)의 지수를 \(y\)라 하면
+\(a^{10}\)에서 \(2\)의 지수는 \(10x\), \(3\)의 지수는 \(10y\)이다.\\
+\(2^{24}\times3^{12}\)이 \(a^{10}\)의 약수이려면\\
+\(10x\ge24\ \Longrightarrow\ x\ge3,\qquad 10y\ge12\ \Longrightarrow\ y\ge2\)\\
+이어야 한다. \(2\), \(3\) 이외의 소인수는 \(a\)를 크게 만들 뿐이므로 없는 것이 최선이다.\\
+따라서 가장 작은 \(a\)는 \(2^3\times3^2=8\times9=72\)이다.\\
+(확인: \(72^{10}=2^{30}\times3^{20}\)은 \(2^{24}\times3^{12}\)을 약수로 갖는다.)
+\begin{flushright}
+  정답 $72$
+\end{flushright}
+}
+\end{problem}
+
+% 4번 [4점] — 정수 (2026년 제40회 KMO 중등부 1차 유형 가 4번)
+\begin{problem}{}
+한 자리 양의 정수 \(A\), \(B\), \(C\)가 다음 계산식을 만족할 때,
+\(A+B+C\)의 값을 구하여라.
+
+\par\centering
+\begin{tikzpicture}[x=9mm, y=9mm,
+    dbox/.style={draw, minimum size=6.5mm, inner sep=1pt}]
+  \node[dbox] at (2,2) {$A$};  \node[dbox] at (3,2) {$B$};
+  \node at (0.3,1) {$+$};
+  \node[dbox] at (1,1) {$B$};  \node[dbox] at (2,1) {$C$};  \node[dbox] at (3,1) {$A$};
+  \draw (0.45,0.55) -- (3.45,0.55);
+  \node[dbox] at (1,0.05) {$5$}; \node[dbox] at (2,0.05) {$0$}; \node[dbox] at (3,0.05) {$0$};
+\end{tikzpicture}
+\par
+
+\medskip
+(예를 들어, \fbox{$3$}\,\fbox{$1$}\,\fbox{$2$}는 \(312\)를 의미한다.)
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$13$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 4번 (정수)\par
+\textbf{정답풀이 : } 주어진 식은 두 자리 수 \(\overline{AB}\)와 세 자리 수 \(\overline{BCA}\)의 합이
+\(500\)이라는 뜻이므로\\
+\((10A+B)+(100B+10C+A)=500,\qquad 11A+101B+10C=500\)\\
+이다. 양변을 \(10\)으로 나눈 나머지를 보면 \(11A+101B\equiv A+B\equiv0\pmod{10}\)이고
+\(1\le A,B\le9\)에서 \(2\le A+B\le18\)이므로\\
+\(A+B=10\)\\
+이다. \(A=10-B\)를 대입하면\\
+\(11(10-B)+101B+10C=500\ \Longrightarrow\ 110+90B+10C=500\ \Longrightarrow\ 9B+C=39\)\\
+\(1\le C\le9\)이므로 \(30\le9B\le38\), 즉 \(B=4\)이고 \(C=39-36=3\), \(A=10-4=6\)이다.\\
+(확인: \(64+436=500\))\\
+따라서 \(A+B+C=6+4+3=13\)
+\begin{flushright}
+  정답 $13$
+\end{flushright}
+}
+\end{problem}
+
+% 5번 [4점] — 대수 (2026년 제40회 KMO 중등부 1차 유형 가 5번)
+\begin{problem}{}
+조건 \(a+b=60\)을 만족하는 양의 실수 \(a\), \(b\)에 대하여,
+다음 식의 최솟값을 구하여라.
+\[
+|a-b|+|a-2b|+|a-3b|
+\]
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$40$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 5번 (대수)\par
+\textbf{정답풀이 : } \(b=60-a\ (0<a<60)\)를 대입하면\\
+\(|a-b|=|2a-60|=2|a-30|\)\\
+\(|a-2b|=|3a-120|=3|a-40|\)\\
+\(|a-3b|=|4a-180|=4|a-45|\)\\
+이므로 구하는 식은\\
+\(f(a)=2|a-30|+3|a-40|+4|a-45|\)\\
+이다. \(f\)는 구간별 일차식이고 기울기는\\
+\(0<a<30\)에서 \(-2-3-4=-9\), \(\quad 30<a<40\)에서 \(2-3-4=-5\),\\
+\(40<a<45\)에서 \(2+3-4=1\), \(\quad 45<a<60\)에서 \(2+3+4=9\)\\
+이다. 기울기가 음수에서 양수로 바뀌는 \(a=40\)에서 최솟값을 가지므로\\
+\(f(40)=2\times10+3\times0+4\times5=20+0+20=40\)
+\begin{flushright}
+  정답 $40$
+\end{flushright}
+}
+\end{problem}
+
+% 6번 [5점] — 정수 (2026년 제40회 KMO 중등부 1차 유형 가 6번)
+\begin{problem}{}
+다음 두 조건을 모두 만족하는 양의 정수 \(a\), \(b\)의 순서쌍 \((a,b)\)의 개수를 구하여라.
+\begin{conditionbox}
+(i)\ \(1\le a\le10\), \(1\le b\le10\)\par
+(ii)\ \(5a+b+2ab\)는 \(50\)의 배수이다.
+\end{conditionbox}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$3$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 6번 (정수)\par
+\textbf{정답풀이 : } 양변을 두 배 하여 인수분해한다.\\
+\(2(5a+b+2ab)=4ab+10a+2b=(2a+1)(2b+5)-5\)\\
+이므로 「\(5a+b+2ab\)가 \(50\)의 배수」는 「\((2a+1)(2b+5)-5\)가 \(100\)의 배수」와 같다. 즉\\
+\((2a+1)(2b+5)\equiv5\pmod{100}\)\\
+\(1\le a,b\le10\)에서 \(3\le2a+1\le21\), \(7\le2b+5\le25\)이므로 곱은 \(21\) 이상 \(525\) 이하이고,
+\(100\)으로 나눈 나머지가 \(5\)이므로 곱은 \(105\), \(205\), \(305\), \(405\), \(505\) 중 하나이다.\\
+이 값들은 모두 \(5\)의 배수이므로 \(2a+1\) 또는 \(2b+5\)가 \(5\)의 배수여야 한다.\\
+\(\bullet\) \(2a+1=5\ (a=2)\): 곱 \(5(2b+5)\)는 \(35\) 이상 \(125\) 이하이고, 이 중 위 목록에 있는 것은
+\(105\)뿐이다. \(2b+5=21\)에서 \(b=8\).\\
+\(\bullet\) \(2a+1=15\ (a=7)\): 곱 \(15(2b+5)\)는 \(15\)의 배수이고, 목록에서 \(15\)의 배수는 \(105\)뿐이다.
+\(2b+5=7\)에서 \(b=1\).\\
+\(\bullet\) \(2b+5=15\ (b=5)\): 곱 \(15(2a+1)\)에서 마찬가지로 \(2a+1=7\), 즉 \(a=3\).\\
+\(\bullet\) \(2b+5=25\ (b=10)\): 곱이 \(25\)의 배수이므로 \(100\)으로 나눈 나머지가
+\(0\), \(25\), \(50\), \(75\) 중 하나여서 \(5\)가 될 수 없다.\\
+따라서 \((a,b)=(2,8)\), \((7,1)\), \((3,5)\)의 \(3\)개이다.
+\begin{flushright}
+  정답 $3$
+\end{flushright}
+}
+\end{problem}
+
+% 7번 [5점] — 조합 (2026년 제40회 KMO 중등부 1차 유형 가 7번)
+\begin{problem}{}
+다음 도형의 여섯 개의 네모칸 \(\mathrm{A}\), \(\mathrm{B}\), \(\mathrm{C}\), \(\mathrm{D}\),
+\(\mathrm{E}\), \(\mathrm{F}\) 중 \(2\)개는 빨강, \(2\)개는 파랑, \(2\)개는 노랑으로 색칠하려고 한다.
+같은 색의 네모칸은 서로 변을 공유하도록 색칠하는 경우의 수를 구하여라.
+
+\par\centering
+\begin{tikzpicture}[line width=0.6pt]
+  \draw[step=0.8cm] (0,0) grid (2.4,1.6);
+  \node at (0.4,1.2) {$\mathrm{A}$};  \node at (1.2,1.2) {$\mathrm{B}$};  \node at (2.0,1.2) {$\mathrm{C}$};
+  \node at (0.4,0.4) {$\mathrm{D}$};  \node at (1.2,0.4) {$\mathrm{E}$};  \node at (2.0,0.4) {$\mathrm{F}$};
+\end{tikzpicture}
+\par
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$18$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 7번 (조합)\par
+\textbf{정답풀이 : } 같은 색으로 칠해지는 두 칸은 변을 공유해야 하므로, 색칠은
+\(2\times3\) 격자를 인접한 두 칸씩 세 쌍(도미노 \(3\)개)으로 완전히 나눈 뒤
+각 쌍에 세 색을 배정하는 것과 같다.\\
+\(2\times3\) 격자를 도미노 \(3\)개로 덮는 방법은\\
+\(\bullet\) 세로 도미노 \(3\)개: \(\mathrm{AD}\), \(\mathrm{BE}\), \(\mathrm{CF}\)\\
+\(\bullet\) 세로 \(\mathrm{AD}\)와 가로 \(\mathrm{BC}\), \(\mathrm{EF}\)\\
+\(\bullet\) 세로 \(\mathrm{CF}\)와 가로 \(\mathrm{AB}\), \(\mathrm{DE}\)\\
+의 \(3\)가지이다.\\
+각 방법마다 세 도미노에 빨강, 파랑, 노랑을 배정하는 방법이 \(3!=6\)가지이므로\\
+\(3\times6=18\)
+\begin{flushright}
+  정답 $18$
+\end{flushright}
+}
+\end{problem}
+
+% 8번 [5점] — 기하 (2026년 제40회 KMO 중등부 1차 유형 가 8번)
+\begin{problem}{}
+직사각형 \(\mathrm{ABCD}\)의 변 \(\mathrm{AB}\), \(\mathrm{BC}\)의 중점을 각각
+\(\mathrm{E}\), \(\mathrm{F}\)라 하고, 선분 \(\mathrm{BE}\), \(\mathrm{BF}\)의 중점을 각각
+\(\mathrm{G}\), \(\mathrm{H}\)라 하자. 선분 \(\mathrm{AH}\)와 \(\mathrm{EF}\)의 교점을 \(\mathrm{I}\),
+선분 \(\mathrm{CG}\)와 \(\mathrm{EF}\)의 교점을 \(\mathrm{J}\)라 하자.
+\(\overline{\mathrm{AB}}=16\), \(\overline{\mathrm{BC}}=15\)일 때,
+오각형 \(\mathrm{AIJCD}\)의 넓이를 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$190$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 8번 (기하)\par
+\textbf{정답풀이 : } \(\mathrm{B}(0,0)\), \(\mathrm{A}(0,16)\), \(\mathrm{C}(15,0)\),
+\(\mathrm{D}(15,16)\)으로 좌표를 잡으면\\
+\(\mathrm{E}(0,8)\), \(\mathrm{F}\left(\dfrac{15}{2},0\right)\),
+\(\mathrm{G}(0,4)\), \(\mathrm{H}\left(\dfrac{15}{4},0\right)\)\\
+이다. 세 직선의 방정식은\\
+직선 \(\mathrm{EF}\): \(\dfrac{x}{15/2}+\dfrac{y}{8}=1\), 즉 \(16x+15y=120\)\\
+직선 \(\mathrm{AH}\): \(\dfrac{x}{15/4}+\dfrac{y}{16}=1\), 즉 \(64x+15y=240\)\\
+직선 \(\mathrm{CG}\): \(\dfrac{x}{15}+\dfrac{y}{4}=1\), 즉 \(4x+15y=60\)\\
+이다. \(\mathrm{EF}\)와 \(\mathrm{AH}\)에서 \(48x=120\), \(x=\dfrac52\), \(y=\dfrac{16}{3}\)이므로
+\(\mathrm{I}\left(\dfrac52,\dfrac{16}{3}\right)\)이고,
+\(\mathrm{EF}\)와 \(\mathrm{CG}\)에서 \(12x=60\), \(x=5\), \(y=\dfrac83\)이므로
+\(\mathrm{J}\left(5,\dfrac83\right)\)이다.\\
+오각형 \(\mathrm{A}(0,16)\), \(\mathrm{I}\left(\frac52,\frac{16}{3}\right)\),
+\(\mathrm{J}\left(5,\frac83\right)\), \(\mathrm{C}(15,0)\), \(\mathrm{D}(15,16)\)에
+신발끈 공식을 쓰면\\
+\(\left(0\cdot\frac{16}{3}-\frac52\cdot16\right)+\left(\frac52\cdot\frac83-5\cdot\frac{16}{3}\right)
++\left(5\cdot0-15\cdot\frac83\right)+(15\cdot16-15\cdot0)+(15\cdot16-0\cdot16)\)\\
+\(=-40-20-40+240+240=380\)\\
+이므로 넓이는 \(\dfrac{380}{2}=190\)이다.
+\begin{flushright}
+  정답 $190$
+\end{flushright}
+}
+\end{problem}
+
+% 9번 [5점] — 조합 (2026년 제40회 KMO 중등부 1차 유형 가 9번)
+\begin{problem}{}
+칠판에 다음과 같이 \(0\)부터 \(10\)까지의 정수가 적혀있다.
+
+\par\centering
+$0$\ \kmosqbox\ $1$\ \kmosqbox\ $2$\ \kmosqbox\ $3$\ \kmosqbox\ $4$\ \kmosqbox\ $5$\ \kmosqbox\ $6$\ \kmosqbox\ $7$\ \kmosqbox\ $8$\ \kmosqbox\ $9$\ \kmosqbox\ $10$
+\par
+
+\medskip
+\(10\)개의 각 네모 상자에 \(+\)와 \(-\) 중 하나를 골라서 적고 그 값을 계산한다.
+이 값이 \(3\)의 배수가 되도록 \(+\)와 \(-\)를 적는 방법의 수를 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$336$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 9번 (조합)\par
+\textbf{정답풀이 : } 계산 결과는 \(\pm1\pm2\pm\cdots\pm10\) 꼴이고, \(3\)으로 나눈 나머지만 보면 된다.\\
+\(3\), \(6\), \(9\)는 부호에 관계없이 \(3\)의 배수이므로 이 세 수의 부호는 자유롭게 정할 수 있어
+\(2^3=8\)가지이다.\\
+나머지 \(7\)개의 수 \(1\), \(2\), \(4\), \(5\), \(7\), \(8\), \(10\) 중\\
+\(3\)으로 나눈 나머지가 \(1\)인 것: \(1\), \(4\), \(7\), \(10\) (\(4\)개)\\
+\(3\)으로 나눈 나머지가 \(2\)인 것: \(2\), \(5\), \(8\) (\(3\)개)\\
+이다. \(2\equiv-1\pmod3\)이므로 이 \(7\)개는 각각 부호 선택에 따라 \(+1\) 또는 \(-1\)을
+\(\pmod3\)으로 기여하며, 두 경우가 부호 선택과 일대일로 대응된다.\\
+따라서 \(s_1,\dots,s_7\in\{1,-1\}\)에 대하여 \(s_1+\cdots+s_7\equiv0\pmod3\)인 경우를 세면 된다.
+\(-1\)의 개수를 \(k\)라 하면 합은 \(7-2k\)이고\\
+\(7-2k\equiv0\pmod3\ \Longleftrightarrow\ 2k\equiv1\pmod3\ \Longleftrightarrow\ k\equiv2\pmod3\)\\
+\(0\le k\le7\)에서 \(k=2\) 또는 \(k=5\)이므로 경우의 수는\\
+\(\dbinom72+\dbinom75=21+21=42\)\\
+이다. 따라서 구하는 방법의 수는 \(8\times42=336\)이다.
+\begin{flushright}
+  정답 $336$
+\end{flushright}
+}
+\end{problem}
+
+% 10번 [5점] — 정수 (2026년 제40회 KMO 중등부 1차 유형 가 10번)
+\begin{problem}{}
+양의 정수 \(n\)에 대하여 \(n^2+40n+20\)이 완전제곱수가 되는 \(n\)의 최댓값을 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$76$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 10번 (정수)\par
+\textbf{정답풀이 : } \(n^2+40n+20=k^2\ (k\ge0)\)이라 하면\\
+\((n+20)^2-380=k^2,\qquad (n+20-k)(n+20+k)=380\)\\
+이다. 두 인수의 합 \(2(n+20)\)이 짝수이므로 두 인수는 홀짝이 같고, 곱이 짝수이므로 둘 다 짝수이다.
+\(n+20-k=2s\), \(n+20+k=2t\ (s\le t)\)로 놓으면\\
+\(4st=380,\qquad st=95=5\times19\)\\
+이고 \(n+20=s+t\)이다.\\
+\((s,t)=(1,95)\)이면 \(n+20=96\), 즉 \(n=76\)\\
+\((s,t)=(5,19)\)이면 \(n+20=24\), 즉 \(n=4\)\\
+따라서 최댓값은 \(n=76\)이다.
+(확인: \(76^2+40\times76+20=5776+3040+20=8836=94^2\))
+\begin{flushright}
+  정답 $76$
+\end{flushright}
+}
+\end{problem}
+
+% 11번 [5점] — 대수 (2026년 제40회 KMO 중등부 1차 유형 가 11번)
+\begin{problem}{}
+양의 정수 \(k\)에 대하여, 다음 두 조건을 모두 만족하는 유리수
+\(a_1\), \(a_2\), \(\dots\), \(a_{11}\)이 있다.
+\begin{conditionbox}
+(i)\ \(a_1=k\)이고, \(a_2=2\)이다.\par
+(ii)\ 모든 정수 \(n\ (3\le n\le11)\)에 대하여,
+\(a_n=\dfrac{a_{n-1}^{\,2}}{a_{n-2}+a_{n-1}}\)
+\end{conditionbox}
+\(a_{11}=\dfrac{q}{p}\) (\(p\), \(q\)는 서로소인 양의 정수) 일 때, \(q<1000\)을 만족하는
+양의 정수 \(k\ (1\le k\le999)\)의 개수를 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$499$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 11번 (대수)\par
+\textbf{정답풀이 : } 모든 항이 양수이므로 \(t_n=\dfrac{a_{n-1}}{a_n}\)으로 놓을 수 있다. 점화식에서\\
+\(t_n=\dfrac{a_{n-2}+a_{n-1}}{a_{n-1}}=1+\dfrac{a_{n-2}}{a_{n-1}}=1+t_{n-1}\)\\
+이고 \(t_2=\dfrac{a_1}{a_2}=\dfrac{k}{2}\)이므로\\
+\(t_n=\dfrac{k}{2}+(n-2)\qquad(2\le n\le11)\)\\
+이다. \(a_n=\dfrac{a_{n-1}}{t_n}\)을 반복하면\\
+\(a_{11}=\dfrac{a_2}{t_3t_4\cdots t_{11}}
+=\dfrac{2}{\displaystyle\prod_{j=1}^{9}\left(\dfrac{k}{2}+j\right)}
+=\dfrac{2\cdot2^9}{(k+2)(k+4)\cdots(k+18)}
+=\dfrac{2^{10}}{(k+2)(k+4)\cdots(k+18)}\)\\
+이다. 분모를 \(P=(k+2)(k+4)\cdots(k+18)\)이라 하면 기약분수로 고쳤을 때의 분자는
+\(q=\dfrac{2^{10}}{\gcd(2^{10},P)}\)이다.\\
+\(\bullet\) \(k\)가 홀수이면 \(k+2j\)가 모두 홀수여서 \(P\)가 홀수이므로 \(q=2^{10}=1024\ge1000\)이다.\\
+\(\bullet\) \(k\)가 짝수이면 \(k+2j\)가 모두 짝수여서 \(2^9\)이 \(P\)의 약수이므로
+\(q\le\dfrac{2^{10}}{2^9}=2<1000\)이다.\\
+따라서 조건을 만족하는 것은 \(k\)가 짝수인 경우뿐이고, \(1\le k\le999\)에서 짝수는
+\(2\), \(4\), \(\dots\), \(998\)의 \(499\)개이다.
+\begin{flushright}
+  정답 $499$
+\end{flushright}
+}
+\end{problem}
+
+% 12번 [5점] — 기하 (2026년 제40회 KMO 중등부 1차 유형 가 12번)
+\begin{problem}{}
+삼각형 \(\mathrm{ABC}\)의 내심을 \(\mathrm{I}\), 내접원이 변 \(\mathrm{BC}\), \(\mathrm{CA}\),
+\(\mathrm{AB}\)와 접하는 점을 각각 \(\mathrm{D}\), \(\mathrm{E}\), \(\mathrm{F}\)라 하자.
+\(\overline{\mathrm{AC}}=15\)이고 삼각형 \(\mathrm{AFI}\)의 넓이가 \(12\),
+삼각형 \(\mathrm{IDC}\)의 넓이가 \(28\)일 때,
+\(6\left(\overline{\mathrm{BC}}-\overline{\mathrm{AB}}\right)\)의 값을 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$36$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 12번 (기하)\par
+\textbf{정답풀이 : } 내접원의 반지름을 \(r\), 접선의 길이를\\
+\(\overline{\mathrm{AF}}=\overline{\mathrm{AE}}=x,\quad
+  \overline{\mathrm{BF}}=\overline{\mathrm{BD}}=y,\quad
+  \overline{\mathrm{CD}}=\overline{\mathrm{CE}}=z\)\\
+라 하자. \(\mathrm{IF}\perp\mathrm{AB}\), \(\mathrm{ID}\perp\mathrm{BC}\)이고
+\(\overline{\mathrm{IF}}=\overline{\mathrm{ID}}=r\)이므로\\
+\(\triangle\mathrm{AFI}=\dfrac12xr=12\ \Longrightarrow\ xr=24\)\\
+\(\triangle\mathrm{IDC}=\dfrac12zr=28\ \Longrightarrow\ zr=56\)\\
+이다. 한편 \(\overline{\mathrm{AC}}=x+z=15\)이므로\\
+\(15r=(x+z)r=24+56=80,\qquad r=\dfrac{16}{3}\)\\
+이고\\
+\(x=\dfrac{24}{r}=\dfrac{9}{2},\qquad z=\dfrac{56}{r}=\dfrac{21}{2}\)\\
+이다. 따라서\\
+\(\overline{\mathrm{BC}}-\overline{\mathrm{AB}}=(y+z)-(x+y)=z-x=\dfrac{21}{2}-\dfrac92=6\)\\
+이므로 \(6\left(\overline{\mathrm{BC}}-\overline{\mathrm{AB}}\right)=36\)이다.
+\begin{flushright}
+  정답 $36$
+\end{flushright}
+}
+\end{problem}
+
+% 13번 [5점] — 대수 (2026년 제40회 KMO 중등부 1차 유형 가 13번)
+\begin{problem}{}
+두 조건 \(a+b+c+d=32\)와 \(abcd=16\)을 모두 만족하는 양의 실수 \(a\), \(b\), \(c\), \(d\)에 대하여,
+\(ab+bc+cd+da\)의 최댓값과 최솟값을 각각 \(M\), \(m\)이라 하자. \(M+m\)의 값을 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$272$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 13번 (대수)\par
+\textbf{정답풀이 : } \(ab+bc+cd+da=(a+c)(b+d)\)이므로 \(s=a+c\), \(t=b+d\)로 놓으면
+\(s+t=32\)이고 구하는 값은 \(st\)이다.\\
+\textbf{[최댓값]} 산술\(\,\)--\(\,\)기하평균 부등식에서\\
+\(st\le\left(\dfrac{s+t}{2}\right)^2=16^2=256\)\\
+이고 등호는 \(s=t=16\)일 때이다. 이때 \(ac=bd=4\)가 되도록
+\(a\), \(c\)와 \(b\), \(d\)를 각각 \(u^2-16u+4=0\)의 두 근으로 잡으면 모두 양의 실수이고
+\(abcd=4\times4=16\)이므로 실제로 가능하다. 따라서 \(M=256\)이다.\\
+\textbf{[최솟값]} \(ac\le\dfrac{s^2}{4}\), \(bd\le\dfrac{t^2}{4}\)이므로\\
+\(16=(ac)(bd)\le\dfrac{s^2t^2}{16}\ \Longrightarrow\ (st)^2\ge256\ \Longrightarrow\ st\ge16\)\\
+이고 등호는 \(a=c\), \(b=d\)이면서 \(st=16\)일 때이다. \(s+t=32\), \(st=16\)에서
+\(s\), \(t\)는 \(u^2-32u+16=0\)의 두 근 \(16\pm\sqrt{240}\)으로 모두 양수이다.
+이때 \(a=c=\dfrac s2\), \(b=d=\dfrac t2\)로 두면\\
+\(abcd=\left(\dfrac{st}{4}\right)^2=4^2=16\)\\
+이므로 조건을 만족한다. 따라서 \(m=16\)이다.\\
+그러므로 \(M+m=256+16=272\)이다.
+\begin{flushright}
+  정답 $272$
+\end{flushright}
+}
+\end{problem}
+
+% 14번 [5점] — 정수 (2026년 제40회 KMO 중등부 1차 유형 가 14번)
+\begin{problem}{}
+각각 \(9\) 이하인 음이 아닌 정수 \(x\), \(y\), \(z\), \(w\)에 대하여,
+\(\overline{xyzw}=1000x+100y+10z+w\)라고 하자.
+다음 두 조건을 모두 만족하는 네 자리 양의 정수 \(\overline{abcd}\)를 모두 합한 값을 \(S\)라 할 때,
+\(S\)를 \(1000\)으로 나눈 나머지를 구하여라.
+\begin{conditionbox}
+(i)\ \(a\ne0\), \(d\ne0\)\par
+(ii)\ \(\overline{abcd}=k\times\overline{dcba}\)인 정수 \(k\ (\ge2)\)가 존재한다.
+\end{conditionbox}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$513$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 14번 (정수)\par
+\textbf{정답풀이 : } \(N=\overline{abcd}\), \(M=\overline{dcba}\)라 하면 \(a\), \(d\ge1\)이므로
+\(M\ge1000\)이고 \(N\le9999\)이므로 \(2\le k\le9\)이다.\\
+\(N\le1000a+999\)이고 \(N=kM\ge1000kd\)이므로\\
+\(1000a+999\ge1000kd\ \Longrightarrow\ a\ge kd\)\\
+이다. 또 \(N\)의 일의 자리는 \(d\)이고 \(kM\)의 일의 자리는 \(ka\)의 일의 자리이므로\\
+\(ka\equiv d\pmod{10}\)\\
+이다. \(a\le9\)이므로 \(kd\le9\)이고 \(k\ge2\)에서 \(d\le4\)이다.\\
+\(\bullet\) \(d=1\): \(a\ge k\)이고 \(ka\equiv1\pmod{10}\)이므로 \((k,a)=(3,7)\) 또는 \((9,9)\)이다
+(\((7,3)\)은 \(a\ge k\)에 어긋난다).\\
+\quad \((k,a)=(3,7)\): \(7000+100b+10c+1=3(1000+100c+10b+7)\)에서 \(7b-29c=-398\)인데
+\(c\le9\)이면 좌변이 \(-261\) 이상이므로 해가 없다.\\
+\quad \((k,a)=(9,9)\): \(9000+100b+10c+1=9(1000+100c+10b+9)\)에서 \(b-89c=8\), 즉 \(c=0\), \(b=8\).
+\(\Rightarrow\ N=9801=9\times1089\)\\
+\(\bullet\) \(d=2\): \(a\ge2k\)이고 \(ka\equiv2\pmod{10}\)이다.\\
+\quad \(k=2\): \(a\ge4\), \(2a\equiv2\pmod{10}\)에서 \(a=6\). 식을 정리하면 \(8b-19c=-199\)로 해가 없다.\\
+\quad \(k=3\): \(a\ge6\)인데 \(3a\equiv2\pmod{10}\)에서 \(a=4\)뿐이라 모순이다.\\
+\quad \(k=4\): \(a\ge8\), \(4a\equiv2\pmod{10}\)에서 \(a=8\).
+\(8000+100b+10c+2=4(2000+100c+10b+8)\)에서 \(2b-13c=1\), 즉 \(c=1\), \(b=7\).
+\(\Rightarrow\ N=8712=4\times2178\)\\
+\quad \(k\ge5\): \(a\ge10\)이 되어 불가능하다.\\
+\(\bullet\) \(d=3\), \(d=4\): 각각 \(a\ge3k\ge6\), \(a\ge2k\ge8\)이면서 \(ka\equiv d\pmod{10}\)을
+만족하는 한 자리 \((k,a)\)가 없다.\\
+따라서 조건을 만족하는 수는 \(9801\)과 \(8712\)뿐이고\\
+\(S=9801+8712=18513\)\\
+이므로 \(S\)를 \(1000\)으로 나눈 나머지는 \(513\)이다.
+\begin{flushright}
+  정답 $513$
+\end{flushright}
+}
+\end{problem}
+
+% 15번 [5점] — 기하 (2026년 제40회 KMO 중등부 1차 유형 가 15번)
+\begin{problem}{}
+삼각형 \(\mathrm{ABC}\)의 수심을 \(\mathrm{H}\)라 하고, 점 \(\mathrm{H}\)에서 세 변
+\(\mathrm{BC}\), \(\mathrm{CA}\), \(\mathrm{AB}\)에 내린 수선의 발을 각각
+\(\mathrm{D}\), \(\mathrm{E}\), \(\mathrm{F}\)라 하자. 직선 \(\mathrm{EF}\)와 \(\mathrm{AD}\)가
+점 \(\mathrm{P}\)에서 만난다. \(\overline{\mathrm{AP}}=30\), \(\overline{\mathrm{HD}}=28\)일 때,
+\(\overline{\mathrm{PH}}\)의 값을 구하여라.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$12$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 15번 (기하)\par
+\textbf{정답풀이 : } \(\mathrm{H}\)가 수심이므로 \(\mathrm{D}\), \(\mathrm{E}\), \(\mathrm{F}\)는
+각각 \(\mathrm{A}\), \(\mathrm{B}\), \(\mathrm{C}\)에서 내린 수선의 발과 같고,
+네 점 \(\mathrm{A}\), \(\mathrm{P}\), \(\mathrm{H}\), \(\mathrm{D}\)는 수선 \(\mathrm{AD}\) 위에 있다.\\
+\(\angle\mathrm{AFH}=\angle\mathrm{AEH}=90^\circ\)이므로 \(\mathrm{A}\), \(\mathrm{F}\), \(\mathrm{H}\),
+\(\mathrm{E}\)는 \(\overline{\mathrm{AH}}\)를 지름으로 하는 원 위에 있다. 점 \(\mathrm{P}\)의 이 원에 대한
+방멱을 두 직선 \(\mathrm{AH}\), \(\mathrm{EF}\)로 각각 계산하면\\
+\(\overline{\mathrm{PA}}\cdot\overline{\mathrm{PH}}=\overline{\mathrm{PE}}\cdot\overline{\mathrm{PF}}
+\qquad\cdots\ (1)\)\\
+한편 \(\mathrm{D}\), \(\mathrm{E}\), \(\mathrm{F}\)와 \(\overline{\mathrm{AH}}\)의 중점 \(\mathrm{M}\)은
+모두 구점원 위에 있고 \(\mathrm{M}\)은 직선 \(\mathrm{AD}\) 위의 점이므로, 같은 방법으로\\
+\(\overline{\mathrm{PD}}\cdot\overline{\mathrm{PM}}=\overline{\mathrm{PE}}\cdot\overline{\mathrm{PF}}
+\qquad\cdots\ (2)\)\\
+(1), (2)에서 \(\overline{\mathrm{PA}}\cdot\overline{\mathrm{PH}}
+=\overline{\mathrm{PD}}\cdot\overline{\mathrm{PM}}\)이다.\\
+\(\overline{\mathrm{PH}}=x\)라 하면 \(\overline{\mathrm{AH}}=30+x\),
+\(\overline{\mathrm{AM}}=\dfrac{30+x}{2}\)이므로\\
+\(\overline{\mathrm{PM}}=\overline{\mathrm{AP}}-\overline{\mathrm{AM}}=30-\dfrac{30+x}{2}=\dfrac{30-x}{2},
+\qquad \overline{\mathrm{PD}}=x+28\)\\
+이고\\
+\(30x=(x+28)\cdot\dfrac{30-x}{2}\ \Longrightarrow\ 60x=-x^2+2x+840\ \Longrightarrow\ x^2+58x-840=0\)\\
+\((x-12)(x+70)=0\)에서 \(x>0\)이므로 \(x=12\)이다.
+\begin{flushright}
+  정답 $12$
+\end{flushright}
+}
+\end{problem}
+
+% 16번 [6점] — 조합 (2026년 제40회 KMO 중등부 1차 유형 가 16번)
+\begin{problem}{}
+카드 \(9\)장에 \(1\)부터 \(9\)까지의 정수가 하나씩 적혀 있다. 이 중 몇 장의 카드를 뽑는다.
+다음 조건을 만족하도록 카드를 뽑는 방법의 수를 구하여라.
+\begin{conditionbox}
+(조건) 임의의 정수 \(i\ (1\le i\le7)\)에 대하여, \(i\), \(i+1\), \(i+2\)가 적힌 카드들 중
+뽑힌 카드는 \(1\)개 또는 \(2\)개이다.
+\end{conditionbox}
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$110$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 16번 (조합)\par
+\textbf{정답풀이 : } \(i\)가 적힌 카드를 뽑으면 \(x_i=1\), 뽑지 않으면 \(x_i=0\)으로 두어
+길이 \(9\)의 \(0,1\)-수열 \(x_1x_2\cdots x_9\)로 나타낸다.\\
+연속한 세 항 \(x_i\), \(x_{i+1}\), \(x_{i+2}\)의 합이 \(1\) 또는 \(2\)라는 것은
+합이 \(0\)도 \(3\)도 아니라는 뜻, 즉\\
+「연속한 세 항이 모두 같지는 않다」\\
+와 같다. 다시 말해 같은 숫자가 \(3\)개 연속으로 나오지 않는 \(0,1\)-수열을 세면 된다.\\
+이런 수열은 길이가 \(1\) 또는 \(2\)인 「같은 숫자 덩어리」를 \(0\)과 \(1\)이 번갈아 나오도록
+이어붙인 것이다. 따라서\\
+\(\bullet\) \(9\)를 \(1\)과 \(2\)의 합으로 순서를 구별하여 나타내는 방법(덩어리 길이의 배열)\\
+\(\bullet\) 첫 덩어리가 \(0\)인지 \(1\)인지 (\(2\)가지)\\
+를 정하면 수열이 하나로 결정된다.\\
+\(n\)을 \(1\)과 \(2\)의 합으로 나타내는 방법의 수를 \(F_n\)이라 하면
+\(F_n=F_{n-1}+F_{n-2}\), \(F_1=1\), \(F_2=2\)이므로\\
+\(F_3=3,\ F_4=5,\ F_5=8,\ F_6=13,\ F_7=21,\ F_8=34,\ F_9=55\)\\
+이다. 따라서 구하는 방법의 수는 \(2\times55=110\)이다.
+\begin{flushright}
+  정답 $110$
+\end{flushright}
+}
+\end{problem}
+
+% 17번 [6점] — 조합 (2026년 제40회 KMO 중등부 1차 유형 가 17번)
+\begin{problem}{}
+그림과 같이 \(1\times1\) 정사각형 \(25\)개를 붙여 도형을 만들었다.
+이 도형의 \(36\)개의 꼭짓점 중 \(4\)개의 점을 꼭짓점으로 갖는 두 직사각형
+\(A\), \(B\)의 순서쌍 \((A,B)\)에 대하여, 다음 두 조건을 모두 만족하는 순서쌍의 개수를 구하여라.
+(주어진 그림들은 각각 조건을 만족하는 순서쌍 \((A,B)\)의 예시이다.)
+\begin{conditionbox}
+(i)\ \(A\)가 \(B\)를 포함한다.\par
+(ii)\ (\(A\)의 넓이)\(\;-\;\)(\(B\)의 넓이)\(\,=12\)이다.
+\end{conditionbox}
+
+\par\centering
+\begin{tikzpicture}[scale=0.42, line width=0.4pt,
+    dotgrid/.style={line width=0.4pt},
+    thickedge/.style={line width=1.5pt},
+    ghost/.style={fill=gray!45},
+    lblA/.style={fill=white, inner sep=1pt},
+    lblB/.style={fill=gray!45, inner sep=1pt}]
+  % --- 왼쪽 예시: A는 4x4(넓이 16), B는 2x2(넓이 4) ---
+  \begin{scope}
+    \draw[dotgrid] (0,0) grid (5,5);
+    \foreach \i in {0,...,5} \foreach \j in {0,...,5} \fill (\i,\j) circle (0.13);
+    \fill[ghost] (3,1) rectangle (5,3);
+    \fill[pattern=north east lines] (1,1) rectangle (5,5);
+    \draw[thickedge] (1,1) rectangle (5,5);
+    \draw[thickedge] (3,1) rectangle (5,3);
+    \node[lblA] at (2.0,2.9) {$A$};  \node[lblB] at (4,2) {$B$};
+  \end{scope}
+  % --- 오른쪽 예시: A는 기울어진 넓이 13, B는 단위정사각형(넓이 1) ---
+  \begin{scope}[shift={(7.9,0)}]
+    \draw[dotgrid] (0,0) grid (5,5);
+    \foreach \i in {0,...,5} \foreach \j in {0,...,5} \fill (\i,\j) circle (0.13);
+    \fill[ghost] (2,1) rectangle (3,2);
+    \fill[pattern=north east lines] (0,2) -- (2,5) -- (5,3) -- (3,0) -- cycle;
+    \draw[thickedge] (0,2) -- (2,5) -- (5,3) -- (3,0) -- cycle;
+    \draw[thickedge] (2,1) rectangle (3,2);
+    \node[lblA] at (2.6,3.0) {$A$};  \node[lblB] at (2.5,1.5) {$B$};
+  \end{scope}
+\end{tikzpicture}
+\par
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$248$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 17번 (조합)\par
+\textbf{정답풀이 : } 격자점은 \(6\times6=36\)개이고 가장 큰 직사각형의 넓이는 \(25\)이므로
+\(A\)의 넓이는 \(13\) 이상 \(25\) 이하이다. 또 기울어진 직사각형 중 \(5\times5\) 격자 안에 들어가면서
+넓이가 \(13\) 이상인 것은 변 벡터가 \((2,3)\), \((3,-2)\)인 넓이 \(13\)짜리와
+\((1,4)\), \((4,-1)\)인 넓이 \(17\)짜리뿐이며, 둘 다 \(5\times5\)에 꼭 맞으므로 각각
+두 방향으로 \(1\)개씩 있다.\\[2pt]
+\textbf{(1) \(A\), \(B\)가 모두 격자에 평행한 경우.}
+두 넓이가 모두 \(5\) 이하 두 자연수의 곱이어야 하므로
+(\(A\)의 넓이, \(B\)의 넓이)로 가능한 것은 \((15,3)\), \((16,4)\), \((20,8)\)뿐이다.\\
+\(\bullet\) \((15,3)\): \(A\)가 가로 \(3\), 세로 \(5\)이면 놓을 자리가 \(3\times1=3\)곳이고,
+그 안의 \(B\)는 가로 \(1\)\(\cdot\)세로 \(3\)이 \(3\times3=9\)곳, 가로 \(3\)\(\cdot\)세로 \(1\)이
+\(1\times5=5\)곳으로 \(14\)곳이므로 \(3\times14=42\). 가로 \(5\), 세로 \(3\)인 경우도 \(42\). 계 \(84\).\\
+\(\bullet\) \((16,4)\): \(A\)는 \(4\times4\)로 \(2\times2=4\)곳. \(B\)는 \(1\times4\)가 \(4\)곳,
+\(4\times1\)이 \(4\)곳, \(2\times2\)가 \(9\)곳으로 \(17\)곳이므로 \(4\times17=68\).\\
+\(\bullet\) \((20,8)\): \(A\)가 가로 \(4\), 세로 \(5\)이면 \(2\)곳이고 그 안의 \(B\)는
+\(2\times4\)가 \(6\)곳, \(4\times2\)가 \(4\)곳으로 \(10\)곳이므로 \(20\). 가로 \(5\), 세로 \(4\)인 경우도
+\(20\). 계 \(40\).\\
+소계 \(84+68+40=192\).\\[2pt]
+\textbf{(2) \(A\)는 평행하고 \(B\)는 기울어진 경우.}\\
+\(\bullet\) \(A\)가 \(4\times4\)(넓이 \(16\)), \(B\)의 넓이 \(4\): 변 벡터가 \((1,-1)\), \((2,2)\)인
+직사각형뿐이고 \(3\times3\) 상자에 꼭 맞으므로 \(4\times4\) 안에 두 방향 각각 \(2\times2=4\)곳,
+합 \(8\)곳이다. \(A\)의 자리가 \(4\)곳이므로 \(4\times8=32\).\\
+\(\bullet\) \(A\)가 \(4\times5\)(넓이 \(20\)), \(B\)의 넓이 \(8\): 변 벡터 \((2,-2)\), \((2,2)\)인
+정사각형으로 \(4\times4\) 상자에 꼭 맞으므로 \(A\) 한 자리마다 \(2\)곳이다. \(A\)의 자리는
+\(2+2=4\)곳이므로 \(4\times2=8\).\\
+\(\bullet\) \(A\)가 \(5\times5\)(넓이 \(25\)), \(B\)의 넓이 \(13\): 위에서 본 \((2,3)\)형이
+두 방향이므로 \(2\).\\
+소계 \(32+8+2=42\).\\[2pt]
+\textbf{(3) \(A\)는 기울어지고 \(B\)는 평행한 경우.}
+\(A\)의 넓이는 \(13\) 또는 \(17\)이다. 넓이가 \(17\)이면 \(B\)는 넓이 \(5\)인 \(1\times5\)여야 하는데
+기울어진 \(A\) 안에 들어가지 않는다. 넓이가 \(13\)이면 \(B\)는 단위정사각형이고,
+\((2,3)\)형 직사각형 안에 완전히 들어가는 단위정사각형은 십자 모양으로 \(5\)개이다.
+\(A\)가 \(2\)개이므로 \(2\times5=10\).\\[2pt]
+\textbf{(4) \(A\), \(B\)가 모두 기울어진 경우.}
+\(A\)의 넓이가 \(13\)이면 \(B\)의 넓이가 \(1\)인데 기울어진 직사각형의 최소 넓이는 \(2\)이므로
+불가능하다. \(A\)의 넓이가 \(17\)(\((1,4)\)형, \(2\)개)이면 \(B\)는 넓이 \(5\)로 변 벡터가
+\((1,2)\), \((2,-1)\)인 직사각형이고, \(A\) 하나마다 두 방향이 각각 한 자리씩 들어가므로
+\(2\times2=4\).\\[2pt]
+따라서 구하는 개수는 \(192+42+10+4=248\)이다.
+\begin{flushright}
+  정답 $248$
+\end{flushright}
+}
+\end{problem}
+
+% 18번 [6점] — 정수 (2026년 제40회 KMO 중등부 1차 유형 가 18번)
+\begin{problem}{}
+다음 두 조건을 모두 만족하는 양의 정수 \(a\), \(b\)의 순서쌍 \((a,b)\)의 개수를 구하여라.
+\begin{conditionbox}
+(i)\ \(1\le a\le25\), \(1\le b\le25\)\par
+(ii)\ \(a+b\)가 \(a^2+b^2\)의 약수이다.
+\end{conditionbox}
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$49$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 18번 (정수)\par
+\textbf{정답풀이 : } \(g=\gcd(a,b)\), \(a=gx\), \(b=gy\ (\gcd(x,y)=1)\)로 놓으면 조건은\\
+\(g(x+y)\mid g^2(x^2+y^2)\ \Longleftrightarrow\ (x+y)\mid g(x^2+y^2)\)\\
+이다. \(y\equiv-x\pmod{x+y}\)이므로 \(x^2+y^2\equiv2x^2\pmod{x+y}\)이고,
+\(\gcd(x+y,x)=\gcd(x,y)=1\)이므로\\
+\(\gcd(x+y,\ x^2+y^2)=\gcd(x+y,\ 2x^2)=\gcd(x+y,2)\)\\
+이다. 따라서 조건은\\
+\(\dfrac{x+y}{\gcd(x+y,2)}\ \text{가}\ g\ \text{의 약수}\)\\
+와 같다. 즉 \(x+y\)가 홀수이면 \((x+y)\mid g\)이고, \(x+y\)가 짝수(이때 \(x\), \(y\)는 모두 홀수)이면
+\(\dfrac{x+y}{2}\mid g\)이다.\\
+\(\max(a,b)=g\max(x,y)\le25\)에 유의하여 서로소인 \((x,y)\)마다 가능한 \(g\)를 센다.\\
+\(\bullet\) \((x,y)=(1,1)\): \(\dfrac{x+y}{2}=1\)이므로 조건이 없고 \(g\le25\)이므로 \(25\)개
+(\(a=b\)인 모든 경우).\\
+\(\bullet\) \((1,2)\): \(3\mid g\), \(2g\le25\)에서 \(g=3,6,9,12\)로 \(4\)개.\\
+\(\bullet\) \((1,3)\): \(2\mid g\), \(3g\le25\)에서 \(g=2,4,6,8\)로 \(4\)개.\\
+\(\bullet\) \((1,4)\): \(5\mid g\), \(4g\le25\)에서 \(g=5\)로 \(1\)개.\\
+\(\bullet\) \((1,5)\): \(3\mid g\), \(5g\le25\)에서 \(g=3\)으로 \(1\)개.\\
+\(\bullet\) \((2,3)\): \(5\mid g\), \(3g\le25\)에서 \(g=5\)로 \(1\)개.\\
+\(\bullet\) \((3,5)\): \(4\mid g\), \(5g\le25\)에서 \(g=4\)로 \(1\)개.\\
+\(\bullet\) 그 밖의 \((x,y)\ (x\ne y)\)는 \(g\ge\dfrac{x+y}{2}\)와 \(g\max(x,y)\le25\)를
+동시에 만족하지 못한다.\\
+\(x\ne y\)인 경우는 \((x,y)\)와 \((y,x)\)가 모두 가능하므로\\
+\(25+2\times(4+4+1+1+1+1)=25+2\times12=25+24=49\)
+\begin{flushright}
+  정답 $49$
+\end{flushright}
+}
+\end{problem}
+
+% 19번 [6점] — 기하 (2026년 제40회 KMO 중등부 1차 유형 가 19번)
+\begin{problem}{}
+넓이가 \(54\)인 삼각형 \(\mathrm{ABC}\)의 변 \(\mathrm{AB}\) 위에 점 \(\mathrm{D}\),
+변 \(\mathrm{CA}\) 위에 점 \(\mathrm{E}\)가 있다. 점 \(\mathrm{F}\)는 선분 \(\mathrm{DE}\) 위에 있는
+점으로, 삼각형 \(\mathrm{BDF}\)의 넓이는 \(2\)이고, 삼각형 \(\mathrm{CEF}\)의 넓이는 \(16\)이다.
+삼각형 \(\mathrm{BCF}\)의 넓이를 구하여라.
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$24$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 19번 (기하)\par
+\textbf{정답풀이 : } \([\ \cdot\ ]\)로 넓이를 나타내고\\
+\(p=\dfrac{\overline{\mathrm{BD}}}{\overline{\mathrm{DA}}},\qquad
+  q=\dfrac{\overline{\mathrm{CE}}}{\overline{\mathrm{EA}}},\qquad
+  r=\dfrac{\overline{\mathrm{DF}}}{\overline{\mathrm{FE}}},\qquad S=[\mathrm{ADE}]\)\\
+라 하자. \(\mathrm{F}\)가 \(\overline{\mathrm{DE}}\) 위에 있으므로\\
+\([\mathrm{ADF}]=\dfrac{r}{1+r}S,\qquad [\mathrm{AEF}]=\dfrac{1}{1+r}S\)\\
+이고, 밑변의 비를 이용하면\\
+\([\mathrm{BDF}]=p\,[\mathrm{ADF}]=\dfrac{pr}{1+r}S=2,\qquad
+  [\mathrm{CEF}]=q\,[\mathrm{AEF}]=\dfrac{q}{1+r}S=16\)\\
+이다. 또 \([\mathrm{ABC}]=(1+p)(1+q)S=54\)이므로\\
+\(\dfrac{54}{2}=\dfrac{(1+p)(1+q)(1+r)}{pr}=27,\qquad
+  \dfrac{54}{16}=\dfrac{(1+p)(1+q)(1+r)}{q}=\dfrac{27}{8}\)\\
+이다. 두 식에서 \(q=8pr\)이고 \((1+p)(1+q)(1+r)=27pr\)이므로\\
+\((1+p)(1+r)(1+8pr)=27pr\)\\
+이고, 좌변을 전개하면\\
+\(1+p+r+9pr+8p^2r+8pr^2+8p^2r^2=27pr\)\\
+\(1+p+r+8p^2r+8pr^2+8p^2r^2=18pr\qquad\cdots\ (\ast)\)\\
+이제 \((\ast)\)의 좌변을 아홉 개의 항으로 쪼개어 산술\(\,\)--\(\,\)기하평균 부등식을 적용한다.\\
+\(\dfrac12+\dfrac12+p+r+4p^2r+4p^2r+4pr^2+4pr^2+8p^2r^2
+ \ \ge\ 9\sqrt[9]{\dfrac12\cdot\dfrac12\cdot p\cdot r\cdot(4p^2r)^2(4pr^2)^2\cdot8p^2r^2}\)\\
+이고 근호 안은\\
+\(\dfrac14\cdot pr\cdot16p^4r^2\cdot16p^2r^4\cdot8p^2r^2=512\,p^9r^9\)\\
+이므로 우변은 \(9\sqrt[9]{512p^9r^9}=9\cdot2pr=18pr\)이다. 즉 \((\ast)\)의 좌변은 항상 \(18pr\) 이상이고,
+\((\ast)\)가 성립하려면 등호가 성립해야 하므로 아홉 항이 모두 같아야 한다. 즉\\
+\(\dfrac12=p=r=4p^2r=4pr^2=8p^2r^2\ \Longrightarrow\ p=r=\dfrac12,\qquad
+  q=8\cdot\dfrac12\cdot\dfrac12=2\)\\
+이다. 따라서\\
+\(S=\dfrac{54}{(1+p)(1+q)}=\dfrac{54}{\frac32\times3}=12\)\\
+이다. 점 \(\mathrm{F}\)와 둘레
+\(\mathrm{A}\to\mathrm{D}\to\mathrm{B}\to\mathrm{C}\to\mathrm{E}\to\mathrm{A}\)를 이어 만든
+다섯 삼각형의 넓이의 합이 \([\mathrm{ABC}]\)이고
+\([\mathrm{FAD}]+[\mathrm{FEA}]=[\mathrm{ADE}]=S\)이므로\\
+\([\mathrm{ABC}]=S+[\mathrm{BDF}]+[\mathrm{BCF}]+[\mathrm{CEF}]\)\\
+\([\mathrm{BCF}]=54-12-2-16=24\)
+\begin{flushright}
+  정답 $24$
+\end{flushright}
+}
+\end{problem}
+
+% 20번 [6점] — 조합 (2026년 제40회 KMO 중등부 1차 유형 가 20번)
+\begin{problem}{}
+서로 다른 \(9\) 이하의 양의 정수 \(a_1\), \(a_2\), \(\dots\), \(a_9\)가 다음 조건을 만족한다.
+\begin{conditionbox}
+(조건) \(9\)개의 수 \(a_2-a_1\), \(a_3-a_2\), \(\dots\), \(a_9-a_8\), \(a_1-a_9\)는 서로 다르다.
+\end{conditionbox}
+식 \(|a_2-a_1|+|a_3-a_2|+\cdots+|a_9-a_8|+|a_1-a_9|\)의 최댓값과 최솟값을 각각
+\(M\), \(m\)이라 할 때, \(M+m\)의 값을 구하여라.
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$70$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 20번 (조합)\par
+\textbf{정답풀이 : } \(a_1\), \(\dots\), \(a_9\)는 \(1\)부터 \(9\)까지를 원형으로 배열한 것이고,
+\(9\)개의 차 \(d_i\)의 합은 \(0\)이다. 구하는 값을 \(T=\sum|d_i|\)라 하자.\\
+\textbf{[최솟값]} 양수인 차가 \(u\)개, 음수인 차가 \(9-u\)개라 하자. 차들이 모두 다르므로
+양수인 차들은 서로 다른 양의 정수이고, 음수인 차들도 절댓값이 서로 다른 양의 정수이다.
+양수인 차들의 합을 \(P\)라 하면 \(\sum d_i=0\)에서 음수인 차들의 절댓값의 합도 \(P\)이고
+\(T=2P\)이다. 그런데\\
+\(P\ge1+2+\cdots+u=\dfrac{u(u+1)}{2},\qquad
+  P\ge1+2+\cdots+(9-u)=\dfrac{(9-u)(10-u)}{2}\)\\
+이고 \(u\)와 \(9-u\) 중 하나는 \(5\) 이상이므로\\
+\(P\ge\dfrac{5\times6}{2}=15,\qquad T=2P\ge30\)\\
+이다. 실제로 \((a_1,\dots,a_9)=(1,2,4,7,3,8,6,5,9)\)이면 차가 차례로\\
+\(1,\ 2,\ 3,\ -4,\ 5,\ -2,\ -1,\ 4,\ -8\)\\
+로 모두 다르고 \(T=1+2+3+4+5+2+1+4+8=30\)이므로 \(m=30\)이다.\\
+\textbf{[최댓값]} \(|a_{i+1}-a_i|\)는 두 수 중 큰 값에서 작은 값을 뺀 것이고 각 수는 이웃한
+두 쌍에만 나타나므로, \(T\)에서 \(a_j\)의 계수는 이웃 두 수보다 크면 \(+2\), 작으면 \(-2\),
+그 사이면 \(0\)이다. 원형에서 극대인 수들의 집합을 \(X\), 극소인 수들의 집합을 \(Y\)라 하면
+\(|X|=|Y|=t\)이고\\
+\(T=2\left(\sum_{x\in X}x-\sum_{y\in Y}y\right)\)\\
+이다. 극대와 극소가 번갈아 나타나므로 \(2t\le9\), 즉 \(t\le4\)이고\\
+\(T\le2\bigl\{(9+8+7+6)-(1+2+3+4)\bigr\}=2(30-10)=40\)\\
+이다. 실제로 \((a_1,\dots,a_9)=(1,5,6,3,8,4,7,2,9)\)이면 차가 차례로\\
+\(4,\ 1,\ -3,\ 5,\ -4,\ 3,\ -5,\ 7,\ -8\)\\
+로 모두 다르고 \(T=4+1+3+5+4+3+5+7+8=40\)이므로 \(M=40\)이다.\\
+따라서 \(M+m=40+30=70\)이다.
+\begin{flushright}
+  정답 $70$
+\end{flushright}
+}
+\end{problem}
+
+% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{3.5pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    배점 & 4 & 4 & 4 & 4 & 4 & 5 & 5 & 5 & 5 & 5 \\ \hline
+    정답 & $21$ & $22$ & $72$ & $13$ & $40$ & $3$ & $18$ & $190$ & $336$ & $76$ \\ \hline\hline
+    문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\ \hline
+    배점 & 5 & 5 & 5 & 5 & 5 & 6 & 6 & 6 & 6 & 6 \\ \hline
+    정답 & $499$ & $36$ & $272$ & $513$ & $12$ & $110$ & $248$ & $49$ & $24$ & $70$ \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions
