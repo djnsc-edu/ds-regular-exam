@@ -1,0 +1,222 @@
+% ========================================================================
+%  contents/placement/mid1-1.tex — 도성 배치고사 · 중1-1 과정 (10문항 · 60분 · 100점 만점)
+%  대상: 중학교 1학년 1학기 진도까지 나간 학생
+%  교과 범위: 소인수분해 · 정수와 유리수 · 문자와 식 · 일차방정식 · 좌표평면과 그래프
+%
+%  1~3번  : 교과 범위 자체 출제 — 각 8점 (contents/placement/sources/mid1-1-01~03.tex 를 \input)
+%  4~10번 : KJMO · KMO 중등부 1차 · 성대경시 기출 — 4~8번 각 10점, 9~10번 각 13점
+%           (contents/midkmo 회차 파일의 블록을 그대로 복사, 배점만 변경. 출처는 해설 첫 줄)
+%     4번 : 성대경시 초등부 · 원본 21번  ← midkmo/sources/성대경시-초등-01.tex 16번
+%     5번 : 성대경시 초등부 · 원본 23번  ← midkmo/sources/성대경시-초등-01.tex 4번
+%     6번 : 2021년 한국주니어수학올림피아드(KJMO) 1교시 2번 (정수)  ← midkmo/round02.tex 9번
+%     7번 : 2023년 한국주니어수학올림피아드(KJMO) 2번 (대수)  ← midkmo/round02.tex 10번
+%     8번 : 2023년 한국주니어수학올림피아드(KJMO) 5번 (대수)  ← midkmo/round04.tex 7번
+%     9번 : 2024년 제38회 KMO 중등부 1차 2번 (대수)  ← midkmo/round04.tex 3번
+%    10번 : 2025년 제39회 KMO 중등부 1차 6번 (정수)  ← midkmo/round04.tex 11번
+%  정답 : 36 33 240 20 651 81 50 335 405 254
+% ========================================================================
+
+\providecommand{\kmosqbox}{\framebox[3.0mm]{\rule{0pt}{3.0mm}}}
+
+% 1번 [8점] — 교과 범위 자체 출제 (소인수분해)
+\input{contents/placement/sources/mid1-1-01}
+
+% 2번 [8점] — 교과 범위 자체 출제 (정수와 유리수의 계산)
+\input{contents/placement/sources/mid1-1-02}
+
+% 3번 [8점] — 교과 범위 자체 출제 (일차방정식의 활용)
+\input{contents/placement/sources/mid1-1-03}
+
+% 4번 [10점] — 성대경시 초등부 · 원본 21번
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 21번> (기본)}
+아래 그림과 같은 정육각형 $\mathrm{ABCDEF}$의 꼭짓점 $3$개를 연결하여 삼각형을 모두 몇 개
+그릴 수 있습니까? (단, 모양과 크기가 같은 삼각형이라도 꼭짓점이 다르면 다른 것으로 봅니다.)
+\begin{center}
+\begin{tikzpicture}[scale=0.85, line width=0.7pt]
+  \coordinate (Pa) at (120:1.6);
+  \coordinate (Pb) at (180:1.6);
+  \coordinate (Pc) at (240:1.6);
+  \coordinate (Pd) at (300:1.6);
+  \coordinate (Pe) at (0:1.6);
+  \coordinate (Pf) at (60:1.6);
+  \draw (Pa)--(Pb)--(Pc)--(Pd)--(Pe)--(Pf)--cycle;
+  \filldraw (Pa) circle (1.4pt); \node[above left]  at (Pa) {$\mathrm{A}$};
+  \filldraw (Pb) circle (1.4pt); \node[left]        at (Pb) {$\mathrm{B}$};
+  \filldraw (Pc) circle (1.4pt); \node[below left]  at (Pc) {$\mathrm{C}$};
+  \filldraw (Pd) circle (1.4pt); \node[below right] at (Pd) {$\mathrm{D}$};
+  \filldraw (Pe) circle (1.4pt); \node[right]       at (Pe) {$\mathrm{E}$};
+  \filldraw (Pf) circle (1.4pt); \node[above right] at (Pf) {$\mathrm{F}$};
+\end{tikzpicture}
+\end{center}
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출제의도 : } 서로 다른 $6$개에서 $3$개를 고르는 방법의 수를 셀 수 있는가?\par
+\textbf{정답풀이 : } 정육각형의 여섯 꼭짓점은 모두 한 원 위에 있으므로 어느 세 점도
+한 직선 위에 있지 않다. 따라서 꼭짓점 $3$개를 고르기만 하면 그 세 점은 반드시 삼각형을 이룬다.\\
+$6$개에서 $3$개를 고르는 방법의 수는
+\[ \frac{6\times5\times4}{3\times2\times1}=20 \]
+이므로 그릴 수 있는 삼각형은 $20$개이다.
+\begin{flushright}정답 $20$\end{flushright}
+}
+\end{problem}
+
+% 5번 [10점] — 성대경시 초등부 · 원본 23번
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 23번> (표준)}
+자연수 $48$과 이것의 두 배인 $96$에 있는 자리 숫자 $4$, $8$, $9$, $6$은 모두 서로 다릅니다.
+이와 같이 다음을 만족시키는 가장 큰 자연수 $N$을 $1000$으로 나눈 나머지는 얼마입니까?
+\begin{conditionbox}
+\centering 자연수 $N$과 이것의 두 배인 수에 있는 자리 숫자가 모두 서로 다릅니다.
+\end{conditionbox}
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$651$}
+\Solution{%
+\textbf{출제의도 : } 자리 숫자의 개수로 범위를 좁힌 뒤 큰 자리부터 따져 볼 수 있는가?\par
+\textbf{정답풀이 : } $N$과 $2N$의 자리 숫자가 모두 다르므로 그 개수는 $10$을 넘을 수 없다.
+$N$이 다섯 자리이면 $2N$도 다섯 자리여야 하고($2N$이 여섯 자리면 숫자가 $11$개가 된다),
+이때 열 개의 숫자는 $0\sim9$를 한 번씩 쓴 것이다. 즉 $N\le49999$이므로 만의 자리는 $4$이다.
+천의 자리를 큰 것부터 따지면\\
+$\bullet$ $N=49\,\square\square\square$ : $2N\ge98000$이라 $2N$이 $9$로 시작 — $N$의 $9$와 겹친다.\\
+$\bullet$ $N=48\,9\square\square$ : $2N=978\square\square$ 또는 $979\square\square$ — $8$ 또는 $9$가 겹친다.\\
+$\bullet$ $N=48\,7\square\square$ : $2N=974\square\square$ 또는 $975\square\square$ — $7$이 겹친다.\\
+$\bullet$ $N=48\,6\square\square$ : $2N=972\square\square$ 또는 $973\square\square$ — 겹치지 않는다.\\
+쓴 숫자가 $4,8,6,9,7$이므로 남은 두 자리에는 $0,1,2,3,5$만 올 수 있다.
+십의 자리를 가장 큰 $5$로 두면 $N=4865d$, $2N=97300+2d$이고\\
+$d=3\Rightarrow2N=97306$($6$이 겹침), \quad $d=2\Rightarrow2N=97304$($4$가 겹침),\\
+$d=1\Rightarrow2N=97302$ — $4,8,6,5,1$과 $9,7,3,0,2$로 열 개가 모두 다르다. \ding{51}\\
+따라서 $N=48651$이고, $48651=1000\times48+651$이므로 나머지는 $651$이다.
+\begin{flushright}정답 $651$\end{flushright}
+}
+\end{problem}
+
+% 6번 [10점] — 2021년 한국주니어수학올림피아드(KJMO) 1교시 2번 (정수)
+\begin{problem}{}
+최소공배수가 \(2064\)인 두 자연수의 합이 \(177\)이라면, 두 자연수의 차는 얼마인가?
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$81$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 2번 (정수)\par
+\textbf{정답풀이 : } 두 자연수를 \(a\), \(b\)라 하면 각각은 최소공배수 \(2064 = 2^4 \times 3 \times 43\)의 약수이다.\\
+\(a + b = 177\)은 홀수이므로 두 수 중 하나는 홀수, 하나는 짝수이다.\\
+\(2064\)의 홀수 약수는 \(1, 3, 43, 129\)뿐이고, 각각에 대해 상대편 수는 \(176, 174, 134, 48\)이어야 한다.\\
+이 중 \(2064\)의 약수인 것은 \(48\)뿐이므로 두 수는 \(129\)와 \(48\)이다.\\
+실제로 \(129 = 3 \times 43\), \(48 = 2^4 \times 3\)이므로 최소공배수는 \(2^4 \times 3 \times 43 = 2064\)로 조건에 맞는다.\\
+따라서 두 자연수의 차는 \(129 - 48 = 81\)이다.
+\begin{flushright}
+  정답 $81$
+\end{flushright}
+}
+\end{problem}
+
+% 7번 [10점] — 2023년 한국주니어수학올림피아드(KJMO) 2번 (대수)
+\begin{problem}{}
+물통의 \(\dfrac{1}{4}\)을 물로 채웠을 때 무게를 재었더니 \(200\,\mathrm{g}\)이고,
+물통의 \(\dfrac{1}{3}\)을 물로 채웠을 때 무게를 재었더니 \(250\,\mathrm{g}\)이었다.
+물이 없을 때, 이 물통의 무게는 몇 \(\mathrm{g}\)인가?
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$50$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 2번 (대수)\par
+\textbf{정답풀이 : } 빈 물통의 무게를 \(w\), 물통을 가득 채우는 물의 무게를 \(W\)라 하자.\\
+조건에서 \(w+\dfrac{W}{4}=200\), \(w+\dfrac{W}{3}=250\)이다.\\
+두 식을 빼면 \(\dfrac{W}{3}-\dfrac{W}{4}=\dfrac{W}{12}=50\)이므로 \(W=600\)이다.\\
+따라서 \(w=200-\dfrac{600}{4}=200-150=50\,(\mathrm{g})\)이다.\\
+검산: \(50+\dfrac{600}{3}=250\,(\mathrm{g})\)으로 조건에 맞는다.
+\begin{flushright}
+  정답 $50$
+\end{flushright}
+}
+\end{problem}
+
+% 8번 [10점] — 2023년 한국주니어수학올림피아드(KJMO) 5번 (대수)
+\begin{problem}{}
+연속된 열 개의 자연수 중 하나를 제외한 아홉 개를 더하였더니 \(3000\)이었다.
+제외한 수는 무엇인가?
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$335$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 5번 (대수)\par
+\textbf{정답풀이 : } 열 개의 연속된 자연수를 \(a,\ a+1,\ \dots,\ a+9\)라 하면 전체 합은 \(10a+45\)이다.\\
+제외한 수를 \(x\)라 하면 \(10a+45-x=3000\), 즉 \(x=10a-2955\)이다.\\
+\(x\)는 열 수 중 하나이므로 \(a\le 10a-2955\le a+9\)이다.\\
+왼쪽 부등식에서 \(9a\ge 2955\), 즉 \(a\ge 329\)이고,
+오른쪽 부등식에서 \(9a\le 2964\), 즉 \(a\le 329\)이다.\\
+따라서 \(a=329\)이고 \(x=3290-2955=335\)이다.\\
+검산: \(329+330+\cdots+338=3335\)이고 \(3335-335=3000\)이다.
+\begin{flushright}
+  정답 $335$
+\end{flushright}
+}
+\end{problem}
+
+% 9번 [13점] — 2024년 제38회 KMO 중등부 1차 2번 (대수)
+\begin{problem}{}
+다음 식의 값을 구하여라.
+\[
+\left(1+\dfrac15\right)\left(1+\dfrac16\right)\left(1+\dfrac17\right)\cdots\left(1+\dfrac1{2023}\right)\left(1+\dfrac1{2024}\right)
+\]
+\probpoints{13}
+\vfill
+\answerline
+\Answer{$405$}
+\Solution{%
+\textbf{출처 : } 2024년 제38회 KMO 중등부 1차 2번 (대수)\par
+\textbf{정답풀이 : } 각 인수를 \(1+\dfrac1k=\dfrac{k+1}{k}\)로 쓰면 망원곱이 된다.\\
+\(\dfrac65\times\dfrac76\times\dfrac87\times\cdots\times\dfrac{2025}{2024}=\dfrac{2025}{5}=405\)
+\begin{flushright}
+  정답 $405$
+\end{flushright}
+}
+\end{problem}
+
+% 10번 [13점] — 2025년 제39회 KMO 중등부 1차 6번 (정수)
+\begin{problem}{}
+\(N=2025\times2023\times2021\times\cdots\times3\times1\)이라 하자. \(5^m\)이 \(N\)을 나누는 가장 큰 정수 \(m\)을 구하여라.
+\probpoints{13}
+\vfill
+\answerline
+\Answer{$254$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 6번 (정수)\par
+\textbf{정답풀이 : } \(N\)은 \(1\)부터 \(2025\)까지의 홀수를 모두 곱한 것이므로\\
+\(2025!=N\times(2\times4\times6\times\cdots\times2024)=N\times2^{1012}\times1012!\)\\
+따라서 \(N=\dfrac{2025!}{2^{1012}\times1012!}\)이고, \(2^{1012}\)은 \(5\)의 배수가 아니므로\\
+\(N\)에 포함된 \(5\)의 지수는 \(2025!\)에 포함된 \(5\)의 지수에서 \(1012!\)에 포함된 \(5\)의 지수를 뺀 값과 같다.\\
+\(2025!\)에서 \(5\)의 지수는\\
+\(\left\lfloor\dfrac{2025}{5}\right\rfloor+\left\lfloor\dfrac{2025}{25}\right\rfloor+\left\lfloor\dfrac{2025}{125}\right\rfloor+\left\lfloor\dfrac{2025}{625}\right\rfloor=405+81+16+3=505\)\\
+\(1012!\)에서 \(5\)의 지수는\\
+\(\left\lfloor\dfrac{1012}{5}\right\rfloor+\left\lfloor\dfrac{1012}{25}\right\rfloor+\left\lfloor\dfrac{1012}{125}\right\rfloor+\left\lfloor\dfrac{1012}{625}\right\rfloor=202+40+8+1=251\)\\
+따라서 \(m=505-251=254\)이다.
+\begin{flushright}
+  정답 $254$
+\end{flushright}
+}
+\end{problem}
+
+% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{4pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    출처 & 교과 & 교과 & 교과 & 성대 & 성대 & KJMO & KJMO & KJMO & KMO & KMO \\ \hline
+    배점 & 8 & 8 & 8 & 10 & 10 & 10 & 10 & 10 & 13 & 13 \\ \hline
+    정답 & $36$ & $33$ & $240$ & $20$ & $651$ & $81$ & $50$ & $335$ & $405$ & $254$ \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions

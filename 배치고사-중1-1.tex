@@ -1,0 +1,49 @@
+% ==========================================================================
+%  배치고사-중1-1.tex — 「도성 배치고사 · 중1-1 과정」 시험지 (XeLaTeX)
+%
+%    xelatex -interaction=nonstopmode -output-directory=output/placement 배치고사-중1-1.tex
+%    (-output-directory 에 한글 경로를 주면 xelatex 이 putenv 에서 죽는다 — 폴더명은 영문)
+%    여섯 과정을 한 번에 빌드하려면  scripts\build-placement.ps1
+%
+%  정기고사 드라이버(exam.tex)는 학기 키·회차와 「정기고사」 이름을 강제하므로 쓰지 않고,
+%  mogosa.sty 의 시험지 규격(표지·시험 시간 상자·성명/수험 번호 칸·유의사항·「시험지 끝」 면)만
+%  그대로 쓰면서 이름·로고·배점만 배치고사용으로 바꾼다.
+%    - 표지 로고는 도성학원 CI(assets/logo-doseong.png), 문제 면 배경은 글자 없는 마크만
+%      (assets/logo-doseong-watermark.png — logo-doseong-mark.png 를 불투명도 0.07 로 옅게 만든 것)
+%  대상: 중학교 1학년 1학기 진도까지 나간 학생
+%  문항 소스: contents/placement/mid1-1.tex (10문항 · 60분 · 100점 만점)
+% ==========================================================================
+\documentclass[10pt]{article}
+\usepackage{mogosa}
+
+\definecolor{dsred}{HTML}{750014}
+
+\examyear{2026학년도}
+\examround{제1회}
+\examname{도성 배치고사}
+\examsubject{수학}
+\examgrade{중1-1 과정}
+\examtime{60분}
+\examlogo{assets/logo-doseong.png}
+\setlength{\mogosalogowidth}{30mm}
+\examwatermark{assets/logo-doseong-watermark.png}
+\setlength{\mogosawatermarkwidth}{86mm}
+\examcopyright{본 시험지의 저작권은 도성학원에 있습니다. \textcopyright\ 도성학원}
+\examnotice{%
+  ○ 문제지의 해당란에 성명과 수험 번호를 정확히 쓰시오.\par
+  ○ 본 시험은 도성학원의 배치고사(중1-1 과정)입니다. (10문항)\par
+  ○ 모든 문항은 단답형 주관식이며, 답은 모두 수로 각 문항의 답란에 쓰시오.\par
+  ○ 배점은 문항당 8점(1$\sim$3번), 10점(4$\sim$8번), 13점(9$\sim$10번)이며, 100점 만점입니다.\par
+  ○ 계산은 문제지의 여백을 활용하시오. 시험 시간은 60분입니다.}
+
+% 머리글: 왼쪽은 학년 대신 시험 이름과 과정
+\fancyhead[L]{\small\color{black!45}2026학년도 제1회 도성 배치고사 (중1-1 과정)}
+
+\begin{document}
+\maketitlebox        % 표지
+\clearpage
+\thispagestyle{empty}\null\clearpage % 표지 뒷면 빈 페이지 (양면 인쇄용)
+\setcounter{page}{1}
+\mogosawatermarkon
+\input{contents/placement/mid1-1}
+\end{document}

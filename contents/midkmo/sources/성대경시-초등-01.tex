@@ -1,0 +1,673 @@
+% ======================================================================
+%  contents/midkmo/sources/성대경시-초등-01.tex
+%  「영재반 성대경시 특강 1회」 본문 — 유형별 19문항 (5개 유형)
+%
+%  ┌ 유형 1. 규칙에 따른 반복 조작      3문항 (성대경시 1 + KMO/KJMO 2)
+%  ├ 유형 2. 자리 숫자와 복면산         5문항 (성대경시 3 + KMO/KJMO 2)
+%  ├ 유형 3. 약수 · 배수와 나머지       4문항 (성대경시 2 + KMO/KJMO 2)
+%  ├ 유형 4. 분수와 나눗셈              3문항 (성대경시 1 + KMO/KJMO 2)
+%  └ 유형 5. 경우의 수 세기             4문항 (성대경시 2 + KMO/KJMO 2)
+%                                      합계 19문항, 전 문항 기출
+%
+%  ● 성대경시 9문항 — 성균관대학교 전국 수학 학력 경시대회 초등부.
+%    원본 시험지의 10 / 21 / 23 / 25 / 26 / 27 / 28 / 29 / 30번을 원문 그대로 옮겼다.
+%    출처는 problem 첫 인자의 태그로 남겼다.
+%  ● KMO/KJMO 10문항 — contents/midkmo/round01~06.tex 에서 유형이 맞는 문항을 가져왔다.
+%    문항·해설을 그대로 옮겼고(배점 \probpoints 만 뺐다), 출처는 해설 첫 줄에 있다.
+%      유형1 : round05 12번(2022 KJMO 10번), round03 20번(2023 KJMO 9번)
+%      유형2 : round06 04번(2026 제40회 KMO 중등부 1차 가 4번), round01 05번(2025 KJMO 16번)
+%      유형3 : round02 02번(2021 KJMO 2교시 1번), round02 09번(2021 KJMO 1교시 2번)
+%      유형4 : round02 04번(2023 KJMO 1번), round05 14번(2023 KJMO 12번)
+%      유형5 : round02 20번(2025 KJMO 6번), round02 14번(2021 KJMO 1교시 4번)
+%
+%  ※ 시험지가 아니라 특강 교재이므로 배점(\probpoints)은 넣지 않는다.
+%    난이도는 성대경시 문항의 출처 태그 끝 (기본)/(표준)/(발전) 로만 표시되며 해설에만 나온다.
+%    아래 문항 주석의 [n점] 은 성대경시 원본 배점을 기록해 둔 것으로 인쇄되지 않는다.
+%
+%  ※ 기호 치환 — 성대경시 원문의 원문자 ㉠㉡㉢…은 Pretendard 폰트에 글자가 없어 깨지므로
+%     mid1-1 제1회와 같은 관례로 $A$, $B$, $C$, … 로 바꿔 실었다.
+%     원문의 ㄱ~ㅂ도 $A$~$F$ 로, 네모 기호 □는 \kmosqbox 로 바꿨다.
+%
+%  ※ 정답은 성대경시 9문항을 직접 검산했고, KMO/KJMO 10문항은 회차 파일의 정답을 그대로 가져왔다.
+%     1~3   : 13  9   901
+%     4~8   : 651 10  13  198 474
+%     9~12  : 92  27  81  240
+%     13~15 : 343 16  20
+%     16~19 : 20  72  34  15
+% ======================================================================
+
+\providecommand{\kmosqbox}{\framebox[3.0mm]{\rule{0pt}{3.0mm}}}
+
+% 도성학원 CI 색 (표제 줄에 쓴다)
+\definecolor{dsred}{HTML}{750014}
+
+% 유형 표제 — 유형마다 새 쪽에서 시작한다
+\providecommand{\typehead}[2]{%
+  \clearpage
+  \begin{center}
+    {\color{dsred}\rule{\linewidth}{1.1pt}}\\[2.5mm]
+    {\Large\displayfont\bfseries\color{dsred} #1}\\[1.8mm]
+    {\small\color{black!55} #2}\\[2.5mm]
+    {\color{dsred}\rule{\linewidth}{1.1pt}}
+  \end{center}
+  \par}
+
+% 19번(성대경시 원본 29번) 해설에서 쓰는, 점 이름을 붙인 그림
+\providecommand{\pathfiglabeled}{%
+\begin{tikzpicture}[scale=0.52, line width=0.5pt]
+  \draw (0,0)--(4,0)--(4,-4)--(0,-4)--cycle;
+  \draw (0,0)--(4,-4);  \draw (4,0)--(0,-4);
+  \draw (2,0)--(4,-2)--(2,-4)--(0,-2)--cycle;
+  \foreach \x/\y in {0/0, 2/0, 4/0, 1/-1, 3/-1, 0/-2, 2/-2, 4/-2, 1/-3, 3/-3, 0/-4, 2/-4, 4/-4}
+    \filldraw (\x,\y) circle (2.6pt);
+  \scriptsize
+  \node[above left] at (0,0) {$\mathrm{P}$};   \node[above] at (2,0) {$\mathrm{T}$};
+  \node[above right] at (4,0) {$\mathrm{Q}$};
+  \node[left=2pt] at (1,-1) {$\mathrm{M}$};    \node[right=2pt] at (3,-1) {$\mathrm{N}$};
+  \node[left=3pt] at (0,-2) {$\mathrm{A}$};
+  \node[below right=1pt, fill=white, inner sep=0.8pt] at (2,-2) {$\mathrm{G}$};
+  \node[right=3pt] at (4,-2) {$\mathrm{B}$};
+  \node[left=2pt] at (1,-3) {$\mathrm{V}$};    \node[right=2pt] at (3,-3) {$\mathrm{W}$};
+  \node[below left] at (0,-4) {$\mathrm{R}$};  \node[below] at (2,-4) {$\mathrm{U}$};
+  \node[below right] at (4,-4) {$\mathrm{S}$};
+\end{tikzpicture}}
+
+
+
+%% ##################################################################
+\typehead{유형 1. 규칙에 따른 반복 조작}{%
+  규칙을 그대로 적용해 수를 따라가는 유형. 끝까지 계산하거나,
+  반복이 순환에 빠지는 것을 찾아 주기로 처리하거나, 변하지 않는 값을 찾는다.}
+%% ##################################################################
+
+%%%%%  1번  (성대경시 원본 10번 [3점])
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 10번> (기본)}
+자연수를 하나 고른 후 다음과 같은 과정을 반복하여 자연수를 만들려고 합니다.
+\begin{conditionbox}
+\centering 고른 수가 짝수이면 $2$로 나눈 후 $3$을 더하고, 홀수이면 $3$을 곱한 후 $1$을 뺍니다.
+\end{conditionbox}
+예를 들어 처음 고른 수가 $7$일 때, 위의 과정을 $5$번 반복하면 $14$가 됩니다.
+\[ 7 \to 20 \to 13 \to 38 \to 22 \to 14 \]
+처음 고른 수가 $43$일 때, 위의 과정을 몇 번 반복하면 처음으로 $55$가 됩니까?
+\vfill
+\answerline
+\Answer{$13$}
+\Solution{%
+\textbf{출제의도 : } 주어진 규칙을 정확히 반복 적용할 수 있는가?\par
+\textbf{정답풀이 : } 홀수이면 $3$을 곱한 후 $1$을 빼고($43\to3\times43-1=128$),
+짝수이면 $2$로 나눈 후 $3$을 더한다($128\to128\div2+3=67$). 차례로 계산하면
+$43\to128\to67\to200\to103\to308\to157\to470\to238\to122\to64\to35\to104\to55$
+이다. $55$가 처음 나올 때까지 화살표를 세면 $13$개이므로 $13$번 반복해야 한다.
+\begin{flushright}정답 $13$\end{flushright}
+}
+\end{problem}
+
+%%%%%  2번  (KJMO 2022 10번 (한 자리 수 만들기))
+\begin{problem}{}
+어떤 자연수에서 시작하여 각 자리의 수들의 합을 구하고, 다시 그 수의 각 자리의 수들의 합을 구하고,
+이러한 과정을 반복하면 결국 한 자리 수를 얻게 된다. 이를 ``한 자리 수 만들기''라고 하자.
+예를 들어 \(54329\)의 각 자리의 수들을 모두 합하면 \(5+4+3+2+9=23\)이다.
+그리고 \(23\)의 각 자리의 수들을 모두 합하면 \(2+3=5\)이다.
+다음 수에 ``한 자리 수 만들기''를 적용하면 어떤 수를 얻는가?
+\[
+3\times5\times7\times9\times11\times13\times15\times17\times19
+\]
+\vfill
+\answerline
+\Answer{$9$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 10번 (정수)\par
+\textbf{정답풀이 : } 자연수 \(N\)의 각 자리의 수의 합을 \(S(N)\)이라 하면,
+\(10\equiv1\pmod 9\)이므로 \(N\)과 \(S(N)\)은 \(9\)로 나눈 나머지가 같다.\\
+따라서 한 자리 수 만들기를 반복해도 \(9\)로 나눈 나머지는 변하지 않고,
+마지막에 얻는 한 자리 수는 \(N\)을 \(9\)로 나눈 나머지(나머지가 \(0\)이면 \(9\))이다.\\
+주어진 곱은 \(9\)를 인수로 포함하므로 \(9\)의 배수이다.\\
+따라서 한 자리 수 만들기를 적용하면 \(9\)를 얻는다.
+\begin{flushright}
+  정답 $9$
+\end{flushright}
+}
+\end{problem}
+
+%%%%%  3번  (KJMO 2023 9번 (카드 조작 · 불변량))
+\begin{problem}{}
+자연수 \(1,2,3,\dots,99\)가 적힌 \(99\)개의 카드가 들어있는 상자에 다음 과정을 수행하였다.
+\begin{conditionbox}
+상자에서 세 장의 카드를 꺼내어 버리고, 세 카드에 적힌 수가 \(a\), \(b\), \(c\)였다면
+\(a+b+c-1\)이 적힌 새로운 카드를 상자에 추가한다.\\[2pt]
+상자에 세 장 이상의 카드가 남아있다면 위 과정을 반복하고, 그렇지 않다면 종료한다.
+\end{conditionbox}
+과정이 종료된 후, 상자에 한 장의 카드가 남았다. 이 카드에 적힌 수를 구하시오.
+(답안에는 \(1000\)으로 나눈 나머지를 쓰시오.)
+\vfill
+\answerline
+\Answer{$901$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 9번 (조합)\par
+\textbf{정답풀이 : } 한 번의 과정마다 카드 수는 세 장 줄고 한 장 늘어 모두 \(2\)장씩 감소한다.\\
+\(99\)장에서 \(1\)장이 남았으므로 과정은 \(\dfrac{99-1}{2}=49\)번 수행되었다.\\
+한 번의 과정마다 상자 속 카드에 적힌 수들의 합은 \(a+b+c\)가 빠지고 \(a+b+c-1\)이
+들어오므로 정확히 \(1\)씩 감소한다.\\
+처음 합은 \(1+2+\cdots+99=\dfrac{99\times100}{2}=4950\)이므로,
+마지막 카드에 적힌 수는 \(4950-49=4901\)이다.\\
+답안 기입 규칙에 따라 \(1000\)으로 나눈 나머지 \(901\)을 쓴다.
+\begin{flushright}
+  정답 $901$
+\end{flushright}
+}
+\end{problem}
+
+
+
+%% ##################################################################
+\typehead{유형 2. 자리 숫자와 복면산}{%
+  수를 자리별로 쪼개어 다루는 유형. 세로셈은 각 자리의 받아올림을 따지고,
+  곱셈식은 소인수분해로 후보를 좁힌다.}
+%% ##################################################################
+
+%%%%%  4번  (성대경시 원본 23번 [4점])
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 23번> (표준)}
+자연수 $48$과 이것의 두 배인 $96$에 있는 자리 숫자 $4$, $8$, $9$, $6$은 모두 서로 다릅니다.
+이와 같이 다음을 만족시키는 가장 큰 자연수 $N$을 $1000$으로 나눈 나머지는 얼마입니까?
+\begin{conditionbox}
+\centering 자연수 $N$과 이것의 두 배인 수에 있는 자리 숫자가 모두 서로 다릅니다.
+\end{conditionbox}
+\vfill
+\answerline
+\Answer{$651$}
+\Solution{%
+\textbf{출제의도 : } 자리 숫자의 개수로 범위를 좁힌 뒤 큰 자리부터 따져 볼 수 있는가?\par
+\textbf{정답풀이 : } $N$과 $2N$의 자리 숫자가 모두 다르므로 그 개수는 $10$을 넘을 수 없다.
+$N$이 다섯 자리이면 $2N$도 다섯 자리여야 하고($2N$이 여섯 자리면 숫자가 $11$개가 된다),
+이때 열 개의 숫자는 $0\sim9$를 한 번씩 쓴 것이다. 즉 $N\le49999$이므로 만의 자리는 $4$이다.
+천의 자리를 큰 것부터 따지면\\
+$\bullet$ $N=49\,\square\square\square$ : $2N\ge98000$이라 $2N$이 $9$로 시작 — $N$의 $9$와 겹친다.\\
+$\bullet$ $N=48\,9\square\square$ : $2N=978\square\square$ 또는 $979\square\square$ — $8$ 또는 $9$가 겹친다.\\
+$\bullet$ $N=48\,7\square\square$ : $2N=974\square\square$ 또는 $975\square\square$ — $7$이 겹친다.\\
+$\bullet$ $N=48\,6\square\square$ : $2N=972\square\square$ 또는 $973\square\square$ — 겹치지 않는다.\\
+쓴 숫자가 $4,8,6,9,7$이므로 남은 두 자리에는 $0,1,2,3,5$만 올 수 있다.
+십의 자리를 가장 큰 $5$로 두면 $N=4865d$, $2N=97300+2d$이고\\
+$d=3\Rightarrow2N=97306$($6$이 겹침), \quad $d=2\Rightarrow2N=97304$($4$가 겹침),\\
+$d=1\Rightarrow2N=97302$ — $4,8,6,5,1$과 $9,7,3,0,2$로 열 개가 모두 다르다. \ding{51}\\
+따라서 $N=48651$이고, $48651=1000\times48+651$이므로 나머지는 $651$이다.
+\begin{flushright}정답 $651$\end{flushright}
+}
+\end{problem}
+
+%%%%%  5번  (성대경시 원본 27번 [4점])
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 27번> (발전)}
+아래 그림은 네 자리 수에 세 자리 수를 더한 값이 $2026$임을 나타내는 세로셈입니다.
+$A$$\sim$$G$가 $0$, $1$, $2$, $\cdots$, $9$ 중에서 서로 다른 수를 나타낼 때,
+$B<E<F$인 덧셈식은 모두 몇 개입니까?
+\begin{center}
+$\begin{array}{c@{\;\;}c@{\;\;}c@{\;\;}c@{\;\;}c}
+   & A & B & C & D\\
+ + &   & E & F & G\\ \hline
+   & 2 & 0 & 2 & 6
+\end{array}$
+\end{center}
+\vfill
+\answerline
+\Answer{$10$}
+\Solution{%
+\textbf{출제의도 : } 세로셈의 각 자리에서 받아올림을 따져 경우를 빠짐없이 셀 수 있는가?\par
+\textbf{정답풀이 : } 네 자리 수가 $2026$보다 작으므로 $A=1$이다.
+일의 자리, 십의 자리, 백의 자리에서의 받아올림을 각각 $c_1$, $c_2$, $c_3$이라 하면
+\[
+\begin{aligned}
+D+G&=6+10c_1, &\qquad C+F+c_1&=2+10c_2,\\
+B+E+c_2&=10c_3, &\qquad 1+c_3&=2
+\end{aligned}
+\]
+이다. 넷째 식에서 $c_3=1$이므로 $B+E+c_2=10$이다.
+$c_2=0$이면 $C+F+c_1=2$인데 $F>E\ge2$이므로 불가능하다. 따라서 $c_2=1$이고
+\[ B+E=9,\qquad C+F+c_1=12,\qquad D+G=6+10c_1 \]
+이다. $B<E$, $A=1$, $E\ne0$이므로 $(B,E)$는 $(2,7)$, $(3,6)$, $(4,5)$뿐이다.\\
+$\bullet$ $(B,E)=(2,7)$ : $F=9$면 $C=3$($c_1=0$), 남은 수로 $D+G=6$ → $(0,6),(6,0)$.
+$F=8$이면 $C=4$($c_1=0$), $D+G=6$ → $(0,6),(6,0)$. \ $4$가지\\
+$\bullet$ $(B,E)=(3,6)$ : $F=7$, $C=5$($c_1=0$), $D+G=6$ → $(2,4),(4,2)$. \ $2$가지\\
+$\bullet$ $(B,E)=(4,5)$ : $F=9$면 $C=3$($c_1=0$), $D+G=6$ → $(0,6),(6,0)$.
+$F=8$이면 $C=3$($c_1=1$), $D+G=16$ → $(7,9),(9,7)$. \ $4$가지\\
+따라서 덧셈식은 모두 $4+2+4=10$개이다. 실제로
+$1230+796$, $1236+790$, $1240+786$, $1246+780$, $1352+674$,
+$1354+672$, $1430+596$, $1436+590$, $1437+589$, $1439+587$이다.
+\begin{flushright}정답 $10$\end{flushright}
+}
+\end{problem}
+
+%%%%%  6번  (KMO 2026 제40회 중등부 1차 가 4번 (세로셈 복면산))
+\begin{problem}{}
+한 자리 양의 정수 \(A\), \(B\), \(C\)가 다음 계산식을 만족할 때,
+\(A+B+C\)의 값을 구하여라.
+
+\par\centering
+\begin{tikzpicture}[x=9mm, y=9mm,
+    dbox/.style={draw, minimum size=6.5mm, inner sep=1pt}]
+  \node[dbox] at (2,2) {$A$};  \node[dbox] at (3,2) {$B$};
+  \node at (0.3,1) {$+$};
+  \node[dbox] at (1,1) {$B$};  \node[dbox] at (2,1) {$C$};  \node[dbox] at (3,1) {$A$};
+  \draw (0.45,0.55) -- (3.45,0.55);
+  \node[dbox] at (1,0.05) {$5$}; \node[dbox] at (2,0.05) {$0$}; \node[dbox] at (3,0.05) {$0$};
+\end{tikzpicture}
+\par
+
+\medskip
+(예를 들어, \fbox{$3$}\,\fbox{$1$}\,\fbox{$2$}는 \(312\)를 의미한다.)
+\vfill
+\answerline
+\Answer{$13$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 4번 (정수)\par
+\textbf{정답풀이 : } 주어진 식은 두 자리 수 \(\overline{AB}\)와 세 자리 수 \(\overline{BCA}\)의 합이
+\(500\)이라는 뜻이므로\\
+\((10A+B)+(100B+10C+A)=500,\qquad 11A+101B+10C=500\)\\
+이다. 양변을 \(10\)으로 나눈 나머지를 보면 \(11A+101B\equiv A+B\equiv0\pmod{10}\)이고
+\(1\le A,B\le9\)에서 \(2\le A+B\le18\)이므로\\
+\(A+B=10\)\\
+이다. \(A=10-B\)를 대입하면\\
+\(11(10-B)+101B+10C=500\ \Longrightarrow\ 110+90B+10C=500\ \Longrightarrow\ 9B+C=39\)\\
+\(1\le C\le9\)이므로 \(30\le9B\le38\), 즉 \(B=4\)이고 \(C=39-36=3\), \(A=10-4=6\)이다.\\
+(확인: \(64+436=500\))\\
+따라서 \(A+B+C=6+4+3=13\)
+\begin{flushright}
+  정답 $13$
+\end{flushright}
+}
+\end{problem}
+
+%%%%%  7번  (성대경시 원본 28번 [5점])
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 28번> (발전)}
+$0$ 또는 한 자리 수 $A$$\sim$$F$에 대하여 세 자리 수 두 개의 곱을
+$\overline{ABC}\times\overline{DEF}=778743$이라 할 때,
+$\overline{ABC}$와 $\overline{DEF}$의 차는 얼마입니까?
+\vfill
+\answerline
+\Answer{$198$}
+\Solution{%
+\textbf{출제의도 : } 큰 수를 소인수분해하여 세 자리 수 두 개의 곱으로 나눌 수 있는가?\par
+\textbf{정답풀이 : } $778743$을 소인수분해하면
+\[
+\begin{aligned}
+778743&=3\times259581=3^2\times86527\\
+      &=3^2\times7\times12361=3^2\times7\times47\times263
+\end{aligned}
+\]
+이다. $263$은 소수이므로 두 세 자리 수 중 어느 한쪽의 약수여야 하고,
+$263$에 곱해지는 수는 $3^2\times7\times47=2961$의 약수
+\[ 1,\;3,\;7,\;9,\;21,\;47,\;63,\;141,\;329,\;423,\;987,\;2961 \]
+중 하나이다. 이 중 $263\times d$가 세 자리 수인 것은 $d=1$, $d=3$뿐인데\\
+$\bullet$ $d=1$ : 한쪽이 $263$, 다른 쪽은 $2961$로 네 자리 수 — 불가능\\
+$\bullet$ $d=3$ : 한쪽이 $789$, 다른 쪽은 $2961\div3=987$ — 둘 다 세 자리 수 \ding{51}\\
+실제로 $789\times987=778743$이므로 구하는 차는 $987-789=198$이다.
+\begin{flushright}정답 $198$\end{flushright}
+}
+\end{problem}
+
+%%%%%  8번  (KJMO 2025 16번 (대칭수))
+\begin{problem}{}
+거꾸로 읽어도 원래 수와 같은 수를 대칭수라 하자. 예를 들어 $33$, $121$, $8998$은 대칭수이다.
+자연수 $2025$를 두 대칭수의 합으로 썼을 때, 두 대칭수 중에서 작은 수를 구하여라.
+\vfill
+\answerline
+\Answer{$474$}
+\Solution{%
+\textbf{출처 : } 2025년 한국주니어수학올림피아드(KJMO) 16번 (정수)\par
+\textbf{정답풀이 : } 두 대칭수가 모두 세 자리 이하이면 합이 \(999+999=1998<2025\)이므로,
+둘 중 하나는 네 자리 대칭수이다.\\
+\(2025\) 이하의 네 자리 대칭수는 \(\overline{1dd1}=1001+110d\ (d=0,\dots,9)\)와 \(2002\)뿐이다.\\
+\(2002\)이면 나머지가 \(2025-2002=23\)으로 대칭수가 아니다.\\
+\(\overline{1dd1}\)이면 나머지는 \(2025-(1001+110d)=1024-110d\)이고, \(d=0,\dots,9\)에 대해\\
+\(1024,\ 914,\ 804,\ 694,\ 584,\ 474,\ 364,\ 254,\ 144,\ 34\)\\
+중 대칭수는 \(d=5\)일 때의 \(474\)뿐이다.\\
+따라서 \(2025=1551+474\)가 유일한 표현이고, 작은 수는 \(474\)이다.\par
+\begin{flushright}정답 $474$\end{flushright}
+}
+\end{problem}
+
+
+
+%% ##################################################################
+\typehead{유형 3. 약수 \textperiodcentered\ 배수와 나머지}{%
+  두 식을 빼서 나누는 수가 어떤 수의 약수임을 끌어내거나,
+  곱 \textperiodcentered\ 최소공배수가 정해진 조건에서 약수의 짝을 찾는 유형.}
+%% ##################################################################
+
+%%%%%  9번  (성대경시 원본 25번 [4점])
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 25번> (표준)}
+다음을 만족시키는 두 자리 수 \kmosqbox 를 모두 더하면 얼마입니까?
+\begin{conditionbox}
+\centering $682$를 \kmosqbox 로 나눌 때의 나머지가 $464$를 \kmosqbox 로 나눌 때의
+나머지보다 $11$만큼 더 큽니다.
+\end{conditionbox}
+\vfill
+\answerline
+\Answer{$92$}
+\Solution{%
+\textbf{출제의도 : } 두 나눗셈의 차를 이용해 나누는 수가 어떤 수의 약수임을 알 수 있는가?\par
+\textbf{정답풀이 : } 구하는 두 자리 수를 $m$이라 하고
+$682=m\times q_1+r_1$, $464=m\times q_2+r_2$라 하면 $r_1=r_2+11$이다. 두 식을 빼면
+\[ 218=682-464=m\times(q_1-q_2)+(r_1-r_2)=m\times(q_1-q_2)+11 \]
+이므로 $m\times(q_1-q_2)=207$, 즉 $m$은 $207$의 약수이다.\\
+$207=3^2\times23$이므로 약수는 $1,\,3,\,9,\,23,\,69,\,207$이고 이 중 두 자리 수는 $23$과 $69$이다.\\
+$\bullet$ $m=23$ : $682=23\times29+15$, $464=23\times20+4$ — $15=4+11$ \ding{51}\\
+$\bullet$ $m=69$ : $682=69\times9+61$, $464=69\times6+50$ — $61=50+11$ \ding{51}\\
+따라서 구하는 합은 $23+69=92$이다.
+\begin{flushright}정답 $92$\end{flushright}
+}
+\end{problem}
+
+%%%%%  10번  (KJMO 2021 2교시 1번 (나머지가 모두 같음))
+\begin{problem}{}
+세 개의 수 \(196\), \(439\), \(952\)를 어떤 자연수 \(n\)으로 나누었더니 나머지가 모두 같았다.
+이런 조건을 만족하는 가장 큰 자연수 \(n\)은?
+\vfill
+\answerline
+\Answer{$27$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 1번 (정수)\par
+\textbf{정답풀이 : } 세 수를 \(n\)으로 나눈 나머지가 같으면 두 수의 차는 \(n\)으로 나누어떨어진다.\\
+\(439 - 196 = 243 = 3^5, \qquad 952 - 439 = 513 = 3^3 \times 19\)\\
+이므로 \(n\)은 두 차의 공약수, 즉 최대공약수 \(3^3 = 27\)의 약수이다.\\
+실제로 \(n = 27\)이면 \(196 = 27 \times 7 + 7\), \(439 = 27 \times 16 + 7\), \(952 = 27 \times 35 + 7\)로
+나머지가 모두 \(7\)로 같다.\\
+따라서 가장 큰 자연수는 \(n = 27\)이다.
+\begin{flushright}
+  정답 $27$
+\end{flushright}
+}
+\end{problem}
+
+%%%%%  11번  (KJMO 2021 1교시 2번 (최소공배수와 합))
+\begin{problem}{}
+최소공배수가 \(2064\)인 두 자연수의 합이 \(177\)이라면, 두 자연수의 차는 얼마인가?
+\vfill
+\answerline
+\Answer{$81$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 2번 (정수)\par
+\textbf{정답풀이 : } 두 자연수를 \(a\), \(b\)라 하면 각각은 최소공배수 \(2064 = 2^4 \times 3 \times 43\)의 약수이다.\\
+\(a + b = 177\)은 홀수이므로 두 수 중 하나는 홀수, 하나는 짝수이다.\\
+\(2064\)의 홀수 약수는 \(1, 3, 43, 129\)뿐이고, 각각에 대해 상대편 수는 \(176, 174, 134, 48\)이어야 한다.\\
+이 중 \(2064\)의 약수인 것은 \(48\)뿐이므로 두 수는 \(129\)와 \(48\)이다.\\
+실제로 \(129 = 3 \times 43\), \(48 = 2^4 \times 3\)이므로 최소공배수는 \(2^4 \times 3 \times 43 = 2064\)로 조건에 맞는다.\\
+따라서 두 자연수의 차는 \(129 - 48 = 81\)이다.
+\begin{flushright}
+  정답 $81$
+\end{flushright}
+}
+\end{problem}
+
+%%%%%  12번  (성대경시 원본 30번 [5점])
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 30번> (발전)}
+$A$$\sim$$F$는 서로 다른 한 자리 또는 두 자리 수이고, 아래 그림에서 삼각형의 세 변에 놓이는
+세 수의 곱이 $1764$로 모두 같습니다. $A$$\sim$$F$ 중의 한 수가 $98$일 때,
+$A+B+C+D+E+F$의 값 중에서 가장 큰 것은 얼마입니까?
+\begin{center}
+\begin{tikzpicture}[scale=0.92, line width=0.7pt]
+  \coordinate (Va) at (0,2.1);
+  \coordinate (Vc) at (-1.9,-1.2);
+  \coordinate (Ve) at (1.9,-1.2);
+  \coordinate (Vb) at (-0.95,0.45);
+  \coordinate (Vf) at (0.95,0.45);
+  \coordinate (Vd) at (0,-1.2);
+  \draw (Vc)--(Va)--(Ve)--(Vc);
+  \foreach \n/\lab in {Va/A, Vb/B, Vc/C, Vd/D, Ve/E, Vf/F}
+    { \draw[fill=white] (\n) circle (0.33); \node at (\n) {$\lab$}; }
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$240$}
+\Solution{%
+\textbf{출제의도 : } 마주 보는 수의 곱이 정해진다는 점과 크기 제한을 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } 세 꼭짓점이 $A$, $C$, $E$이고 각 변의 가운데 수가
+$B$(변 $AC$), $D$(변 $CE$), $F$(변 $EA$)이므로
+\[ A\times B\times C=C\times D\times E=E\times F\times A=1764=2^2\times3^2\times7^2 \]
+이다. 여섯 수가 모두 $99$ 이하이므로 $A\times C$, $C\times E$, $E\times A$는 모두
+$1764\div99=17.8\cdots$보다 커야 한다. 즉 $18$ 이상이다.
+$98=2\times7^2$이므로 $98$이 놓인 변의 나머지 두 수의 곱은 $1764\div98=18$이다.\\
+$\bullet$ $98$이 변의 가운데 수인 경우($B=98$이라 하자) : $A\times C=18$이고
+$D=\dfrac{1764}{C\times E}$, $F=\dfrac{1764}{E\times A}$가 모두 $99$ 이하의 자연수여야 한다.
+$(A,C)$가 $(1,18),(2,9),(3,6)$과 그 순서를 바꾼 것 중 하나이므로 $E$를 작은 수부터
+넣어 보면 $E=7$, $(A,C)=(3,6)$일 때 $D=\dfrac{1764}{42}=42$, $F=\dfrac{1764}{21}=84$로
+조건을 만족한다. 이때 합은 $3+98+6+42+7+84=240$이다.\\
+$\bullet$ $98$이 꼭짓점인 경우($A=98$이라 하자) : $B=\dfrac{18}{C}$, $F=\dfrac{18}{E}$이고
+$C\times E\ge18$이어야 한다. 조건을 만족하는 것은 $(C,E)=(2,18)$뿐이고
+이때 $(B,D,F)=(9,49,1)$, 합은 $98+9+2+49+18+1=177$이다.\\
+따라서 가장 큰 값은 $240$이다. 실제로
+$3\times98\times6=1764$, $6\times42\times7=1764$, $7\times84\times3=1764$이다.
+\begin{flushright}정답 $240$\end{flushright}
+}
+\end{problem}
+
+
+
+%% ##################################################################
+\typehead{유형 4. 분수와 나눗셈}{%
+  분수를 자연수 조건과 함께 다루는 유형. 식을 정리해 나누어떨어짐 조건으로
+  바꾼 뒤, 후보를 큰 것부터 또는 작은 것부터 좁혀 간다.}
+%% ##################################################################
+
+%%%%%  13번  (성대경시 원본 26번 [4점])
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 26번> (표준)}
+서로 다른 한 자리 자연수 $A$, $B$, $C$에 대하여 대분수와 자연수의 나눗셈식
+$A\dfrac{3}{B}\div C=\dfrac{7}{8}$이 있습니다. $\dfrac{3}{B}$이 기약분수일 때,
+$A$, $B$, $C$로 만들 수 있는 세 자리 수 $\overline{ABC}$ 중에서 가장 큰 것과
+가장 작은 것의 차는 얼마입니까?
+\vfill
+\answerline
+\Answer{$343$}
+\Solution{%
+\textbf{출제의도 : } 대분수 나눗셈을 식으로 바꾸고 나누어떨어짐을 따질 수 있는가?\par
+\textbf{정답풀이 : } $\dfrac{3}{B}$이 진분수이면서 기약분수이므로 $B>3$이고 $B$는 $3$의 배수가 아니다.
+즉 $B$는 $4$, $5$, $7$, $8$ 중 하나이다. 주어진 식은 $A+\dfrac{3}{B}=\dfrac{7C}{8}$이다.\\
+$\bullet$ $B=4$ : $\dfrac{4A+3}{4}=\dfrac{7C}{8}$에서 $7C=2(4A+3)$. $7$이 $4A+3$을 나누므로
+$A=1$($C=2$) 또는 $A=8$($C=10$ — 한 자리가 아니다). $\Rightarrow(A,B,C)=(1,4,2)$\\
+$\bullet$ $B=5$ : $35C=8(5A+3)$에서 $5$가 $5A+3$을 나누어야 하는데 불가능하다.\\
+$\bullet$ $B=7$ : $49C=8(7A+3)$에서 $7$이 $7A+3$을 나누어야 하는데 불가능하다.\\
+$\bullet$ $B=8$ : $\dfrac{8A+3}{8}=\dfrac{7C}{8}$에서 $7C=8A+3$. $C=5$일 때 $A=4$.
+$\Rightarrow(A,B,C)=(4,8,5)$\\
+실제로 $1\dfrac34\div2=\dfrac74\div2=\dfrac78$, $4\dfrac38\div5=\dfrac{35}{8}\div5=\dfrac78$이다.\\
+따라서 $\overline{ABC}$는 $142$ 또는 $485$이고, 그 차는 $485-142=343$이다.
+\begin{flushright}정답 $343$\end{flushright}
+}
+\end{problem}
+
+%%%%%  14번  (KJMO 2023 1번 (연분수))
+\begin{problem}{}
+자연수 \(a,b,c,d\)에 대하여 다음 등식이 성립할 때, 곱 \(abcd\)의 값을 구하시오.
+\[
+a+\dfrac{1}{\,b+\dfrac{1}{\,c+\dfrac{1}{d}\,}\,}=\dfrac{29}{24}
+\]
+\vfill
+\answerline
+\Answer{$16$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 1번 (정수)\par
+\textbf{정답풀이 : } \(b,c,d\)가 자연수이므로 \(b+\dfrac{1}{c+\frac{1}{d}}>1\)이고, 따라서 둘째 항은 \(0\)과 \(1\) 사이의 수이다.\\
+\(\dfrac{29}{24}=1+\dfrac{5}{24}\)이므로 \(a=1\)이고 \(b+\dfrac{1}{c+\frac{1}{d}}=\dfrac{24}{5}\)이다.\\
+\(\dfrac{24}{5}=4+\dfrac{4}{5}\)이고 \(\dfrac{1}{c+\frac{1}{d}}<1\)이므로 \(b=4\), \(c+\dfrac{1}{d}=\dfrac{5}{4}\)이다.\\
+\(\dfrac{5}{4}=1+\dfrac{1}{4}\)이므로 \(c=1\), \(d=4\)이다.\\
+따라서 \(abcd=1\times4\times1\times4=16\)이다.
+\begin{flushright}
+  정답 $16$
+\end{flushright}
+}
+\end{problem}
+
+%%%%%  15번  (KJMO 2023 12번 (단위분수의 합))
+\begin{problem}{}
+두 자연수 \(m\)과 \(n\)에 대하여 \(\dfrac{1}{m}+\dfrac{1}{n}=\dfrac{3}{10}\)이 성립할 때,
+가장 큰 \(m\)의 값은?
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 12번 (정수)\par
+\textbf{정답풀이 : } 양변에 \(10mn\)을 곱하면 \(10n+10m=3mn\), 즉 \(3mn-10m-10n=0\)이다.\\
+양변에 \(3\)을 곱해 정리하면 \((3m-10)(3n-10)=100\)이다.\\
+\(3m-10\)은 \(3\)으로 나눈 나머지가 \(2\)인 \(100\)의 약수이므로 \(2,\ 5,\ 20,\ 50\) 중 하나이다.\\
+\(m\)이 가장 크려면 \(3m-10=50\)이어야 하고, 이때 \(m=20\), \(3n-10=2\)에서 \(n=4\)이다.\\
+검산: \(\dfrac{1}{20}+\dfrac{1}{4}=\dfrac{1+5}{20}=\dfrac{3}{10}\)이다. 따라서 가장 큰 \(m\)은 \(20\)이다.
+\begin{flushright}
+  정답 $20$
+\end{flushright}
+}
+\end{problem}
+
+
+
+%% ##################################################################
+\typehead{유형 5. 경우의 수 세기}{%
+  도형이나 배열에서 방법의 수를 세는 유형. 경우를 나누어 더하거나,
+  한 칸씩 줄여 앞선 결과로 되돌리며 빠짐없이 센다.}
+%% ##################################################################
+
+%%%%%  16번  (성대경시 원본 21번 [4점])
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 21번> (기본)}
+아래 그림과 같은 정육각형 $\mathrm{ABCDEF}$의 꼭짓점 $3$개를 연결하여 삼각형을 모두 몇 개
+그릴 수 있습니까? (단, 모양과 크기가 같은 삼각형이라도 꼭짓점이 다르면 다른 것으로 봅니다.)
+\begin{center}
+\begin{tikzpicture}[scale=0.85, line width=0.7pt]
+  \coordinate (Pa) at (120:1.6);
+  \coordinate (Pb) at (180:1.6);
+  \coordinate (Pc) at (240:1.6);
+  \coordinate (Pd) at (300:1.6);
+  \coordinate (Pe) at (0:1.6);
+  \coordinate (Pf) at (60:1.6);
+  \draw (Pa)--(Pb)--(Pc)--(Pd)--(Pe)--(Pf)--cycle;
+  \filldraw (Pa) circle (1.4pt); \node[above left]  at (Pa) {$\mathrm{A}$};
+  \filldraw (Pb) circle (1.4pt); \node[left]        at (Pb) {$\mathrm{B}$};
+  \filldraw (Pc) circle (1.4pt); \node[below left]  at (Pc) {$\mathrm{C}$};
+  \filldraw (Pd) circle (1.4pt); \node[below right] at (Pd) {$\mathrm{D}$};
+  \filldraw (Pe) circle (1.4pt); \node[right]       at (Pe) {$\mathrm{E}$};
+  \filldraw (Pf) circle (1.4pt); \node[above right] at (Pf) {$\mathrm{F}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출제의도 : } 서로 다른 $6$개에서 $3$개를 고르는 방법의 수를 셀 수 있는가?\par
+\textbf{정답풀이 : } 정육각형의 여섯 꼭짓점은 모두 한 원 위에 있으므로 어느 세 점도
+한 직선 위에 있지 않다. 따라서 꼭짓점 $3$개를 고르기만 하면 그 세 점은 반드시 삼각형을 이룬다.\\
+$6$개에서 $3$개를 고르는 방법의 수는
+\[ \frac{6\times5\times4}{3\times2\times1}=20 \]
+이므로 그릴 수 있는 삼각형은 $20$개이다.
+\begin{flushright}정답 $20$\end{flushright}
+}
+\end{problem}
+
+%%%%%  17번  (KJMO 2025 6번 (영역 색칠))
+\begin{problem}{}
+다음 그림의 영역 여섯 개를 빨간색, 노란색, 파란색으로 칠하려고 한다.
+같은 색은 여러 번 사용할 수 있지만, 변을 공유하는 영역은 서로 다른 색으로 칠할 때
+전체 영역을 칠할 수 있는 방법의 수는 몇 가지인가?
+
+\par\centering
+\begin{tikzpicture}[scale=0.9, line width=0.6pt]
+  \draw (-2,0) arc[start angle=225, end angle=45, radius=1.4142];
+  \draw (0,2) arc[start angle=135, end angle=-45, radius=1.4142];
+  \draw (2,0) -- (0,-2) -- (-2,0);
+  \draw (-2,0) -- (2,0);
+  \draw (0,2) -- (0,-2);
+  \draw (-2,0) -- (0,2) -- (2,0);
+\end{tikzpicture}
+\par
+\vfill
+\answerline
+\Answer{$72$}
+\Solution{%
+\textbf{출처 : } 2025년 한국주니어수학올림피아드(KJMO) 6번 (조합)\par
+\textbf{정답풀이 : } 그림은 마름모(정사각형)와 그 윗변 두 개에 붙은 반원 두 개로 이루어져 있다.
+영역은 왼쪽 반원 \(L\), 오른쪽 반원 \(R\), 그리고 마름모 안의 네 삼각형
+(위왼 \(P\), 위오 \(Q\), 아래오 \(S\), 아래왼 \(T\))이다.\\
+인접 관계는 \(P\)-\(Q\)-\(S\)-\(T\)-\(P\)의 사이클과 \(L\)-\(P\), \(R\)-\(Q\)뿐이다.
+(\(L\)과 \(R\), \(P\)와 \(S\) 등은 한 점에서만 만나므로 인접이 아니다.)\\
+먼저 사이클 \(P,Q,S,T\)를 세 가지 색으로 칠하자. \(P\)는 \(3\)가지,
+\(Q\)와 \(T\)는 각각 \(P\)와 다르게 \(2\)가지씩인데,
+\(Q\)와 \(T\)가 같은 색이면(2가지) \(S\)는 \(2\)가지, 다르면(2가지) \(S\)는 \(1\)가지이므로\\
+\(3\times(2\times2+2\times1)=18\)가지이다.\\
+반원 \(L\)은 \(P\)와 다르게 \(2\)가지, \(R\)은 \(Q\)와 다르게 \(2\)가지이므로\\
+전체 방법의 수는 \(18\times2\times2=72\)가지이다.
+\begin{flushright}
+  정답 $72$
+\end{flushright}
+}
+\end{problem}
+
+%%%%%  18번  (KJMO 2021 1교시 4번 (타일링))
+\begin{problem}{}
+가로의 길이가 \(8\), 세로의 길이가 \(2\)인 직사각형 모양의 벽이 있다. 그림과 같이
+변의 길이가 각각 \(1\)과 \(2\)인 직사각형 모양의 타일 여덟 개를 이용해 벽을 빈틈없이
+채우려고 한다. 가능한 방법은 모두 몇 가지인가? (단, 타일을 \(90^\circ\) 돌려 사용할 수도 있다.)
+
+\par\centering
+\begin{tikzpicture}[x=0.75cm, y=0.75cm, line width=0.6pt]
+  \draw (0,0) rectangle (8,2);
+  \node[below] at (4,0) {$8$};
+  \node[right] at (8,1) {$2$};
+  \draw (3,-1.6) rectangle (5,-0.6);
+  \node[below] at (4,-1.6) {$2$};
+  \node[right] at (5,-1.1) {$1$};
+\end{tikzpicture}
+\par
+\vfill
+\answerline
+\Answer{$34$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 4번 (조합)\par
+\textbf{정답풀이 : } 가로 길이가 \(n\), 세로 길이가 \(2\)인 벽을 채우는 방법의 수를 \(f(n)\)이라 하자.\\
+벽의 왼쪽 끝을 보면 두 가지 경우뿐이다.\\
+(i) 세로로 세운 타일 한 개로 채우는 경우: 남은 부분은 가로 \(n-1\)인 벽이므로 \(f(n-1)\)가지.\\
+(ii) 가로로 눕힌 타일 두 개를 위아래로 겹쳐 채우는 경우: 남은 부분은 가로 \(n-2\)인 벽이므로 \(f(n-2)\)가지.\\
+따라서 \(f(n) = f(n-1) + f(n-2)\)이고, \(f(1) = 1\), \(f(2) = 2\)에서\\
+\(f(3) = 3,\ f(4) = 5,\ f(5) = 8,\ f(6) = 13,\ f(7) = 21,\ f(8) = 34\)\\
+이다. 가능한 방법은 모두 \(34\)가지이다.
+\begin{flushright}
+  정답 $34$
+\end{flushright}
+}
+\end{problem}
+
+%%%%%  19번  (성대경시 원본 29번 [5점])
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 29번> (발전)}
+아래 그림에서 점 $\mathrm{A}$를 출발하여 $\bigcirc$가 표시된 점을 지나 선을 따라
+점 $\mathrm{B}$까지 가려고 합니다. 출발점과 도착점을 제외하고 점 $5$개를 지나는 서로 다른
+방법은 모두 몇 가지입니까? (단, 모든 선과 점은 한 번씩만 지나갈 수 있습니다.)
+\begin{center}
+\begin{tikzpicture}[scale=0.78, line width=0.7pt]
+  \draw (0,0)--(4,0)--(4,-4)--(0,-4)--cycle;
+  \draw (0,0)--(4,-4);  \draw (4,0)--(0,-4);
+  \draw (2,0)--(4,-2)--(2,-4)--(0,-2)--cycle;
+  \foreach \x/\y in {0/0, 2/0, 4/0, 1/-1, 3/-1, 0/-2, 2/-2, 4/-2, 1/-3, 3/-3, 0/-4, 2/-4, 4/-4}
+    \filldraw (\x,\y) circle (2.4pt);
+  \draw (1,-1) circle (5.5pt);
+  \node[left=3pt]  at (0,-2) {$\mathrm{A}$};
+  \node[right=3pt] at (4,-2) {$\mathrm{B}$};
+\end{tikzpicture}
+\end{center}
+\vfill
+\answerline
+\Answer{$15$}
+\Solution{%
+\textbf{출제의도 : } 점과 선을 한 번씩만 쓰는 경로를 조건에 맞게 빠짐없이 셀 수 있는가?\par
+\textbf{정답풀이 : } 그림의 $13$개 점에 아래와 같이 이름을 붙이자
+($\mathrm{M}$이 $\bigcirc$로 표시된 점, $\mathrm{G}$가 한가운데 점이다).
+\begin{center}\pathfiglabeled\end{center}
+지나는 점이 $\mathrm{A}$, $\mathrm{B}$와 그 사이 $5$개이므로 점은 모두 $7$개,
+곧 선은 $6$개를 지나는 경로이고 반드시 $\mathrm{M}$을 지나야 한다.
+$\mathrm{R}$로 첫걸음을 떼면 남은 $5$걸음으로 $\mathrm{M}$을 거쳐 $\mathrm{B}$에
+닿을 수 없으므로 제외된다.\par
+$\bullet$ 첫걸음 $\mathrm{A}\to\mathrm{M}$ ($7$가지)\\
+\quad $\mathrm{AMGNTQB}$, $\mathrm{AMGWUSB}$, $\mathrm{AMGVUSB}$, $\mathrm{AMGVUWB}$,\\
+\quad $\mathrm{AMTNGWB}$, $\mathrm{AMPTNQB}$, $\mathrm{AMPTQNB}$\par
+$\bullet$ 첫걸음 $\mathrm{A}\to\mathrm{V}$ ($2$가지)\\
+\quad $\mathrm{AVGMTNB}$, $\mathrm{AVGMTQB}$\par
+$\bullet$ 첫걸음 $\mathrm{A}\to\mathrm{P}$ ($6$가지)\\
+\quad $\mathrm{APMGNQB}$, $\mathrm{APMGWSB}$, $\mathrm{APMTNQB}$, $\mathrm{APMTQNB}$,\\
+\quad $\mathrm{APTMGNB}$, $\mathrm{APTMGWB}$\par
+따라서 방법은 모두 $7+2+6=15$가지이다.
+\begin{flushright}정답 $15$\end{flushright}
+}
+\end{problem}

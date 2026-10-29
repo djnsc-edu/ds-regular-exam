@@ -41,16 +41,23 @@ contents/
   midkmo/            → 영재반 회차 파일 round01.tex ~ round06.tex
     roundNN-meta.tex → 회차별 설정(시험 시간·유의사항) 재정의, 있으면 exam.tex 가 읽는다
     sources/         → 직접 만든 문제 소스 보관 폴더 (세트당 한 .tex)
+  placement/         → 배치고사 문항 파일 elem.tex(초등 20문항), mid1-1.tex ~ mid3-2.tex
+    sources/         → 배치고사 교과 문항 (한 문제당 한 .tex, <과정>-NN.tex)
+    figs/            → 중1-2 과정 KMA 문항의 그림
 exam-<학기>-r<NN>.tex → 회차 하나를 단독 컴파일하는 래퍼
+특강-<이름>.tex       → 학기·회차에 매이지 않는 단발 특강 교재 (시험지가 아니므로 자체 드라이버)
+배치고사-<과정>.tex   → 과정별(초등, 중1-1 ~ 중3-2) 배치고사 시험지 래퍼 (자체 드라이버, 문항은 contents/placement/)
 preamble/fonts/      → Pretendard 폰트 (SIL OFL 1.1)
 assets/              → 표지·배경 로고 이미지
 scripts/
   build.ps1          → 일괄 빌드 스크립트
+  build-placement.ps1 → 배치고사 7부 빌드 (초등 + 중1-1 ~ 중3-2)
   merge.py           → 학기별·전과정 합본 PDF 생성
   genrounds.py       → midkmo 회차 생성기 (KMO문제은행에서 뽑아 조판)
 output/              → 빌드 결과 PDF (git 에는 올리지 않음, .gitignore)
   mid1-1/ … mid3-2/    학기별 폴더, <학기>-r<회차>.pdf
   merged/              합본 PDF
+  placement/           배치고사-<과정>.pdf
 _archive/            → 폐기한 학년별(mid1~high3) 회차·래퍼 보관
 ```
 
@@ -68,6 +75,79 @@ python scripts\merge.py          # 학기별 합본 + 전과정 합본
 `build.bat` 을 더블클릭해도 같은 스크립트가 돌아갑니다. 결과 PDF 는 `output/<학기>/<학기>-r<회차>.pdf`
 로 나오며, `output/` 은 커밋 대상이 아니므로 클론한 뒤에는 위 명령으로 직접 빌드하세요.
 XeLaTeX(TeX Live / MiKTeX)과 Python 3 이 필요합니다.
+
+## 특강 교재
+
+학기·회차에 매이지 않는 단발 자료는 루트의 `특강-<이름>.tex` 로 두고 **자체 드라이버**로 컴파일합니다.
+`exam.tex` 는 학기 키와 회차를 요구하는 데다 시험지 규격(시험 시간 상자·성명/수험 번호 칸·유의사항·
+「시험지 끝」 면)을 강제하므로, **시험지가 아닌 교재는 exam.tex 를 쓰지 않습니다.**
+표지·머리글·해설 표제를 특강 파일 안에서 직접 만들고, 문항 조판(`problem`/`\Answer`/`\Solution`)과
+배경 로고만 `mogosa.sty` 를 그대로 씁니다.
+
+| 파일 | 내용 | 문항 |
+|---|---|---|
+| `특강-성대경시-1회.tex` | 「영재반 성대경시 특강 1회」 — 성대경시 초등부 기출 9 + KMO·KJMO 기출 10, 5개 유형 | 19 |
+
+교재에는 **배점을 넣지 않습니다.** 시험지가 아니므로 문항에 `\probpoints` 를 쓰지 않고,
+난이도는 `problem` 첫 인자 끝의 `(기본)/(표준)/(발전)` 으로만 두어 해설에만 나오게 합니다.
+
+```powershell
+xelatex -interaction=nonstopmode -output-directory=output\special 특강-성대경시-1회.tex
+```
+
+`-output-directory` 에 한글 경로를 주면 xelatex 이 `putenv` 에서 죽으므로 `output\special` 처럼
+ASCII 경로를 씁니다. 문항 소스는 `contents/midkmo/sources/` 에 있고, 그대로 `midkmo` 회차에
+`\input` 해 쓸 수도 있습니다.
+
+로고는 도성학원 CI 를 씁니다 — `assets/logo-doseong.png`(표지, 마크 + 「도성학원」 글자),
+`assets/logo-doseong-watermark.png`(문제 면 배경). 배경은 글자 없이 **마크만** 넣습니다:
+`assets/logo-doseong-mark.png`(표지 로고에서 글자를 잘라 낸 것)를
+`python scripts\make_watermark.py 0.07 assets/logo-doseong-mark.png assets/logo-doseong-watermark.png`
+로 옅게(불투명도 0.07) 만든 파일입니다. 정기고사 쪽은 기존 `assets/logo-ca*.png` 를 그대로 씁니다.
+
+## 배치고사 (초등 1부 + 중등 과정별 6부)
+
+신입생 반 편성용 **「도성 배치고사」** 입니다. 초등학생은 초등 과정을, 중학생은 어느 학기 진도까지 나갔는지에 따라
+여섯 과정 중 하나를 치릅니다. 전 문항 단답형이며 답은 모두 수입니다.
+
+| 과정 | 래퍼 | 문항 파일 | 문항 · 시간 | 대상 |
+|---|---|---|---|---|
+| 초등 | `배치고사-초등.tex` | `contents/placement/elem.tex` | **20문항 · 80분** | 초등학생 (초4 ~ 초6 · 예비 중1) |
+| 중1-1 | `배치고사-중1-1.tex` | `contents/placement/mid1-1.tex` | 10문항 · 60분 | 중1-1 진도까지 나간 학생 |
+| 중1-2 | `배치고사-중1-2.tex` | `contents/placement/mid1-2.tex` | **20문항 · 80분** | 중1-2 진도까지 나간 학생 |
+| 중2-1 | `배치고사-중2-1.tex` | `contents/placement/mid2-1.tex` | 10문항 · 60분 | 중2-1 진도까지 나간 학생 |
+| 중2-2 | `배치고사-중2-2.tex` | `contents/placement/mid2-2.tex` | 10문항 · 60분 | 중2-2 진도까지 나간 학생 |
+| 중3-1 | `배치고사-중3-1.tex` | `contents/placement/mid3-1.tex` | 10문항 · 60분 | 중3-1 진도까지 나간 학생 |
+| 중3-2 | `배치고사-중3-2.tex` | `contents/placement/mid3-2.tex` | 10문항 · 60분 | 중학교 전 과정을 마친 학생 |
+
+**10문항 과정**(중1-1 · 중2-1 ~ 중3-2)은 100점 만점에 1~3번 8점 · 4~8번 10점 · 9~10번 13점이고 구성이 같습니다 —
+**1~3번 교과 범위 자체 출제** → **4~5번 사고력**(성대경시 초등부·KJMO) → **6~8번 KJMO·KMO** → **9~10번 KMO 중등부 1차**.
+교과 문항은 `contents/placement/sources/<과정>-NN.tex` 에 한 문제당 한 파일로 두고 문항 파일에서 `\input` 하며,
+4~10번은 `contents/midkmo/` 회차 파일의 블록을 그대로 복사해 배점만 바꾼 것입니다(어느 회차의 몇 번인지는
+문항 파일 머리 주석에, 출처는 해설 첫 줄에 있습니다). 기출은 **해당 과정까지의 교과 지식만으로 풀리는 문항**을 골랐습니다.
+
+**중1-2 과정은 20문항**이며 초등 KMA 에서 KMO 까지 계단식으로 올라갑니다 —
+**1~4번 2025 KMA 한국수학학력평가(하반기) 초5 기출**(각 3점, 원본 25·26·27·30번)
+→ **5~9번 KMA 초6 기출**(각 4점, 원본 20·22·26·29·30번) → **10~15번 KMA 중1 기출**(각 5점, 원본 14·19·21·22·28·30번)
+→ **16~17번 성대경시 초등부**(각 6점) → **18~19번 2025 KJMO**(각 8점) → **20번 KMO 중등부 1차 소문제형**(10점 = 3+3+4).
+KMA 문항은 원본 PDF에 그림만 있어 중1 문항의 그림은 300dpi 로 캡처해 `contents/placement/figs/kma-NN.png` 에 두었고,
+초5·초6 문항은 그림 없는 것만 골랐습니다. 문제 글은 옮겨 적고 해설은 직접 썼으며, 원문의 ㉠㉡·☆△□ 기호는 폰트에 없어
+$a$, $b$, $A$, $B$ … 로 바꿔 실었습니다.
+
+**초등 과정은 20문항**이며 2025 KMA 한국수학학력평가(하반기) 초4·초5·초6 기출만으로 계단식 구성입니다 —
+**1~6번 초4 기출**(각 3점, 원본 17·24·21·27·28·26번) → **7~12번 초5 기출**(각 5점, 원본 14·20·24·21·22·29번)
+→ **13~16번 초6 기출**(각 6점, 원본 14·18·23·19번) → **17~20번 초6 기출**(각 7점, 원본 25·21·24·27번).
+그림은 캡처 대신 TikZ 로 다시 그렸고, 중1-2 과정에 이미 실린 초5·초6 문항은 피했습니다. 해설은 초등 교과 용어(□, 비례배분, 평균)로 썼습니다.
+
+```powershell
+scripts\build-placement.ps1          # 일곱 과정 전부 → output\placement\배치고사-<과정>.pdf
+scripts\build-placement.ps1 초등     # 초등 과정만
+scripts\build-placement.ps1 중2-1    # 한 과정만
+```
+
+특강 교재와 같은 이유로 `exam.tex` 는 쓰지 않고, 래퍼가 `mogosa.sty` 의 시험지 규격(표지·시험 시간
+상자·성명/수험 번호 칸·유의사항·「시험지 끝」 면)만 가져다 씁니다. 표지에는 「수학 영역 (중2-1 과정)」처럼
+과정이 찍히고(`\examgrade`), 로고는 특강과 같은 도성학원 CI(배경은 글자 없는 마크만)입니다.
 
 ## 문제 소스 형식 (실전N제 포맷)
 

@@ -5,9 +5,11 @@
 흰 바탕에 미리 옅게 합성한 불투명 PNG를 만들어 쓴다. 어디서 열어도 결과가 같다.
 
 사용:
-  python scripts/make_watermark.py            # 불투명도 0.3 (투명도 70%)
-  python scripts/make_watermark.py 0.15       # 더 연하게
-결과: assets/logo-ca-watermark.png
+  python scripts/make_watermark.py                 # logo-ca.png → logo-ca-watermark.png, 불투명도 0.3
+  python scripts/make_watermark.py 0.15            # 더 연하게
+  python scripts/make_watermark.py 0.07 assets/logo-doseong-mark.png assets/logo-doseong-watermark.png
+                                                   # 도성학원 마크(글자 없는 로고)로 배치고사·특강용 배경 만들기
+결과: 세 번째 인자(없으면 assets/logo-ca-watermark.png)
 """
 import os
 import sys
@@ -21,6 +23,10 @@ SRC = os.path.join(ROOT, "assets", "logo-ca.png")
 DST = os.path.join(ROOT, "assets", "logo-ca-watermark.png")
 
 opacity = float(sys.argv[1]) if len(sys.argv) > 1 else 0.3
+if len(sys.argv) > 2:
+    SRC = os.path.join(ROOT, sys.argv[2])
+if len(sys.argv) > 3:
+    DST = os.path.join(ROOT, sys.argv[3])
 if not 0 < opacity <= 1:
     raise SystemExit("불투명도는 0 초과 1 이하여야 합니다: %r" % opacity)
 
@@ -33,4 +39,4 @@ faded = Image.blend(Image.new("RGB", logo.size, (255, 255, 255)), flat, opacity)
 faded.save(DST)
 
 print("작성: %s" % os.path.relpath(DST, ROOT))
-print("  원본 %s, 불투명도 %.2f (투명도 %.0f%%)" % (logo.size, opacity, (1 - opacity) * 100))
+print("  원본 %s %s, 불투명도 %.2f (투명도 %.0f%%)" % (os.path.relpath(SRC, ROOT), logo.size, opacity, (1 - opacity) * 100))

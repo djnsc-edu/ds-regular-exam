@@ -1,0 +1,579 @@
+% ========================================================================
+%  contents/placement/mid1-2.tex — 도성 배치고사 · 중1-2 과정 (20문항 · 80분 · 100점 만점)
+%  대상: 중학교 1학년 2학기 진도까지 나간 학생 (중위권 이상 입반 전제)
+%  교과 범위: 기본 도형 · 작도와 합동 · 평면도형 · 입체도형 (+ 중1-1 전체, 초등 5·6학년)
+%
+%  초등 KMA 로 시작해 KMO 로 끝나는 계단식 구성. 80분에 풀 수 있는 양으로 맞추고,
+%  하위권 변별용 기본 문항 대신 중위~상위를 가르는 문항으로 채운다.
+%    1~4번   : 2025 KMA 한국수학학력평가(하반기) 초5  25·26·27·30번            — 각 3점 (12)
+%    5~9번   : 2025 KMA 한국수학학력평가(하반기) 초6  20·22·26·29·30번         — 각 4점 (20)
+%    10~15번 : 2025 KMA 한국수학학력평가(하반기) 중1  14·19·21·22·28·30번      — 각 5점 (30)
+%              (KMA 원본 PDF에 그림만 있고 소스가 없어 그림은 PDF에서 캡처: figs/kma-NN.png,
+%               문제 글은 옮겨 적고 해설은 직접 작성. 초5·초6 문항은 그림 없는 것만 골랐다.
+%               원문의 ㉠㉡…·☆△□ 기호는 폰트에 없어 $a$, $b$, $A$, $B$… 로 바꿔 실었다.)
+%    16~17번 : 성대경시 초등부 원본 25·27번                                   — 각 6점 (12)
+%              (contents/midkmo/sources/성대경시-초등-01.tex 9·5번 그대로)
+%    18~19번 : 2025 KJMO 3·5번                                              — 각 8점 (16)
+%              (contents/midkmo/round01.tex 3·6번 그대로, 배점만 변경)
+%    20번    : 2025 제39회 KMO 중등부 1차 9번을 소문제형 (1) 3점 (2) 3점 (3) 4점으로 재구성 — 10점
+%              (답란은 \answerlines{3})
+%  정답 : 9 | 591 | 14 | 20 | 175 | 81 | 23 | 40 | 20 | 28 | 279 | 14 | 27 | 70 | 8 | 92 | 10 | 39 | 792 | 11/2/32
+% ========================================================================
+
+\providecommand{\kmosqbox}{\framebox[3.0mm]{\rule{0pt}{3.0mm}}}
+
+% 1번 [3점] — 2025 KMA 한국수학학력평가(하반기) 초5 · 25번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 초5 \textperiodcentered\ 25번> (표준)}
+연속하는 세 개의 소수 한 자리 수를 곱한 결과가 $9\kmosqbox.\kmosqbox 9$일 때,
+\kmosqbox\ 안에 들어갈 숫자들의 합은 얼마입니까?
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$9$}
+\Solution{%
+\textbf{출제의도 : } 곱의 크기를 어림하여 범위를 좁힌 뒤 소수의 곱셈으로 확인할 수 있는가?\par
+\textbf{정답풀이 : } 세 수의 곱이 $90$ 이상 $100$ 미만이다. $4.4\times4.4\times4.4=85.184$, $4.7\times4.7\times4.7=103.823$이므로
+가운데 수는 $4.5$ 또는 $4.6$이다.\\
+$\bullet$ 가운데 수가 $4.5$ : $4.4\times4.5\times4.6=91.08$ — 소수 둘째 자리가 $9$가 아니다.\\
+$\bullet$ 가운데 수가 $4.6$ : $4.5\times4.6\times4.7=97.29$ \ding{51}\\
+따라서 $9\kmosqbox.\kmosqbox 9=97.29$이고 구하는 합은 $7+2=9$이다.
+\begin{flushright}정답 $9$\end{flushright}
+}
+\end{problem}
+
+% 2번 [3점] — 2025 KMA 한국수학학력평가(하반기) 초5 · 26번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 초5 \textperiodcentered\ 26번> (표준)}
+수아네 학교 학생들이 현장체험학습을 가려고 합니다. 아래 설명을 보고 학생 수는 모두 몇 명인지 구하시오.
+\begin{conditionbox}
+선생님 $25$명과 학생들이 함께 $28$인승 버스를 타려면 버스 $22$대가 필요합니다.\par
+현장 체험 장소에서 학생들이 의자에 $5$명씩 앉으려면 의자 $119$개가 필요합니다. 선생님은 의자에 앉지 않습니다.
+\end{conditionbox}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$591$}
+\Solution{%
+\textbf{출제의도 : } 「$n$대가 필요하다」는 조건을 범위로 바꾸어 두 범위의 공통 부분을 찾을 수 있는가?\par
+\textbf{정답풀이 : } 학생 수를 $x$명이라 하자.\\
+버스 $21$대에는 다 못 타고 $22$대에는 탈 수 있으므로
+$28\times21<25+x\le28\times22$, 즉 $588<25+x\le616$에서 $563<x\le591$이다.\\
+의자 $118$개에는 다 못 앉고 $119$개에는 앉을 수 있으므로
+$5\times118<x\le5\times119$, 즉 $590<x\le595$이다.\\
+두 범위에 공통인 자연수는 $591$뿐이므로 학생 수는 $591$명이다.
+\begin{flushright}정답 $591$\end{flushright}
+}
+\end{problem}
+
+% 3번 [3점] — 2025 KMA 한국수학학력평가(하반기) 초5 · 27번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 초5 \textperiodcentered\ 27번> (발전)}
+분수를 일정한 규칙으로 늘어놓았습니다. $8$번째 행 가장 오른쪽에 들어갈 분수와 $20\dfrac12$의 곱은 얼마입니까?
+\begin{center}
+\renewcommand{\arraystretch}{1.9}%
+$\begin{array}{r@{\quad}l}
+1\text{번째 행} \ \Rightarrow & \dfrac11\\
+2\text{번째 행} \ \Rightarrow & \dfrac12\quad\dfrac23\\
+3\text{번째 행} \ \Rightarrow & \dfrac23\quad\dfrac34\quad\dfrac45\\
+4\text{번째 행} \ \Rightarrow & \dfrac35\quad\dfrac46\quad\dfrac57\quad\dfrac68\\
+5\text{번째 행} \ \Rightarrow & \dfrac58\quad\dfrac69\quad\dfrac7{10}\quad\dfrac8{11}\quad\dfrac9{12}
+\end{array}$
+\end{center}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$14$}
+\Solution{%
+\textbf{출제의도 : } 배열의 규칙(행의 첫 분수와 행 안에서의 변화)을 찾아 멀리 있는 항을 구할 수 있는가?\par
+\textbf{정답풀이 : } 각 행의 첫 분수는 $\dfrac11,\ \dfrac12,\ \dfrac23,\ \dfrac35,\ \dfrac58$로,
+분자는 바로 앞 행 첫 분수의 분모이고 분모는 앞 행 첫 분수의 (분자)$+$(분모)이다.
+따라서 $6$번째 행은 $\dfrac8{13}$, $7$번째 행은 $\dfrac{13}{21}$, $8$번째 행은 $\dfrac{21}{34}$로 시작한다.\\
+한 행 안에서는 오른쪽으로 한 칸 갈 때마다 분자와 분모가 각각 $1$씩 커지고, $n$번째 행에는 분수가 $n$개 있다.
+$8$번째 행 가장 오른쪽은 첫 분수에서 $7$칸 간 것이므로 $\dfrac{21+7}{34+7}=\dfrac{28}{41}$이다.\\
+따라서 구하는 곱은 $\dfrac{28}{41}\times20\dfrac12=\dfrac{28}{41}\times\dfrac{41}{2}=14$이다.
+\begin{flushright}정답 $14$\end{flushright}
+}
+\end{problem}
+
+% 4번 [3점] — 2025 KMA 한국수학학력평가(하반기) 초5 · 30번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 초5 \textperiodcentered\ 30번> (발전)}
+다음 규칙에 따라 늘어놓은 소수들의 합을 구했습니다. 소수들의 합을 $A$라고 할 때, $A$의 각 자리 숫자의 합을 구하시오.
+\begin{conditionbox}
+\centering $0.254,\ 0.256,\ 0.258,\ \cdots,\ 0.436,\ 0.438,\ 0.44$
+\end{conditionbox}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출제의도 : } 일정하게 커지는 수들의 개수를 세고, 짝을 지어 합을 구할 수 있는가?\par
+\textbf{정답풀이 : } 수들은 $0.002$씩 커진다. $0.44-0.254=0.186$이고 $0.186\div0.002=93$이므로 수는 모두 $93+1=94$개다.\\
+처음과 끝, 둘째와 끝에서 둘째, $\cdots$ 처럼 짝을 지으면 각 짝의 합은 $0.254+0.44=0.694$로 같고 짝은 $47$개이므로\\
+$A=0.694\times47=32.618$\\
+따라서 각 자리 숫자의 합은 $3+2+6+1+8=20$이다.
+\begin{flushright}정답 $20$\end{flushright}
+}
+\end{problem}
+
+% 5번 [4점] — 2025 KMA 한국수학학력평가(하반기) 초6 · 20번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 초6 \textperiodcentered\ 20번> (표준)}
+가 물통과 나 물통에 들어 있는 물의 양을 비교하였더니 $5:4$였습니다. 그 후 가 물통과 나 물통에서
+각각 $350\ \mathrm{mL}$씩 물을 마신 다음 남은 양을 비교하였더니 $3:2$였습니다.
+가 물통과 나 물통에 들어 있던 처음의 물의 양의 차는 몇 $\mathrm{mL}$입니까?
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$175$}
+\Solution{%
+\textbf{출제의도 : } 비를 한 문자로 나타내고 비례식의 성질(외항의 곱 $=$ 내항의 곱)을 쓸 수 있는가?\par
+\textbf{정답풀이 : } 처음 물의 양을 가 $5k\ \mathrm{mL}$, 나 $4k\ \mathrm{mL}$라 하면
+$(5k-350):(4k-350)=3:2$이므로\\
+$2\times(5k-350)=3\times(4k-350)$, \ $10k-700=12k-1050$, \ $2k=350$, \ $k=175$\\
+따라서 처음 물의 양의 차는 $5k-4k=k=175\ (\mathrm{mL})$이다. (가 $875\ \mathrm{mL}$, 나 $700\ \mathrm{mL}$)
+\begin{flushright}정답 $175$\end{flushright}
+}
+\end{problem}
+
+% 6번 [4점] — 2025 KMA 한국수학학력평가(하반기) 초6 · 22번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 초6 \textperiodcentered\ 22번> (표준)}
+진분수의 나눗셈 $\dfrac{A}{C}\div\dfrac{B}{C}$의 몫은 $8$이고, $A+B=45$입니다.
+이때 진분수 $\dfrac{A}{C}$의 크기가 가장 큰 경우 $A+C$의 값을 구하시오. (단, $A$, $B$, $C$는 자연수입니다.)
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$81$}
+\Solution{%
+\textbf{출제의도 : } 분모가 같은 분수의 나눗셈은 분자끼리의 나눗셈임을 알고, 진분수의 조건을 쓸 수 있는가?\par
+\textbf{정답풀이 : } $\dfrac{A}{C}\div\dfrac{B}{C}=A\div B=8$이므로 $A=8B$이다.
+$A+B=9B=45$에서 $B=5$, $A=40$이다.\\
+$\dfrac{40}{C}$가 진분수이려면 $C>40$이어야 하고, 분수가 가장 크려면 분모가 가장 작아야 하므로 $C=41$이다.\\
+따라서 $A+C=40+41=81$이다.
+\begin{flushright}정답 $81$\end{flushright}
+}
+\end{problem}
+
+% 7번 [4점] — 2025 KMA 한국수학학력평가(하반기) 초6 · 26번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 초6 \textperiodcentered\ 26번> (발전)}
+길이가 같은 $2$개의 막대를 사용하여 $\mathrm A$, $\mathrm B$ 두 지점에서 연못의 깊이를 재었습니다.
+$\mathrm A$ 지점은 막대 길이의 $\dfrac38$, $\mathrm B$ 지점은 막대 길이의 $\dfrac{11}{20}$이 물속에 잠겼고,
+수면 위로 나온 두 막대 길이의 차는 $1\dfrac5{16}\ \mathrm m$였습니다.
+막대 한 개의 길이를 $a\dfrac{c}{b}\ \mathrm m$, $\mathrm B$ 지점의 연못의 깊이를 $d\dfrac{f}{e}\ \mathrm m$라고 할 때,
+$a+b+c+d+e+f$의 값을 구하시오. (단, $a\dfrac cb$와 $d\dfrac fe$는 기약분수입니다.)
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$23$}
+\Solution{%
+\textbf{출제의도 : } 전체에 대한 분수의 차로 전체의 길이를 거꾸로 구할 수 있는가?\par
+\textbf{정답풀이 : } 수면 위로 나온 길이는 $\mathrm A$ 지점이 막대의 $1-\dfrac38=\dfrac58$,
+$\mathrm B$ 지점이 막대의 $1-\dfrac{11}{20}=\dfrac9{20}$이다. 그 차는 막대의
+$\dfrac58-\dfrac9{20}=\dfrac{25}{40}-\dfrac{18}{40}=\dfrac7{40}$이고 이것이 $1\dfrac5{16}=\dfrac{21}{16}\ \mathrm m$이므로\\
+(막대의 길이)$=\dfrac{21}{16}\div\dfrac7{40}=\dfrac{21}{16}\times\dfrac{40}{7}=\dfrac{15}{2}=7\dfrac12\ (\mathrm m)$\\
+$\mathrm B$ 지점의 깊이는 $\dfrac{15}{2}\times\dfrac{11}{20}=\dfrac{33}{8}=4\dfrac18\ (\mathrm m)$이다.\\
+따라서 $a=7$, $b=2$, $c=1$, $d=4$, $e=8$, $f=1$이고 합은 $7+2+1+4+8+1=23$이다.
+\begin{flushright}정답 $23$\end{flushright}
+}
+\end{problem}
+
+% 8번 [4점] — 2025 KMA 한국수학학력평가(하반기) 초6 · 29번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 초6 \textperiodcentered\ 29번> (발전)}
+가 시계와 나 시계가 있습니다. 가 시계는 $2$시간에 $4$분씩 늦어지고, 나 시계는 $3$시간에 $2$분씩 빨라집니다.
+어느 날 오전, 가 시계가 $6$시 $40$분을 가리킬 때, 나 시계는 $6$시를 가리키고 있었습니다.
+같은 날 낮 $12$시에 나 시계가 $12$시 $4$분을 가리킬 때 가 시계는 $x$시 $y$분을 가리키고 있었습니다.
+$x+y$의 값을 구하시오.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$40$}
+\Solution{%
+\textbf{출제의도 : } 시계가 빨라지고 늦어지는 양을 시간에 비례하는 양으로 다루어 실제 시각을 역추적할 수 있는가?\par
+\textbf{정답풀이 : } 나 시계는 $3$시간에 $2$분 빨라지므로 $4$분 빨라지는 데 $6$시간이 걸린다.
+즉 낮 $12$시에 $4$분 빨라져 있었다면 $6$시간 전인 오전 $6$시에는 정확히 $6$시를 가리켰다.
+따라서 가 시계가 $6$시 $40$분을 가리킨 순간의 실제 시각은 오전 $6$시이다.\\
+가 시계는 $2$시간에 $4$분, 즉 $1$시간에 $2$분씩 늦어지므로 오전 $6$시부터 낮 $12$시까지 $6$시간 동안 $12$분 늦어진다.
+낮 $12$시에 가 시계가 가리키는 시각은\\
+$6$시 $40$분 $+\,6$시간 $-\,12$분 $=12$시 $28$분\\
+따라서 $x=12$, $y=28$이고 $x+y=40$이다.
+\begin{flushright}정답 $40$\end{flushright}
+}
+\end{problem}
+
+% 9번 [4점] — 2025 KMA 한국수학학력평가(하반기) 초6 · 30번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 초6 \textperiodcentered\ 30번> (발전)}
+둘레가 같은 직사각형 모양의 가 고구마밭, 나 고구마밭이 있습니다. 가 고구마밭의 가로와 세로의 비는 $5:3$이고,
+나 고구마밭의 가로와 세로의 비는 $3:1$입니다. 가 고구마밭은 작업자 $1$명이 $1$시간에 $2\ \mathrm{m^2}$씩 작업하여
+밭을 모두 일구는 데 $8$시간이 걸렸습니다. 나 고구마밭은 작업자 $3$명이 각각 $1$시간에 $1\ \mathrm{m^2}$씩 작업을 하여
+밭을 모두 일구는 데 $x$시간 $y$분이 걸렸을 때, $x+y$의 값을 구하시오.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출제의도 : } 둘레가 같다는 조건으로 두 직사각형의 비를 연결하고, 넓이의 비로 일의 양을 비교할 수 있는가?\par
+\textbf{정답풀이 : } 가 밭의 가로·세로를 $5a$, $3a$라 하면 둘레는 $16a$이다.
+나 밭의 가로·세로를 $3b$, $b$라 하면 둘레는 $8b$이고, 둘레가 같으므로 $8b=16a$, 즉 $b=2a$이다.\\
+그러면 나 밭의 가로·세로는 $6a$, $2a$이고, (가 밭의 넓이)$:$(나 밭의 넓이)$=15a^2:12a^2=5:4$이다.\\
+가 밭의 넓이는 $2\times8=16\ (\mathrm{m^2})$이므로 나 밭의 넓이는 $16\times\dfrac45=12.8\ (\mathrm{m^2})$이다.\\
+나 밭은 $1$시간에 $3\ \mathrm{m^2}$씩 일구므로 걸린 시간은 $12.8\div3=\dfrac{64}{15}=4\dfrac4{15}$(시간)이고,
+$\dfrac4{15}$시간은 $60\times\dfrac4{15}=16$(분)이다.\\
+따라서 $4$시간 $16$분이 걸렸고 $x+y=4+16=20$이다.
+\begin{flushright}정답 $20$\end{flushright}
+}
+\end{problem}
+
+% 10번 [5점] — 2025 KMA 한국수학학력평가(하반기) 중1 · 14번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 중1 \textperiodcentered\ 14번> (표준)}
+어떤 다각형의 한 꼭짓점에서 대각선을 모두 그었을 때 생기는 삼각형의 개수를 $a$,
+내부의 한 점에서 각 꼭짓점에 선분을 그었을 때 생기는 삼각형의 개수를 $b$라 하자.
+$a+b=14$일 때, 이 다각형의 두 꼭짓점을 연결하여 만들 수 있는 선분의 개수를 구하시오.
+(단, 모든 내각의 크기가 $180^\circ$보다 작은 다각형만 고려한다.)
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$28$}
+\Solution{%
+\textbf{출제의도 : } $n$각형에서 대각선으로 생기는 삼각형의 개수와 대각선의 개수 공식을 쓸 수 있는가?\par
+\textbf{정답풀이 : } $n$각형의 한 꼭짓점에서 대각선을 모두 그으면 삼각형이 $n-2$개 생기고,
+내부의 한 점에서 각 꼭짓점에 선분을 그으면 삼각형이 $n$개 생긴다.\\
+$a+b=(n-2)+n=2n-2=14$에서 $n=8$, 즉 팔각형이다.\\
+두 꼭짓점을 연결한 선분은 변 아니면 대각선이다. 팔각형의 변은 $8$개, 대각선은
+$\dfrac{8\times(8-3)}2=20$개이므로 구하는 선분의 개수는 $8+20=28$이다.
+\begin{flushright}정답 $28$\end{flushright}
+}
+\end{problem}
+
+% 11번 [5점] — 2025 KMA 한국수학학력평가(하반기) 중1 · 19번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 중1 \textperiodcentered\ 19번> (표준)}
+다음 그림과 같이 중심이 같고 반지름의 길이의 비가 $2:3$인 두 반구로 이루어진 입체도형에서
+두 반구의 부피의 차가 $342\pi\ \mathrm{cm^3}$이다. 이때 두 반구로 이루어진 입체도형의 겉넓이가
+$m\pi\ \mathrm{cm^2}$일 때, $m$의 값을 구하시오.
+\par\vspace{0.6em}
+{\centering\includegraphics[width=36mm]{contents/placement/figs/kma-19.png}\par}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$279$}
+\Solution{%
+\textbf{출제의도 : } 구의 부피·겉넓이 공식을 쓰고, 겹쳐진 입체의 겉넓이에서 가려진 부분을 뺄 수 있는가?\par
+\textbf{정답풀이 : } 두 반구의 반지름의 길이를 $2k\,\mathrm{cm}$, $3k\,\mathrm{cm}$라 하면 부피의 차는\\
+$\dfrac23\pi(3k)^3-\dfrac23\pi(2k)^3=\dfrac23\pi\times19k^3=\dfrac{38}{3}\pi k^3=342\pi$\\
+에서 $k^3=27$, $k=3$이다. 즉 작은 반구의 반지름은 $6\,\mathrm{cm}$, 큰 반구의 반지름은 $9\,\mathrm{cm}$이다.\\
+겉넓이는 큰 반구의 곡면, 작은 반구의 곡면, 그리고 큰 반구의 밑면 중 작은 반구에 가려지지 않은 부분의 합이다.\\
+$\bullet$ 큰 반구의 곡면: $\dfrac12\times4\pi\times9^2=162\pi$\\
+$\bullet$ 작은 반구의 곡면: $\dfrac12\times4\pi\times6^2=72\pi$\\
+$\bullet$ 밑면의 보이는 부분: $\pi\times9^2-\pi\times6^2=45\pi$\\
+따라서 겉넓이는 $162\pi+72\pi+45\pi=279\pi\ (\mathrm{cm^2})$이고 $m=279$이다.
+\begin{flushright}정답 $279$\end{flushright}
+}
+\end{problem}
+
+% 12번 [5점] — 2025 KMA 한국수학학력평가(하반기) 중1 · 21번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 중1 \textperiodcentered\ 21번> (표준)}
+삼각형의 세 변의 길이 $a\ \mathrm{cm}$, $b\ \mathrm{cm}$, $c\ \mathrm{cm}$에 대하여 $a$, $b$, $c$가 모두 $10$ 미만의 소수일 때,
+이를 만족시키는 서로 다른 삼각형의 개수를 구하시오. (단, 돌리거나 뒤집었을 때 같은 도형은 하나로 생각한다.)
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$14$}
+\Solution{%
+\textbf{출제의도 : } 삼각형의 결정조건(가장 긴 변 $<$ 나머지 두 변의 합)으로 경우를 빠짐없이 셀 수 있는가?\par
+\textbf{정답풀이 : } $10$ 미만의 소수는 $2,\,3,\,5,\,7$이다. 세 변을 $a\le b\le c$로 놓으면 삼각형이 되기 위한 조건은 $a+b>c$이다.
+가장 긴 변 $c$에 따라 $(a,b)$를 세면\\
+$c=2$ : $(2,2)$ — $1$개\\
+$c=3$ : $(2,2),(2,3),(3,3)$ — $3$개\\
+$c=5$ : $(2,5),(3,3),(3,5),(5,5)$ — $4$개\\
+$c=7$ : $(2,7),(3,5),(3,7),(5,5),(5,7),(7,7)$ — $6$개\\
+(예: $(2,3,5)$는 $2+3=5$이므로, $(2,5,7)$은 $2+5=7$이므로 삼각형이 되지 않는다.)\\
+따라서 구하는 삼각형의 개수는 $1+3+4+6=14$이다.
+\begin{flushright}정답 $14$\end{flushright}
+}
+\end{problem}
+
+% 13번 [5점] — 2025 KMA 한국수학학력평가(하반기) 중1 · 22번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 중1 \textperiodcentered\ 22번> (표준)}
+다음 그림과 같이 반직선 $\mathrm{OA}$ 위에 $\mathrm{A_1}$, $\mathrm{A_2}$, $\mathrm{A_3}$, $\ldots$와 반직선 $\mathrm{OB}$ 위에
+$\mathrm{B_1}$, $\mathrm{B_2}$, $\mathrm{B_3}$, $\ldots$를
+$\overline{\mathrm{OA_1}}=\overline{\mathrm{A_1B_1}}=\overline{\mathrm{B_1A_2}}=\cdots$이 되도록 정한다.
+이런 방법으로 $6$개의 이등변삼각형 $\triangle\mathrm{OA_1B_1}$, $\triangle\mathrm{A_1B_1A_2}$, $\triangle\mathrm{B_1A_2B_2}$,
+$\triangle\mathrm{A_2B_2A_3}$, $\triangle\mathrm{B_2A_3B_3}$, $\triangle\mathrm{A_3B_3A_4}$를 만들 수 있고,
+일곱 번째 이등변삼각형은 만들 수 없을 때, $x$가 될 수 있는 모든 자연수의 합을 구하시오.
+\par\vspace{0.6em}
+{\centering\includegraphics[width=92mm]{contents/placement/figs/kma-22.png}\par}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$27$}
+\Solution{%
+\textbf{출제의도 : } 이등변삼각형의 밑각과 삼각형의 외각의 성질을 반복 적용하여 각이 어떻게 커지는지 찾을 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{OA_1}}=\overline{\mathrm{A_1B_1}}$이므로 $\angle\mathrm{A_1B_1O}=\angle\mathrm{A_1OB_1}=x^\circ$이고,
+$\triangle\mathrm{OA_1B_1}$의 외각 $\angle\mathrm{B_1A_1A_2}=x^\circ+x^\circ=2x^\circ$이다.\\
+$\overline{\mathrm{A_1B_1}}=\overline{\mathrm{B_1A_2}}$이므로 $\angle\mathrm{B_1A_2A_1}=2x^\circ$이고,
+$\triangle\mathrm{OA_2B_1}$의 외각 $\angle\mathrm{A_2B_1B_2}=x^\circ+2x^\circ=3x^\circ$이다.\\
+같은 방법을 반복하면 $n$번째 이등변삼각형의 밑각의 크기는 $nx^\circ$가 되고,
+밑각이 $90^\circ$ 미만이어야 그 이등변삼각형을 만들 수 있다.\\
+여섯 번째 삼각형은 만들 수 있으므로 $6x<90$, 즉 $x<15$이고, 일곱 번째는 만들 수 없으므로 $7x\ge90$, 즉 $x\ge\dfrac{90}{7}=12.8\cdots$이다.\\
+따라서 자연수 $x$는 $13$, $14$이고 그 합은 $27$이다.
+\begin{flushright}정답 $27$\end{flushright}
+}
+\end{problem}
+
+% 14번 [5점] — 2025 KMA 한국수학학력평가(하반기) 중1 · 28번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 중1 \textperiodcentered\ 28번> (발전)}
+밑면이 정다각형인 $n$각기둥에서 밑면의 한 모서리와 꼬인 위치에 있는 모서리의 개수를 $f(n)$,
+밑면에 수직인 한 모서리와 꼬인 위치에 있는 모서리의 개수를 $g(n)$이라 하자.
+예를 들어 $f(3)=3$, $g(3)=2$이다. 이때 $g(6)+g(9)+f(12)+f(15)$의 값을 구하시오.
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$70$}
+\Solution{%
+\textbf{출제의도 : } 각기둥의 모서리를 밑면·옆면 모서리로 나누어 꼬인 위치의 개수를 일반화할 수 있는가?\par
+\textbf{정답풀이 : } $n$각기둥의 모서리는 아랫면 $n$개, 윗면 $n$개, 옆모서리 $n$개로 모두 $3n$개이다.\\
+$\bullet$ 아랫면의 한 모서리 $\mathrm{AB}$에 대하여: 아랫면의 다른 모서리는 같은 평면 위에 있으므로 꼬인 위치가 아니다.
+옆모서리 $n$개 중 $\mathrm{A}$, $\mathrm{B}$에서 만나는 $2$개를 뺀 $n-2$개가 꼬인 위치이고,
+윗면의 모서리 $n$개 중 $\mathrm{AB}$와 평행한 $1$개를 뺀 $n-1$개가 꼬인 위치이다.\\
+$f(n)=(n-2)+(n-1)=2n-3$ \ (검산: $f(3)=3$)\\
+$\bullet$ 옆모서리 하나에 대하여: 다른 옆모서리는 모두 평행하다. 아랫면의 모서리 $n$개 중 그 옆모서리의 끝점에서 만나는 $2$개를 뺀 $n-2$개,
+윗면에서도 $n-2$개가 꼬인 위치이다.\\
+$g(n)=2(n-2)=2n-4$ \ (검산: $g(3)=2$)\\
+따라서 $g(6)+g(9)+f(12)+f(15)=8+14+21+27=70$이다.
+\begin{flushright}정답 $70$\end{flushright}
+}
+\end{problem}
+
+% 15번 [5점] — 2025 KMA 한국수학학력평가(하반기) 중1 · 30번
+\begin{problem}{<2025 KMA 한국수학학력평가(하반기) 중1 \textperiodcentered\ 30번> (발전)}
+좌표평면 위에 $\mathrm{A}(-4,\,4)$, $\mathrm{B}(2,\,-2)$, $\mathrm{C}(2,\,0)$, $\mathrm{D}(-2,\,4)$를 꼭짓점으로 하는
+사각형 $\mathrm{ABCD}$가 있다. 이 사각형 $\mathrm{ABCD}$를 $x$축과 $y$축을 회전축으로 하여 각각 $1$회전시킬 때
+생기는 입체도형의 부피의 차를 $a\pi$라 할 때, $a$의 값을 구하시오.
+\par\vspace{0.6em}
+{\centering\includegraphics[width=50mm]{contents/placement/figs/kma-30.png}\par}
+\probpoints{5}
+\vfill
+\answerline
+\Answer{$8$}
+\Solution{%
+\textbf{출제의도 : } 회전축을 지나는 도형의 회전체를 원기둥·원뿔·원뿔대로 분해하여 부피를 구할 수 있는가?\par
+\textbf{정답풀이 : } 변 $\mathrm{AB}$는 직선 $y=-x$, 변 $\mathrm{CD}$는 직선 $y=-x+2$ 위에 있으므로 사각형 $\mathrm{ABCD}$는
+두 평행한 직선 사이의 띠를 $x=2$, $y=4$로 자른 모양이다. 회전축에 걸친 부분은 축에서 먼 쪽이 회전체의 바깥이 됨에 주의한다.\\
+\textbf{$x$축 회전} ($V_1$)\\
+$-4\le x\le-2$: 반지름 $4$, 높이 $2$인 원기둥에서 반지름 $4\to2$인 원뿔대를 뺀다.
+$32\pi-\dfrac{\pi}{3}\times2\times(16+8+4)=\dfrac{40}{3}\pi$\\
+$-2\le x\le0$: 반지름 $4\to2$인 원뿔대에서 반지름 $2$, 높이 $2$인 원뿔을 뺀다.
+$\dfrac{56}{3}\pi-\dfrac83\pi=16\pi$\\
+$0\le x\le2$: $0\le x\le1$에서는 $y=-x+2$가, $1\le x\le2$에서는 $y=-x$가 축에서 더 멀어 바깥이 된다.
+반지름 $2\to1$, 높이 $1$인 원뿔대 둘이므로 $2\times\dfrac{\pi}{3}\times1\times(4+2+1)=\dfrac{14}{3}\pi$\\
+$V_1=\dfrac{40}{3}\pi+16\pi+\dfrac{14}{3}\pi=34\pi$\\
+\textbf{$y$축 회전} ($V_2$)\\
+$-2\le y\le0$: 반지름 $2$, 높이 $2$인 원기둥에서 반지름 $2$, 높이 $2$인 원뿔을 뺀다. $8\pi-\dfrac83\pi=\dfrac{16}{3}\pi$\\
+$0\le y\le2$: $x$축 회전의 $0\le x\le2$ 부분과 같은 모양이므로 $\dfrac{14}{3}\pi$\\
+$2\le y\le4$: 반지름 $2\to4$인 원뿔대에서 반지름 $0\to2$인 원뿔을 뺀다. $\dfrac{56}{3}\pi-\dfrac83\pi=16\pi$\\
+$V_2=\dfrac{16}{3}\pi+\dfrac{14}{3}\pi+16\pi=26\pi$\\
+따라서 부피의 차는 $34\pi-26\pi=8\pi$이고 $a=8$이다.
+\begin{flushright}정답 $8$\end{flushright}
+}
+\end{problem}
+
+% 16번 [6점] — 성대경시 초등부 · 원본 25번
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 25번> (표준)}
+다음을 만족시키는 두 자리 수 \kmosqbox 를 모두 더하면 얼마입니까?
+\begin{conditionbox}
+\centering $682$를 \kmosqbox 로 나눌 때의 나머지가 $464$를 \kmosqbox 로 나눌 때의
+나머지보다 $11$만큼 더 큽니다.
+\end{conditionbox}
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$92$}
+\Solution{%
+\textbf{출제의도 : } 두 나눗셈의 차를 이용해 나누는 수가 어떤 수의 약수임을 알 수 있는가?\par
+\textbf{정답풀이 : } 구하는 두 자리 수를 $m$이라 하고
+$682=m\times q_1+r_1$, $464=m\times q_2+r_2$라 하면 $r_1=r_2+11$이다. 두 식을 빼면
+\[ 218=682-464=m\times(q_1-q_2)+(r_1-r_2)=m\times(q_1-q_2)+11 \]
+이므로 $m\times(q_1-q_2)=207$, 즉 $m$은 $207$의 약수이다.\\
+$207=3^2\times23$이므로 약수는 $1,\,3,\,9,\,23,\,69,\,207$이고 이 중 두 자리 수는 $23$과 $69$이다.\\
+$\bullet$ $m=23$ : $682=23\times29+15$, $464=23\times20+4$ — $15=4+11$ \ding{51}\\
+$\bullet$ $m=69$ : $682=69\times9+61$, $464=69\times6+50$ — $61=50+11$ \ding{51}\\
+따라서 구하는 합은 $23+69=92$이다.
+\begin{flushright}정답 $92$\end{flushright}
+}
+\end{problem}
+
+% 17번 [6점] — 성대경시 초등부 · 원본 27번
+\begin{problem}{<성대경시 초등부 \textperiodcentered\ 원본 27번> (발전)}
+아래 그림은 네 자리 수에 세 자리 수를 더한 값이 $2026$임을 나타내는 세로셈입니다.
+$A$$\sim$$G$가 $0$, $1$, $2$, $\cdots$, $9$ 중에서 서로 다른 수를 나타낼 때,
+$B<E<F$인 덧셈식은 모두 몇 개입니까?
+\begin{center}
+$\begin{array}{c@{\;\;}c@{\;\;}c@{\;\;}c@{\;\;}c}
+   & A & B & C & D\\
+ + &   & E & F & G\\ \hline
+   & 2 & 0 & 2 & 6
+\end{array}$
+\end{center}
+\probpoints{6}
+\vfill
+\answerline
+\Answer{$10$}
+\Solution{%
+\textbf{출제의도 : } 세로셈의 각 자리에서 받아올림을 따져 경우를 빠짐없이 셀 수 있는가?\par
+\textbf{정답풀이 : } 네 자리 수가 $2026$보다 작으므로 $A=1$이다.
+일의 자리, 십의 자리, 백의 자리에서의 받아올림을 각각 $c_1$, $c_2$, $c_3$이라 하면
+\[
+\begin{aligned}
+D+G&=6+10c_1, &\qquad C+F+c_1&=2+10c_2,\\
+B+E+c_2&=10c_3, &\qquad 1+c_3&=2
+\end{aligned}
+\]
+이다. 넷째 식에서 $c_3=1$이므로 $B+E+c_2=10$이다.
+$c_2=0$이면 $C+F+c_1=2$인데 $F>E\ge2$이므로 불가능하다. 따라서 $c_2=1$이고
+\[ B+E=9,\qquad C+F+c_1=12,\qquad D+G=6+10c_1 \]
+이다. $B<E$, $A=1$, $E\ne0$이므로 $(B,E)$는 $(2,7)$, $(3,6)$, $(4,5)$뿐이다.\\
+$\bullet$ $(B,E)=(2,7)$ : $F=9$면 $C=3$($c_1=0$), 남은 수로 $D+G=6$ → $(0,6),(6,0)$.
+$F=8$이면 $C=4$($c_1=0$), $D+G=6$ → $(0,6),(6,0)$. \ $4$가지\\
+$\bullet$ $(B,E)=(3,6)$ : $F=7$, $C=5$($c_1=0$), $D+G=6$ → $(2,4),(4,2)$. \ $2$가지\\
+$\bullet$ $(B,E)=(4,5)$ : $F=9$면 $C=3$($c_1=0$), $D+G=6$ → $(0,6),(6,0)$.
+$F=8$이면 $C=3$($c_1=1$), $D+G=16$ → $(7,9),(9,7)$. \ $4$가지\\
+따라서 덧셈식은 모두 $4+2+4=10$개이다. 실제로
+$1230+796$, $1236+790$, $1240+786$, $1246+780$, $1352+674$,
+$1354+672$, $1430+596$, $1436+590$, $1437+589$, $1439+587$이다.
+\begin{flushright}정답 $10$\end{flushright}
+}
+\end{problem}
+
+% 18번 [8점] — 2025년 한국주니어수학올림피아드(KJMO) 3번 (기하)
+\begin{problem}{}
+크기와 모양이 같은 직사각형 일곱 개가 그림과 같이 놓여 있다.
+직사각형 사이의 간격이 그림처럼 주어졌을 때, 직사각형의 가로의 길이를 구하여라.
+\par\vspace{0.8em}
+{\centering
+\begin{tikzpicture}[x=0.4mm, y=0.4mm, line width=0.5pt]
+  % 위쪽 줄 (4개)
+  \foreach \xa in {0, 50, 102, 152} {
+    \fill[black!15] (\xa,12) rectangle ++(39,12);
+    \draw (\xa,12) rectangle ++(39,12);
+  }
+  % 아래쪽 줄 (3개)
+  \foreach \xa in {17, 77, 135} {
+    \fill[black!15] (\xa,0) rectangle ++(39,12);
+    \draw (\xa,0) rectangle ++(39,12);
+  }
+  % 위쪽 간격 치수
+  \foreach \xa in {39, 50, 89, 102, 141, 152} {
+    \draw[black!50, line width=0.3pt] (\xa,24.8) -- (\xa,31);
+  }
+  \draw[<->] (39,29) -- (50,29) node[midway, above=0.5pt] {\scriptsize $11$};
+  \draw[<->] (89,29) -- (102,29) node[midway, above=0.5pt] {\scriptsize $13$};
+  \draw[<->] (141,29) -- (152,29) node[midway, above=0.5pt] {\scriptsize $11$};
+  % 아래쪽 치수
+  \foreach \xa in {17, 56, 77, 116, 135, 174} {
+    \draw[black!50, line width=0.3pt] (\xa,-0.8) -- (\xa,-8);
+  }
+  \draw[black!50, line width=0.3pt] (0,11.2) -- (0,-8) (191,11.2) -- (191,-8);
+  \draw[<->] (0,-6) -- (17,-6) node[midway, below=0.5pt] {\scriptsize $17$};
+  \draw[<->] (56,-6) -- (77,-6) node[midway, below=0.5pt] {\scriptsize $21$};
+  \draw[<->] (116,-6) -- (135,-6) node[midway, below=0.5pt] {\scriptsize $19$};
+  \draw[<->] (174,-6) -- (191,-6) node[midway, below=0.5pt] {\scriptsize $17$};
+\end{tikzpicture}\par}
+\probpoints{8}
+\vfill
+\answerline
+\Answer{$39$}
+\Solution{%
+\textbf{출처 : } 2025년 한국주니어수학올림피아드(KJMO) 3번 (기하)\par
+\textbf{정답풀이 : } 직사각형의 가로의 길이를 \(w\)라 하고,
+그림 전체의 가로 폭을 위쪽 줄과 아래쪽 줄을 따라 각각 계산하자.\\
+위쪽 줄: 직사각형 \(4\)개와 간격 \(11\), \(13\), \(11\)이 있으므로\\
+\(4w+11+13+11=4w+35\)\\
+아래쪽 줄: 양 끝에서 \(17\)씩 안쪽에 직사각형 \(3\)개가 간격 \(21\), \(19\)를 두고 놓여 있으므로\\
+\(17+w+21+w+19+w+17=3w+74\)\\
+두 값이 같아야 하므로\\
+\(4w+35=3w+74\ \Rightarrow\ w=39\)\\
+따라서 직사각형의 가로의 길이는 \(39\)이다.\par
+\begin{flushright}정답 $39$\end{flushright}
+}
+\end{problem}
+
+% 19번 [8점] — 2025년 한국주니어수학올림피아드(KJMO) 5번 (정수)
+\begin{problem}{}
+자연수 $N$은 $1$부터 $11$까지의 곱 $1\times2\times3\times\cdots\times10\times11$이다.
+$N$의 약수 중에서 일의 자릿수가 $3$인 수들의 합을 구하여라.
+\probpoints{8}
+\vfill
+\answerline
+\Answer{$792$}
+\Solution{%
+\textbf{출처 : } 2025년 한국주니어수학올림피아드(KJMO) 5번 (정수)\par
+\textbf{정답풀이 : } 소인수분해하면 \(N=11!=2^7\times3^4\times5^2\times7\times11\)이다.\\
+일의 자릿수가 \(3\)인 수는 홀수이고 \(5\)의 배수가 아니므로,
+구하는 약수는 \(3^4\times7\times11\)의 약수 중에서 찾으면 된다.\\
+\(3^4\times7\times11\)의 약수는 \(3^a\times7^b\times11^c\ (0\le a\le4,\ 0\le b,c\le1)\)의 \(20\)개이고,
+각각의 일의 자릿수를 조사하면\\
+\(1,\ 3,\ 9,\ 27,\ 81\ \to\ 1,3,9,7,1\)\\
+\(7,\ 21,\ 63,\ 189,\ 567\ \to\ 7,1,3,9,7\)\\
+\(11,\ 33,\ 99,\ 297,\ 891\ \to\ 1,3,9,7,1\)\\
+\(77,\ 231,\ 693,\ 2079,\ 6237\ \to\ 7,1,3,9,7\)\\
+이므로 일의 자릿수가 \(3\)인 약수는 \(3,\ 63,\ 33,\ 693\)의 네 개다.\\
+따라서 구하는 합은 \(3+33+63+693=792\)이다.\par
+\begin{flushright}정답 $792$\end{flushright}
+}
+\end{problem}
+
+% 20번 [10점 = 소문제형 3·3·4점] — 2025년 제39회 KMO 중등부 1차 9번 (조합)을 소문제형으로 재구성
+\begin{problem}{}
+정수 $a,b,c,d$에 대하여 다음 두 조건을 생각하자. 네 수는 항상 조건 (i)을 만족한다.
+\begin{conditionbox}
+(i) $2b=a+c$이고, $2c=b+d$이다.\\
+(ii) $a,b,c,d$ 중 $1$ 이상이고 $5$ 이하인 것은 정확히 두 개이다.
+\end{conditionbox}
+\noindent (1) $a=1$, $d=10$일 때, $b+c$의 값을 구하여라.\probpoints{3}
+\noindent (2) 조건 (ii)도 만족하고 $b-a=1$인 순서쌍 $(a,b,c,d)$의 개수를 구하여라.\probpoints{3}
+\noindent (3) 조건 (ii)도 만족하는 순서쌍 $(a,b,c,d)$의 개수를 구하여라.\probpoints{4}
+\vfill
+\answerlines{3}
+\Answer{(1) $11$ \ (2) $2$ \ (3) $32$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 9번 (조합)을 소문제형으로 재구성\par
+\textbf{(1)} \(2b=a+c\)에서 \(b-a=c-b\), \(2c=b+d\)에서 \(c-b=d-c\)이므로
+이웃한 두 수의 차는 모두 같다. 이 차를 \(r\)라 하면 \(d-a=3r\)이다.\\
+\(a=1\), \(d=10\)이면 \(3r=9\), \(r=3\)이므로 \(b=4\), \(c=7\), \(b+c=11\).\\
+\textbf{(2)} \(r=1\)이면 네 수는 \(a,\ a+1,\ a+2,\ a+3\)이다. 연속한 네 정수 중 \(1\) 이상 \(5\) 이하인 것이
+정확히 두 개가 되려면 \((-1,0,1,2)\) 또는 \((4,5,6,7)\)뿐이므로 \(2\)개.\\
+\textbf{(3)} \(r=0\)이면 네 수가 모두 같아 \([1,5]\)에 속하는 개수가 \(0\) 또는 \(4\)이므로 \(r\neq0\).
+네 수는 차가 \(r\)로 일정하므로 \([1,5]\)에 속하는 수가 있다면 그 수들은 이웃한 자리에 모여 있다.\\
+\(r>0\)일 때, \([1,5]\)에 속하는 두 자리가\\
+(1,2)번째: \(a\ge1,\ a+r\le5,\ a+2r\ge6\) \(\to\) \((a,r)=(4,1),(2,2),(3,2),(1,3),(2,3),(1,4)\)의 \(6\)가지\\
+(2,3)번째: \(a\le0,\ a+r\ge1,\ a+2r\le5,\ a+3r\ge6\) \(\to\) \((0,2),(-2,3),(-1,3),(-3,4)\)의 \(4\)가지\\
+(3,4)번째: (1,2)번째와 좌우 대칭이므로 \(6\)가지\\
+따라서 \(r>0\)인 경우 \(16\)가지이고, \(r<0\)은 순서를 뒤집으면 \(r>0\)과 일대일로 대응하므로 역시 \(16\)가지.
+구하는 개수는 \(16+16=32\).\par
+\begin{flushright}정답 (1) $11$ \ (2) $2$ \ (3) $32$\end{flushright}
+}
+\end{problem}
+
+% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{3.5pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    출처 & 초5 & 초5 & 초5 & 초5 & 초6 & 초6 & 초6 & 초6 & 초6 & 중1 \\ \hline
+    배점 & 3 & 3 & 3 & 3 & 4 & 4 & 4 & 4 & 4 & 5 \\ \hline
+    정답 & $9$ & $591$ & $14$ & $20$ & $175$ & $81$ & $23$ & $40$ & $20$ & $28$ \\ \hline
+  \end{tabular}
+  \\[2mm]
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\ \hline
+    출처 & 중1 & 중1 & 중1 & 중1 & 중1 & 성대 & 성대 & KJMO & KJMO & KMO \\ \hline
+    배점 & 5 & 5 & 5 & 5 & 5 & 6 & 6 & 8 & 8 & 10 \\ \hline
+    정답 & $279$ & $14$ & $27$ & $70$ & $8$ & $92$ & $10$ & $39$ & $792$ & $11/2/32$ \\ \hline
+  \end{tabular}
+  \\[1mm]
+  {\scriptsize 출처의 초5·초6·중1은 2025 KMA 한국수학학력평가(하반기) 해당 학년 기출이다.
+  20번은 소문제 (1)(2)(3)의 답을 순서대로 적은 것이며, 배점은 각각 3점·3점·4점이다.}
+\end{center}
+\bigskip
+\PrintSolutions

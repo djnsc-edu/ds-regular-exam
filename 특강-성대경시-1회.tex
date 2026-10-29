@@ -1,0 +1,100 @@
+% ==========================================================================
+%  특강-성대경시-1회.tex — 「영재반 성대경시 특강 1회」 교재 (XeLaTeX)
+%
+%    xelatex -interaction=nonstopmode -output-directory=output\special 특강-성대경시-1회.tex
+%    (-output-directory 에 한글 경로를 주면 xelatex 이 putenv 에서 죽는다)
+%
+%  시험지가 아니라 특강 교재이므로 exam.tex(정기고사 드라이버)를 쓰지 않고
+%  표지·머리글·해설 표제를 여기서 직접 만든다.
+%    - 시험 시간 상자 없음 · 성명/수험 번호 칸 없음 · 「유의사항」/「시험지 끝」 면 없음
+%    - 표지 로고와 배경 로고는 도성학원 CI(assets/logo-doseong*.png)
+%  문항 소스: contents/midkmo/sources/성대경시-초등-01.tex (5개 유형 19문항)
+% ==========================================================================
+\documentclass[10pt]{article}
+\usepackage{mogosa}
+
+\definecolor{dsred}{HTML}{750014}
+\definecolor{dsgray}{HTML}{788095}
+
+\def\JaryoName{영재반 성대경시 특강 1회}
+
+% ---- 배경 로고(문제 면에만 옅게 깔린다) ----
+\examwatermark{assets/logo-doseong-watermark.png}
+\setlength{\mogosawatermarkwidth}{86mm}
+
+% ---- 머리글 / 바닥글 — 시험지용 「수학 영역」 표기를 걷어낸다 ----
+\fancyhf{}
+\fancyhead[L]{\small\color{black!45}\JaryoName}
+\fancyfoot[C]{\small\color{black!55} --\ \thepage\ --}
+
+% ---- 표지 ----
+\newcommand{\makecoverpage}{%
+  \thispagestyle{empty}%
+  \begin{center}
+    \vspace*{20mm}
+    \includegraphics[width=46mm]{assets/logo-doseong.png}\\[16mm]
+    {\large\displayfont\color{black!50} 영재반}\\[4.5mm]
+    {\fontsize{40pt}{50pt}\selectfont\displayfont\bfseries\color{dsred} 성대경시 특강 1회}\\[7mm]
+    {\normalsize\displayfont\color{black!50}
+      성대경시 초등부 \textperiodcentered\ KMO \textperiodcentered\ KJMO 기출 유형별 정리}
+  \end{center}
+  \vfill
+  \begin{center}
+    {\color{dsred}\rule{0.9\textwidth}{1.0pt}}\\[6mm]
+    {\renewcommand{\arraystretch}{1.45}\small
+     \begin{tabular}{@{}p{68mm}>{\centering\arraybackslash}p{24mm}@{}}
+       \multicolumn{1}{@{}l}{\bfseries 유형} & \bfseries 문항\\[1mm]
+       유형 1. 규칙에 따른 반복 조작   & 3\\
+       유형 2. 자리 숫자와 복면산      & 5\\
+       유형 3. 약수 \textperiodcentered\ 배수와 나머지 & 4\\
+       유형 4. 분수와 나눗셈           & 3\\
+       유형 5. 경우의 수 세기          & 4\\[1mm]
+       \multicolumn{1}{@{}l}{\bfseries 합계} & \bfseries 19\\
+     \end{tabular}}\\[6mm]
+    {\small\color{black!50}
+      유형마다 성대경시 초등부 기출 $9$문항과, 같은 발상을 쓰는\\
+      KMO \textperiodcentered\ KJMO 기출 $10$문항을 함께 실었습니다.}\\[5mm]
+    {\color{dsred}\rule{0.9\textwidth}{1.0pt}}
+  \end{center}
+  \vfill
+  \begin{center}
+    {\small\color{black!55}
+      본 교재의 저작권은 도성학원에 있습니다. \textcopyright\ 도성학원}
+  \end{center}
+  \clearpage}
+
+% ---- 해설 표제 ----
+\newcommand{\makesolutionhead}{%
+  \clearpage
+  \mogosawatermarkoff
+  \begin{center}
+    {\color{dsred}\rule{\textwidth}{1.2pt}}\\[2.5mm]
+    {\LARGE\displayfont\bfseries\color{dsred} 정답 및 해설}\\[1.8mm]
+    {\normalsize\displayfont\color{black!50}\JaryoName}\\[2.5mm]
+    {\color{dsred}\rule{\textwidth}{1.2pt}}
+  \end{center}
+  \vspace{3mm}}
+
+\begin{document}
+\makecoverpage
+\setcounter{page}{1}
+\mogosawatermarkon
+\input{contents/midkmo/sources/성대경시-초등-01}
+
+% ---------------- 정답 및 해설 ----------------
+\makesolutionhead
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{4pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    정답 & $13$ & $9$ & $901$ & $651$ & $10$ & $13$ & $198$ & $474$ & $92$ & $27$ \\ \hline\hline
+    문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & \\ \hline
+    정답 & $81$ & $240$ & $343$ & $16$ & $20$ & $20$ & $72$ & $34$ & $15$ & \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions
+\end{document}

@@ -1,0 +1,212 @@
+% ========================================================================
+%  contents/placement/mid3-1.tex — 도성 배치고사 · 중3-1 과정 (10문항 · 60분 · 100점 만점)
+%  대상: 중학교 3학년 1학기 진도까지 나간 학생
+%  교과 범위: 제곱근과 실수 · 다항식의 곱셈과 인수분해 · 이차방정식 · 이차함수
+%
+%  1~3번  : 교과 범위 자체 출제 — 각 8점 (contents/placement/sources/mid3-1-01~03.tex 를 \input)
+%  4~10번 : KJMO · KMO 중등부 1차 · 성대경시 기출 — 4~8번 각 10점, 9~10번 각 13점
+%           (contents/midkmo 회차 파일의 블록을 그대로 복사, 배점만 변경. 출처는 해설 첫 줄)
+%     4번 : 2023년 한국주니어수학올림피아드(KJMO) 3번 (정수)  ← midkmo/round03.tex 9번
+%     5번 : 2023년 한국주니어수학올림피아드(KJMO) 12번 (정수)  ← midkmo/round05.tex 14번
+%     6번 : 2026년 제40회 KMO 중등부 1차 유형 가 1번 (대수)  ← midkmo/round06.tex 1번
+%     7번 : 2023년 제37회 KMO 중등부 1차 1번 (대수)  ← midkmo/round02.tex 7번
+%     8번 : 2025년 제39회 KMO 중등부 1차 3번 (정수)  ← midkmo/round03.tex 11번
+%     9번 : 2026년 제40회 KMO 중등부 1차 유형 가 10번 (정수)  ← midkmo/round06.tex 10번
+%    10번 : 2021년 제35회 KMO 중등부 1차 1번 (대수)  ← midkmo/round02.tex 6번
+%  정답 : 45 90 33 13 20 21 10 78 76 98
+% ========================================================================
+
+\providecommand{\kmosqbox}{\framebox[3.0mm]{\rule{0pt}{3.0mm}}}
+
+% 1번 [8점] — 교과 범위 자체 출제 (제곱근과 실수)
+\input{contents/placement/sources/mid3-1-01}
+
+% 2번 [8점] — 교과 범위 자체 출제 (인수분해 공식의 활용)
+\input{contents/placement/sources/mid3-1-02}
+
+% 3번 [8점] — 교과 범위 자체 출제 (이차방정식의 활용)
+\input{contents/placement/sources/mid3-1-03}
+
+% 4번 [10점] — 2023년 한국주니어수학올림피아드(KJMO) 3번 (정수)
+\begin{problem}{}
+다음 조건을 만족하는 두 자리 자연수 \(n\)의 개수를 구하시오.
+\begin{conditionbox}
+\(n\)의 십의 자릿수와 일의 자릿수를 바꾸면 \(n\)보다 작은 두 자리 자연수 \(m\)을 얻으며,
+두 수의 차 \(n-m\)은 어떤 자연수의 제곱이다.
+\end{conditionbox}
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$13$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 3번 (정수)\par
+\textbf{정답풀이 : } \(n=10a+b\)라 하면 \(m=10b+a\)이고, \(m\)도 두 자리 수이므로 \(b\ge1\)이다.\\
+\(n-m=9(a-b)>0\)이므로 \(a>b\)이다.\\
+\(9(a-b)\)가 제곱수가 되려면 \(a-b\)가 제곱수여야 하는데 \(1\le a-b\le 8\)이므로
+\(a-b=1\) 또는 \(a-b=4\)이다.\\
+\(a-b=1\)인 경우: \((a,b)=(2,1),(3,2),\dots,(9,8)\)로 \(8\)개이다.\\
+\(a-b=4\)인 경우: \((a,b)=(5,1),(6,2),\dots,(9,5)\)로 \(5\)개이다.\\
+따라서 조건을 만족하는 \(n\)은 모두 \(8+5=13\)개이다.
+\begin{flushright}
+  정답 $13$
+\end{flushright}
+}
+\end{problem}
+
+% 5번 [10점] — 2023년 한국주니어수학올림피아드(KJMO) 12번 (정수)
+\begin{problem}{}
+두 자연수 \(m\)과 \(n\)에 대하여 \(\dfrac{1}{m}+\dfrac{1}{n}=\dfrac{3}{10}\)이 성립할 때,
+가장 큰 \(m\)의 값은?
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 12번 (정수)\par
+\textbf{정답풀이 : } 양변에 \(10mn\)을 곱하면 \(10n+10m=3mn\), 즉 \(3mn-10m-10n=0\)이다.\\
+양변에 \(3\)을 곱해 정리하면 \((3m-10)(3n-10)=100\)이다.\\
+\(3m-10\)은 \(3\)으로 나눈 나머지가 \(2\)인 \(100\)의 약수이므로 \(2,\ 5,\ 20,\ 50\) 중 하나이다.\\
+\(m\)이 가장 크려면 \(3m-10=50\)이어야 하고, 이때 \(m=20\), \(3n-10=2\)에서 \(n=4\)이다.\\
+검산: \(\dfrac{1}{20}+\dfrac{1}{4}=\dfrac{1+5}{20}=\dfrac{3}{10}\)이다. 따라서 가장 큰 \(m\)은 \(20\)이다.
+\begin{flushright}
+  정답 $20$
+\end{flushright}
+}
+\end{problem}
+
+% 6번 [10점] — 2026년 제40회 KMO 중등부 1차 유형 가 1번 (대수)
+\begin{problem}{}
+방정식 \(x^2-3x+1=0\)의 서로 다른 두 근을 \(a\), \(b\)라 할 때,
+\(\dfrac{a^4-b^4}{a-b}\)의 값을 구하여라.
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$21$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 1번 (대수)\par
+\textbf{정답풀이 : } 근과 계수의 관계에서 \(a+b=3\), \(ab=1\)이다.\\
+\(a^4-b^4=(a^2-b^2)(a^2+b^2)=(a-b)(a+b)(a^2+b^2)\)이고 \(a\ne b\)이므로\\
+\(\dfrac{a^4-b^4}{a-b}=(a+b)(a^2+b^2)=(a+b)\bigl\{(a+b)^2-2ab\bigr\}\)\\
+\(=3\times(9-2)=3\times7=21\)
+\begin{flushright}
+  정답 $21$
+\end{flushright}
+}
+\end{problem}
+
+% 7번 [10점] — 2023년 제37회 KMO 중등부 1차 1번 (대수)
+\begin{problem}{}
+부등식 \(2x^2-6x+4\le3x\)를 만족하는 모든 정수 \(x\)의 합을 구하여라.
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$10$}
+\Solution{%
+\textbf{출처 : } 2023년 제37회 KMO 중등부 1차 1번 (대수)\par
+\textbf{정답풀이 : } 이항하여 인수분해하면\\
+\(2x^2-9x+4\le0\ \Longrightarrow\ (2x-1)(x-4)\le0\ \Longrightarrow\ \dfrac12\le x\le4\)\\
+이 범위의 정수는 \(1,2,3,4\)이므로 합은\\
+\(1+2+3+4=10\)
+\begin{flushright}
+  정답 $10$
+\end{flushright}
+}
+\end{problem}
+
+% 8번 [10점] — 2025년 제39회 KMO 중등부 1차 3번 (정수)
+\begin{problem}{}
+100 이하의 양의 정수 \(a\), \(b\)가 다음 등식을 만족할 때, 가능한 \(a\) 중 가장 큰 값을 구하여라.
+\[
+a^2 - a = 13(b^2-b)
+\]
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$78$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 3번 (정수)\par
+\textbf{정답풀이 : } \(a(a-1)=13b(b-1)\)에서 \(a\)와 \(a-1\)은 서로소이므로 \(13\)은 \(a\) 또는 \(a-1\) 중 하나만을 나눈다.\\
+즉 \(a\equiv0\) 또는 \(1\pmod{13}\)이어야 한다.\\
+\(100\) 이하에서 이를 만족하는 값을 큰 순서로 나열하면 \(92,\;91,\;79,\;78,\dots\)이다.\\
+각 후보에 대해 \(\dfrac{a(a-1)}{13}\)이 \(b(b-1)\) 꼴인지, 즉 \(1+4\times\dfrac{a(a-1)}{13}\)이 완전제곱수인지 확인한다.\\
+\(a=92\)일 때 \(\dfrac{a(a-1)}{13}=644\)이고 \(1+4\times644=2577\)은 완전제곱수가 아니다.\\
+\(a=91\)일 때 \(\dfrac{a(a-1)}{13}=630\)이고 \(1+4\times630=2521\)은 완전제곱수가 아니다.\\
+\(a=79\)일 때 \(\dfrac{a(a-1)}{13}=474\)이고 \(1+4\times474=1897\)은 완전제곱수가 아니다.\\
+\(a=78\)일 때 \(\dfrac{a(a-1)}{13}=462\)이고 \(1+4\times462=1849=43^2\)이므로\\
+\(b=\dfrac{1+43}{2}=22\)로 조건을 만족한다.\\
+따라서 가능한 \(a\)의 최댓값은 \(78\)이다.
+\begin{flushright}
+  정답 $78$
+\end{flushright}
+}
+\end{problem}
+
+% 9번 [13점] — 2026년 제40회 KMO 중등부 1차 유형 가 10번 (정수)
+\begin{problem}{}
+양의 정수 \(n\)에 대하여 \(n^2+40n+20\)이 완전제곱수가 되는 \(n\)의 최댓값을 구하여라.
+\probpoints{13}
+\vfill
+\answerline
+\Answer{$76$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 10번 (정수)\par
+\textbf{정답풀이 : } \(n^2+40n+20=k^2\ (k\ge0)\)이라 하면\\
+\((n+20)^2-380=k^2,\qquad (n+20-k)(n+20+k)=380\)\\
+이다. 두 인수의 합 \(2(n+20)\)이 짝수이므로 두 인수는 홀짝이 같고, 곱이 짝수이므로 둘 다 짝수이다.
+\(n+20-k=2s\), \(n+20+k=2t\ (s\le t)\)로 놓으면\\
+\(4st=380,\qquad st=95=5\times19\)\\
+이고 \(n+20=s+t\)이다.\\
+\((s,t)=(1,95)\)이면 \(n+20=96\), 즉 \(n=76\)\\
+\((s,t)=(5,19)\)이면 \(n+20=24\), 즉 \(n=4\)\\
+따라서 최댓값은 \(n=76\)이다.
+(확인: \(76^2+40\times76+20=5776+3040+20=8836=94^2\))
+\begin{flushright}
+  정답 $76$
+\end{flushright}
+}
+\end{problem}
+
+% 10번 [13점] — 2021년 제35회 KMO 중등부 1차 1번 (대수)
+\begin{problem}{}
+실수 \(a\), \(b\)가 다음 두 식을 모두 만족한다. \(18(a+b)^2\)의 값을 구하여라.
+\[
+5a^2+ab+8a=-2,\quad 2b^2+ab+8b+2a=-8
+\]
+\probpoints{13}
+\vfill
+\answerline
+\Answer{$98$}
+\Solution{%
+\textbf{출처 : } 2021년 제35회 KMO 중등부 1차 1번 (대수)\par
+\textbf{정답풀이 : } 두 식을 더하면\\
+\(5a^2+2b^2+2ab+10a+8b+10=0\)\\
+\(t=a+b\)로 놓고 \(b=t-a\)를 대입하여 \(a\)에 대한 이차방정식으로 정리하면\\
+\(5a^2+2(1-t)a+2t^2+8t+10=0\)\\
+실수 \(a\)가 존재해야 하므로 판별식이 \(0\) 이상이어야 한다.\\
+\(\dfrac D4=(1-t)^2-5(2t^2+8t+10)=-9t^2-42t-49=-(3t+7)^2\ge0\)\\
+따라서 \((3t+7)^2\le0\)이 되어 \(t=-\dfrac73\)으로 강제된다.\\
+(이때 \(a=\dfrac{1-t}{5}=-\dfrac23\), \(b=-\dfrac53\)이고 원래 두 식을 모두 만족함을 확인할 수 있다.)\\
+따라서 \(18(a+b)^2=18\times\dfrac{49}{9}=98\)이다.
+\begin{flushright}
+  정답 $98$
+\end{flushright}
+}
+\end{problem}
+
+% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{4pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    출처 & 교과 & 교과 & 교과 & KJMO & KJMO & KMO & KMO & KMO & KMO & KMO \\ \hline
+    배점 & 8 & 8 & 8 & 10 & 10 & 10 & 10 & 10 & 13 & 13 \\ \hline
+    정답 & $45$ & $90$ & $33$ & $13$ & $20$ & $21$ & $10$ & $78$ & $76$ & $98$ \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions

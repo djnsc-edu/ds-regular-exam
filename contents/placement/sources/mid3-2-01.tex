@@ -1,0 +1,30 @@
+% 배치고사 · 중3-2 과정 1번 — 삼각비 (직각삼각형의 변의 길이)
+\begin{problem}{<중3-2 \textperiodcentered\ 삼각비> (기본)}
+$\angle\mathrm{B}=90^\circ$인 직각삼각형 $\mathrm{ABC}$에서 $\overline{\mathrm{AB}}=12$이고 $\tan A=\dfrac{5}{12}$이다.
+$\overline{\mathrm{AC}}+\overline{\mathrm{BC}}$의 값을 구하시오.
+\par\vspace{0.6em}
+{\centering
+\begin{tikzpicture}[x=1mm, y=1mm, line width=0.5pt]
+  \coordinate (B) at (0,0);
+  \coordinate (A) at (36,0);
+  \coordinate (C) at (0,15);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (3,0) -- (3,3) -- (0,3);
+  \node[below right] at (A) {$\mathrm{A}$};
+  \node[below left] at (B) {$\mathrm{B}$};
+  \node[above left] at (C) {$\mathrm{C}$};
+  \node[below] at (18,0) {\scriptsize $12$};
+\end{tikzpicture}\par}
+\probpoints{8}
+\vfill
+\answerline
+\Answer{$18$}
+\Solution{%
+\textbf{출제의도 : } 삼각비의 뜻으로 변의 길이를 구하고 피타고라스 정리로 빗변을 구할 수 있는가?\par
+\textbf{정답풀이 : } $\tan A=\dfrac{\overline{\mathrm{BC}}}{\overline{\mathrm{AB}}}=\dfrac{\overline{\mathrm{BC}}}{12}=\dfrac5{12}$이므로
+$\overline{\mathrm{BC}}=5$이다.\\
+피타고라스 정리에 의해 $\overline{\mathrm{AC}}=\sqrt{12^2+5^2}=\sqrt{169}=13$이다.\\
+따라서 $\overline{\mathrm{AC}}+\overline{\mathrm{BC}}=13+5=18$이다.
+\begin{flushright}정답 $18$\end{flushright}
+}
+\end{problem}

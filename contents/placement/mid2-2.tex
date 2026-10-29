@@ -1,0 +1,360 @@
+% ========================================================================
+%  contents/placement/mid2-2.tex — 도성 배치고사 · 중2-2 과정 (10문항 · 60분 · 100점 만점)
+%  대상: 중학교 2학년 2학기 진도까지 나간 학생
+%  교과 범위: 삼각형과 사각형의 성질 · 도형의 닮음 · 피타고라스 정리 · 확률
+%
+%  1~3번  : 교과 범위 자체 출제 — 각 8점 (contents/placement/sources/mid2-2-01~03.tex 를 \input)
+%  4~10번 : KJMO · KMO 중등부 1차 · 성대경시 기출 — 4~8번 각 10점, 9~10번 각 13점
+%           (contents/midkmo 회차 파일의 블록을 그대로 복사, 배점만 변경. 출처는 해설 첫 줄)
+%     4번 : 2021년 한국주니어수학올림피아드(KJMO) 2교시 7번 (기하)  ← midkmo/round03.tex 16번
+%     5번 : 2022년 한국주니어수학올림피아드(KJMO) 13번 (기하)  ← midkmo/round05.tex 15번
+%     6번 : 2022년 한국주니어수학올림피아드(KJMO) 6번 (기하)  ← midkmo/round03.tex 14번
+%     7번 : 2021년 한국주니어수학올림피아드(KJMO) 1교시 3번 (기하)  ← midkmo/round02.tex 13번
+%     8번 : 2023년 한국주니어수학올림피아드(KJMO) 11번 (기하)  ← midkmo/round04.tex 18번
+%     9번 : 2025년 제39회 KMO 중등부 1차 2번 (기하)  ← midkmo/round02.tex 12번
+%    10번 : 2026년 제40회 KMO 중등부 1차 유형 가 19번 (기하)  ← midkmo/round06.tex 19번
+%  정답 : 72 32 17 80 20 15 150 305 78 24
+% ========================================================================
+
+\providecommand{\kmosqbox}{\framebox[3.0mm]{\rule{0pt}{3.0mm}}}
+
+% 1번 [8점] — 교과 범위 자체 출제 (이등변삼각형의 성질)
+\input{contents/placement/sources/mid2-2-01}
+
+% 2번 [8점] — 교과 범위 자체 출제 (닮은 도형의 넓이의 비)
+\input{contents/placement/sources/mid2-2-02}
+
+% 3번 [8점] — 교과 범위 자체 출제 (확률)
+\input{contents/placement/sources/mid2-2-03}
+
+% 4번 [10점] — 2021년 한국주니어수학올림피아드(KJMO) 2교시 7번 (기하)
+\begin{problem}{}
+다음 그림에서 \(\angle ABC = 50^\circ\), \(\angle ACB = 25^\circ\)이고,
+\(\overline{AB} = \overline{CD}\)이다. \(\angle BAD\)는 몇 도(\(^\circ\))인가?
+
+\par\centering
+\begin{tikzpicture}[scale=1.05, line width=0.6pt]
+  \draw (0,0) -- (2.25,2.68) -- (8,0) -- cycle;
+  \draw (2.25,2.68) -- (4.5,0);
+  % 각 표시
+  \draw (0.85,0) arc (0:50:0.85);
+  \node at (1.35,0.4) {$50^\circ$};
+  \draw (6.8,0) arc (180:155:1.2);
+  \node at (6.35,0.33) {$25^\circ$};
+  \draw (2.9412,1.9078) arc (-49.98:-25:1.02);
+  \draw (3.0311,2.0148) arc (-49.98:-25:1.13);
+  % 같은 길이 표시 (AB, CD)
+  \draw (1.0555,1.4335) -- (1.1945,1.2465);
+  \draw (1.1755,1.5335) -- (1.3145,1.3465);
+  \draw (6.15,-0.14) -- (6.15,0.14);
+  \draw (6.35,-0.14) -- (6.35,0.14);
+  \node[below left] at (0,0) {$B$};
+  \node[above] at (2.25,2.68) {$A$};
+  \node[below] at (4.5,0) {$D$};
+  \node[below right] at (8,0) {$C$};
+\end{tikzpicture}
+\par
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$80$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 7번 (기하)\par
+\textbf{정답풀이 : } \(\angle BAC = 180^\circ - 50^\circ - 25^\circ = 105^\circ\)이다.\\
+선분 \(BC\) 위에 \(\angle AD'B = 50^\circ\)가 되는 점 \(D'\)을 잡자.
+삼각형 \(ABD'\)은 \(\angle ABD' = \angle AD'B = 50^\circ\)인 이등변삼각형이므로
+\(\overline{AD'} = \overline{AB}\)이다.\\
+삼각형 \(AD'C\)에서 \(\angle AD'C = 180^\circ - 50^\circ = 130^\circ\),
+\(\angle ACD' = 25^\circ\)이므로 \(\angle D'AC = 180^\circ - 130^\circ - 25^\circ = 25^\circ\)이다.\\
+즉 삼각형 \(AD'C\)는 \(\angle D'AC = \angle D'CA\)인 이등변삼각형이고
+\(\overline{D'C} = \overline{D'A} = \overline{AB}\)이다.\\
+그런데 선분 \(BC\) 위에서 \(\overline{CD} = \overline{AB}\)인 점 \(D\)는
+\(C\)로부터의 거리로 유일하게 정해지므로 \(D = D'\)이다.\\
+따라서 \(\angle BAD = \angle BAC - \angle DAC = 105^\circ - 25^\circ = 80^\circ\)이다.
+\begin{flushright}
+  정답 $80$
+\end{flushright}
+}
+\end{problem}
+
+% 5번 [10점] — 2022년 한국주니어수학올림피아드(KJMO) 13번 (기하)
+\begin{problem}{}
+다음 그림에서 정사각형 \(ABCD\) 위의 점 \(E\), \(F\)에 대하여
+\(\angle BAE=10^\circ\), \(\angle AFD=55^\circ\)이다. 이때 \(\angle FEC\)는 몇 도(\(^\circ\))인가?
+
+\par\centering
+\begin{tikzpicture}[scale=0.9, line width=0.5pt]
+  \draw (0,0) rectangle (4,4);
+  \draw (0,4) -- (0.71,0) -- (4,1.2) -- cycle;
+  \node[above left] at (0,4) {$A$};
+  \node[above right] at (4,4) {$D$};
+  \node[below left] at (0,0) {$B$};
+  \node[below right] at (4,0) {$C$};
+  \node[below] at (0.71,0) {$E$};
+  \node[right] at (4,1.2) {$F$};
+\end{tikzpicture}
+\par
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$20$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 13번 (기하)\par
+\textbf{정답풀이 : } \(\angle DAF=90^\circ-55^\circ=35^\circ\)이므로
+\(\angle EAF=90^\circ-10^\circ-35^\circ=45^\circ=\angle BAE+\angle DAF\)이다.\\
+\(\overline{AB}=\overline{AD}\)이므로 \(\triangle ABE\)를 \(AE\)를 접는 선으로,
+\(\triangle ADF\)를 \(AF\)를 접는 선으로 안쪽으로 접으면,
+\(\angle EAG=10^\circ\), \(\angle FAG=35^\circ\)가 되어 \(B\)와 \(D\)는 같은 점 \(G\)로 옮겨진다.\\
+이때 \(\angle AGE=\angle ABE=90^\circ\), \(\angle AGF=\angle ADF=90^\circ\)이므로
+\(E\), \(G\), \(F\)는 한 직선 위에 있다. 즉 \(G\)는 선분 \(EF\) 위의 점이다.\\
+따라서 \(\angle AEF=\angle AEB=90^\circ-10^\circ=80^\circ\)이고,
+\(E\)에서 \(\angle BEA+\angle AEF+\angle FEC=180^\circ\)이므로\\
+\(\angle FEC=180^\circ-80^\circ-80^\circ=20^\circ\)이다.
+\begin{flushright}
+  정답 $20$
+\end{flushright}
+}
+\end{problem}
+
+% 6번 [10점] — 2022년 한국주니어수학올림피아드(KJMO) 6번 (기하)
+\begin{problem}{}
+다음 그림에서 평행사변형 \(ABCD\)의 넓이는 36, \(\triangle ABE\)의 넓이는 6,
+\(\triangle AFD\)의 넓이는 9이다. 이때 \(\triangle AEF\)의 넓이는?
+
+\par\centering
+\begin{tikzpicture}[scale=1.0, line width=0.5pt]
+  \draw (0,0) -- (4.6,0) -- (5.6,2) -- (1,2) -- cycle;
+  \draw (1,2) -- (1.53,0) -- (5.1,1) -- cycle;
+  \node[above] at (1,2) {$A$};
+  \node[above] at (5.6,2) {$D$};
+  \node[below left] at (0,0) {$B$};
+  \node[below] at (4.6,0) {$C$};
+  \node[below] at (1.53,0) {$E$};
+  \node[right] at (5.1,1) {$F$};
+\end{tikzpicture}
+\par
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$15$}
+\Solution{%
+\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 6번 (기하)\par
+\textbf{정답풀이 : } 변 \(BC\)를 밑변으로 할 때 평행사변형의 높이를 \(h\)라 하면 \(\overline{BC}\times h=36\)이다.\\
+\(\triangle ABE\)의 넓이는 \(\dfrac{1}{2}\overline{BE}\times h=6\)이므로
+\(\overline{BE}\times h=12\), 즉 \(\overline{BE}=\dfrac{1}{3}\overline{BC}\)이고
+\(\overline{EC}=\dfrac{2}{3}\overline{BC}\)이다.\\
+마찬가지로 변 \(CD\)를 밑변으로 하면 \(A\)에서 직선 \(CD\)까지의 거리 \(h'\)에 대해
+\(\overline{CD}\times h'=2\times(\triangle ACD\text{의 넓이})=36\)이고,
+\(\triangle AFD\)의 넓이가 \(\dfrac{1}{2}\overline{FD}\times h'=9\)이므로
+\(\overline{FD}=\dfrac{1}{2}\overline{CD}\), 즉 \(F\)는 \(CD\)의 중점이다.\\
+\(\triangle ECF\)는 \(\triangle BCD\)와 꼭지각 \(C\)를 공유하고 두 변의 비가
+\(\dfrac{2}{3}\), \(\dfrac{1}{2}\)이므로 넓이는
+\(\dfrac{2}{3}\times\dfrac{1}{2}\times(\triangle BCD\text{의 넓이})
+=\dfrac{1}{3}\times18=6\)이다.\\
+따라서 \(\triangle AEF=36-6-9-6=15\)이다.
+\begin{flushright}
+  정답 $15$
+\end{flushright}
+}
+\end{problem}
+
+% 7번 [10점] — 2021년 한국주니어수학올림피아드(KJMO) 1교시 3번 (기하)
+\begin{problem}{}
+다음 그림에서 \(\angle ABC = \angle CDE = 90^\circ\)이고 \(\overline{AB} = 10\),
+\(\overline{CD} = 30\)일 때, 삼각형 \(BCE\)의 넓이는?
+
+\par\centering
+\begin{tikzpicture}[x=1cm, y=0.5cm, line width=0.6pt]
+  \fill[gray!40] (0,0) -- (1.5,0) -- (6,-4.5) -- cycle;
+  \draw (0,1.5) -- (0,0) -- (6,0);
+  \draw (6,0) -- (6,-4.5);
+  \draw (0,1.5) -- (6,-4.5);
+  \draw (0.22,0) -- (0.22,0.44) -- (0,0.44);
+  \draw (5.78,0) -- (5.78,-0.44) -- (6,-0.44);
+  \node[above] at (0,1.5) {$A$};
+  \node[below left] at (0,0) {$B$};
+  \node[above] at (1.6,0.05) {$C$};
+  \node[above right] at (6,0) {$D$};
+  \node[below right] at (6,-4.5) {$E$};
+\end{tikzpicture}
+\par
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$150$}
+\Solution{%
+\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 3번 (기하)\par
+\textbf{정답풀이 : } 점 \(B\), \(C\), \(D\)는 한 직선 위에 있고 \(A\), \(C\), \(E\)도 한 직선 위에 있다.\\
+삼각형 \(ABC\)와 삼각형 \(EDC\)에서 \(\angle ABC = \angle EDC = 90^\circ\)이고
+\(\angle ACB = \angle ECD\)(맞꼭지각)이므로 두 삼각형은 닮음이다.\\
+따라서 \(\overline{AB} : \overline{BC} = \overline{ED} : \overline{DC}\), 즉\\
+\(\overline{BC} \times \overline{ED} = \overline{AB} \times \overline{DC} = 10 \times 30 = 300\)\\
+이다. 삼각형 \(BCE\)에서 밑변을 \(\overline{BC}\)로 잡으면 \(\overline{DE} \perp \overline{BD}\)이므로
+높이는 \(E\)에서 직선 \(BD\)까지의 거리인 \(\overline{ED}\)이다.\\
+따라서 삼각형 \(BCE\)의 넓이는
+\(\dfrac{1}{2} \times \overline{BC} \times \overline{ED} = \dfrac{1}{2} \times 300 = 150\)이다.
+\begin{flushright}
+  정답 $150$
+\end{flushright}
+}
+\end{problem}
+
+% 8번 [10점] — 2023년 한국주니어수학올림피아드(KJMO) 11번 (기하)
+\begin{problem}{}
+정사각형 \(ABCD\)의 한 변 \(AB\)에서 점 \(E\)를 잡고, 점 \(A\)와 점 \(C\)에서
+선분 \(DE\)에 내린 수선의 발을 각각 \(P\)와 \(Q\)라 하자.
+\(\overline{AP}=7\), \(\overline{CQ}=16\)일 때, 정사각형 \(ABCD\)의 넓이는 얼마인가?
+
+\par\centering
+\begin{tikzpicture}[x=1.05cm, y=1.05cm, line width=0.5pt]
+  \draw (0,0) rectangle (4.2,4.2);
+  \draw (4.2,4.2) -- (0,2.36);
+  \draw (0,4.2) -- (0.68,2.66);
+  \draw (4.2,0) -- (2.66,3.52);
+  % 직각 표시 (P)
+  \draw (0.845,2.732) -- (0.772,2.897) -- (0.607,2.825);
+  % 직각 표시 (Q)
+  \draw (2.825,3.592) -- (2.897,3.427) -- (2.732,3.435);
+  \node[above left] at (0,4.2) {$A$};
+  \node[above right] at (4.2,4.2) {$D$};
+  \node[below left] at (0,0) {$B$};
+  \node[below right] at (4.2,0) {$C$};
+  \node[left] at (0,2.36) {$E$};
+  \node[below] at (0.72,2.56) {$P$};
+  \node[above] at (2.6,3.66) {$Q$};
+\end{tikzpicture}
+\par
+\probpoints{10}
+\vfill
+\answerline
+\Answer{$305$}
+\Solution{%
+\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 11번 (기하)\par
+\textbf{정답풀이 : } 직각삼각형 \(APD\)와 \(DQC\)를 비교하자.\\
+점 \(D\)에서 \(\angle ADE+\angle QDC=\angle ADC=90^\circ\)이고,
+직각삼각형 \(APD\)에서 \(\angle PAD=90^\circ-\angle ADP=\angle QDC\)이다.\\
+빗변에 대하여 \(\overline{AD}=\overline{DC}\)이므로 두 직각삼각형은 합동이고,
+따라서 \(\overline{DP}=\overline{CQ}=16\), \(\overline{DQ}=\overline{AP}=7\)이다.\\
+직각삼각형 \(APD\)에서 피타고라스 정리에 의해\\
+\(\overline{AD}^2=\overline{AP}^2+\overline{PD}^2=7^2+16^2=49+256=305\)\\
+이고, 정사각형 \(ABCD\)의 넓이는 \(\overline{AD}^2=305\)이다.
+\begin{flushright}
+  정답 $305$
+\end{flushright}
+}
+\end{problem}
+
+% 9번 [13점] — 2025년 제39회 KMO 중등부 1차 2번 (기하)
+\begin{problem}{}
+볼록사각형 \(ABCD\)의 네 변의 길이가 각각 \(\overline{AB}=9\), \(\overline{BC}=12\), \(\overline{CD}=13\), \(\overline{DA}=4\)이다.
+\(\angle ABC=90^\circ\)일 때, 사각형 \(ABCD\)의 넓이를 구하여라.
+\probpoints{13}
+\vfill
+\answerline
+\Answer{$78$}
+\Solution{%
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 2번 (기하)\par
+\textbf{정답풀이 : } \par\centering
+\begin{tikzpicture}[scale=0.4, line width=0.6pt]
+  \coordinate (A) at (0,9);
+  \coordinate (B) at (0,0);
+  \coordinate (C) at (12,0);
+  \coordinate (D) at (3.84,10.12);
+  \coordinate (H) at (8.64,11.52);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (A) -- (C);
+  \draw[dashed] (D) -- (H) -- (C);
+  \draw (0,1) -- (1,1) -- (1,0);
+  \draw (7.68,11.24) -- (7.96,10.28) -- (8.92,10.56);
+  \fill (A) circle (2.5pt) node[above left] {$A$};
+  \fill (B) circle (2.5pt) node[below left] {$B$};
+  \fill (C) circle (2.5pt) node[below right] {$C$};
+  \fill (D) circle (2.5pt) node[above] {$D$};
+  \fill (H) circle (2.5pt) node[above right] {$H$};
+\end{tikzpicture}
+\par
+\vspace{2em}
+\(\triangle ABC\)에서 피타고라스 정리에 의해 \(\overline{AC}=15\)이다.\\
+\(C\)에서 \(AD\)에 내린 수선의 발을 \(H\)라 하자.\\
+피타고라스 보조정리에 의해\\
+\[\overline{AC}^2-\overline{DC}^2=\overline{AH}^2-\overline{DH}^2\]
+\(\Rightarrow 15^2-13^2=(4+\overline{DH})^2-\overline{DH}^2\)\\
+\(\Rightarrow \overline{DH}=5\)\\
+\(\triangle CDH\)에서 피타고라스 정리에 의해 \(\overline{CH}=12\)이다.\\
+\(\therefore [ABCD]=[ABC]+[ADC]=\dfrac{1}{2}\times9\times12+\dfrac{1}{2}\times4\times12=78\)\\
+(단, \([K]\)는 도형 \(K\)의 넓이를 의미한다.)
+\begin{flushright}
+  정답 $78$
+\end{flushright}
+}
+\end{problem}
+
+% 10번 [13점] — 2026년 제40회 KMO 중등부 1차 유형 가 19번 (기하)
+\begin{problem}{}
+넓이가 \(54\)인 삼각형 \(\mathrm{ABC}\)의 변 \(\mathrm{AB}\) 위에 점 \(\mathrm{D}\),
+변 \(\mathrm{CA}\) 위에 점 \(\mathrm{E}\)가 있다. 점 \(\mathrm{F}\)는 선분 \(\mathrm{DE}\) 위에 있는
+점으로, 삼각형 \(\mathrm{BDF}\)의 넓이는 \(2\)이고, 삼각형 \(\mathrm{CEF}\)의 넓이는 \(16\)이다.
+삼각형 \(\mathrm{BCF}\)의 넓이를 구하여라.
+\probpoints{13}
+\vfill
+\answerline
+\Answer{$24$}
+\Solution{%
+\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 19번 (기하)\par
+\textbf{정답풀이 : } \([\ \cdot\ ]\)로 넓이를 나타내고\\
+\(p=\dfrac{\overline{\mathrm{BD}}}{\overline{\mathrm{DA}}},\qquad
+  q=\dfrac{\overline{\mathrm{CE}}}{\overline{\mathrm{EA}}},\qquad
+  r=\dfrac{\overline{\mathrm{DF}}}{\overline{\mathrm{FE}}},\qquad S=[\mathrm{ADE}]\)\\
+라 하자. \(\mathrm{F}\)가 \(\overline{\mathrm{DE}}\) 위에 있으므로\\
+\([\mathrm{ADF}]=\dfrac{r}{1+r}S,\qquad [\mathrm{AEF}]=\dfrac{1}{1+r}S\)\\
+이고, 밑변의 비를 이용하면\\
+\([\mathrm{BDF}]=p\,[\mathrm{ADF}]=\dfrac{pr}{1+r}S=2,\qquad
+  [\mathrm{CEF}]=q\,[\mathrm{AEF}]=\dfrac{q}{1+r}S=16\)\\
+이다. 또 \([\mathrm{ABC}]=(1+p)(1+q)S=54\)이므로\\
+\(\dfrac{54}{2}=\dfrac{(1+p)(1+q)(1+r)}{pr}=27,\qquad
+  \dfrac{54}{16}=\dfrac{(1+p)(1+q)(1+r)}{q}=\dfrac{27}{8}\)\\
+이다. 두 식에서 \(q=8pr\)이고 \((1+p)(1+q)(1+r)=27pr\)이므로\\
+\((1+p)(1+r)(1+8pr)=27pr\)\\
+이고, 좌변을 전개하면\\
+\(1+p+r+9pr+8p^2r+8pr^2+8p^2r^2=27pr\)\\
+\(1+p+r+8p^2r+8pr^2+8p^2r^2=18pr\qquad\cdots\ (\ast)\)\\
+이제 \((\ast)\)의 좌변을 아홉 개의 항으로 쪼개어 산술\(\,\)--\(\,\)기하평균 부등식을 적용한다.\\
+\(\dfrac12+\dfrac12+p+r+4p^2r+4p^2r+4pr^2+4pr^2+8p^2r^2
+ \ \ge\ 9\sqrt[9]{\dfrac12\cdot\dfrac12\cdot p\cdot r\cdot(4p^2r)^2(4pr^2)^2\cdot8p^2r^2}\)\\
+이고 근호 안은\\
+\(\dfrac14\cdot pr\cdot16p^4r^2\cdot16p^2r^4\cdot8p^2r^2=512\,p^9r^9\)\\
+이므로 우변은 \(9\sqrt[9]{512p^9r^9}=9\cdot2pr=18pr\)이다. 즉 \((\ast)\)의 좌변은 항상 \(18pr\) 이상이고,
+\((\ast)\)가 성립하려면 등호가 성립해야 하므로 아홉 항이 모두 같아야 한다. 즉\\
+\(\dfrac12=p=r=4p^2r=4pr^2=8p^2r^2\ \Longrightarrow\ p=r=\dfrac12,\qquad
+  q=8\cdot\dfrac12\cdot\dfrac12=2\)\\
+이다. 따라서\\
+\(S=\dfrac{54}{(1+p)(1+q)}=\dfrac{54}{\frac32\times3}=12\)\\
+이다. 점 \(\mathrm{F}\)와 둘레
+\(\mathrm{A}\to\mathrm{D}\to\mathrm{B}\to\mathrm{C}\to\mathrm{E}\to\mathrm{A}\)를 이어 만든
+다섯 삼각형의 넓이의 합이 \([\mathrm{ABC}]\)이고
+\([\mathrm{FAD}]+[\mathrm{FEA}]=[\mathrm{ADE}]=S\)이므로\\
+\([\mathrm{ABC}]=S+[\mathrm{BDF}]+[\mathrm{BCF}]+[\mathrm{CEF}]\)\\
+\([\mathrm{BCF}]=54-12-2-16=24\)
+\begin{flushright}
+  정답 $24$
+\end{flushright}
+}
+\end{problem}
+
+% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{center}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.6}%
+  \setlength{\tabcolsep}{4pt}%
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
+    출처 & 교과 & 교과 & 교과 & KJMO & KJMO & KJMO & KJMO & KJMO & KMO & KMO \\ \hline
+    배점 & 8 & 8 & 8 & 10 & 10 & 10 & 10 & 10 & 13 & 13 \\ \hline
+    정답 & $72$ & $32$ & $17$ & $80$ & $20$ & $15$ & $150$ & $305$ & $78$ & $24$ \\ \hline
+  \end{tabular}
+\end{center}
+\bigskip
+\PrintSolutions

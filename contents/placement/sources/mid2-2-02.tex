@@ -1,0 +1,39 @@
+% 배치고사 · 중2-2 과정 2번 — 도형의 닮음 (닮음비와 넓이의 비)
+\begin{problem}{<중2-2 \textperiodcentered\ 닮은 도형의 넓이의 비> (표준)}
+$\triangle\mathrm{ABC}$의 두 변 $\mathrm{AB}$, $\mathrm{AC}$ 위에 각각 점 $\mathrm{D}$, $\mathrm{E}$가 있고
+$\overline{\mathrm{DE}}\,/\!/\,\overline{\mathrm{BC}}$이다. $\overline{\mathrm{AD}}=6$, $\overline{\mathrm{DB}}=4$이고
+$\triangle\mathrm{ADE}$의 넓이가 $18$일 때, 사각형 $\mathrm{DBCE}$의 넓이를 구하시오.
+\par\vspace{0.6em}
+{\centering
+\begin{tikzpicture}[x=1mm, y=1mm, line width=0.5pt]
+  \coordinate (A) at (6,34);
+  \coordinate (B) at (-14,0);
+  \coordinate (C) at (22,0);
+  \coordinate (D) at ($(A)!0.6!(B)$);
+  \coordinate (E) at ($(A)!0.6!(C)$);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \draw (D) -- (E);
+  \node[above] at (A) {$\mathrm{A}$};
+  \node[below left] at (B) {$\mathrm{B}$};
+  \node[below right] at (C) {$\mathrm{C}$};
+  \node[left] at (D) {$\mathrm{D}$};
+  \node[right] at (E) {$\mathrm{E}$};
+  \node[left] at ($(A)!0.5!(D)$) {\scriptsize $6$};
+  \node[left] at ($(D)!0.5!(B)$) {\scriptsize $4$};
+\end{tikzpicture}\par}
+\probpoints{8}
+\vfill
+\answerline
+\Answer{$32$}
+\Solution{%
+\textbf{출제의도 : } 평행선으로 생기는 닮은 삼각형에서 닮음비와 넓이의 비의 관계를 쓸 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{DE}}\,/\!/\,\overline{\mathrm{BC}}$이므로
+$\triangle\mathrm{ADE}\sim\triangle\mathrm{ABC}$ (AA 닮음)이고, 닮음비는\\
+$\overline{\mathrm{AD}}:\overline{\mathrm{AB}}=6:(6+4)=3:5$\\
+이다. 넓이의 비는 닮음비의 제곱의 비이므로 $\triangle\mathrm{ADE}:\triangle\mathrm{ABC}=9:25$이다.\\
+$\triangle\mathrm{ADE}=18$이므로 $\triangle\mathrm{ABC}=18\times\dfrac{25}{9}=50$이고,\\
+$\square\mathrm{DBCE}=\triangle\mathrm{ABC}-\triangle\mathrm{ADE}=50-18=32$\\
+이다.
+\begin{flushright}정답 $32$\end{flushright}
+}
+\end{problem}
