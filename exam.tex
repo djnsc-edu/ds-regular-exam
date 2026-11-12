@@ -5,7 +5,7 @@
 %    xelatex -jobname=mid1-1-r03 -output-directory=output
 %      "\def\ExamGradeKey{mid1-1}\def\ExamRoundDisp{3}\def\ExamRoundFile{round03}\input{exam.tex}"
 %
-%  문제 소스는 contents\<학기키>\round<NN>.tex 에 있다. (mid1-1 ~ mid3-2, midkmo)
+%  문제 소스는 contents\<학기키>\round<NN>.tex 에 있다. (mid1-1 ~ mid3-2, high1-1, midkmo)
 % ==========================================================================
 \documentclass[10pt]{article}
 \usepackage{mogosa}
@@ -45,6 +45,7 @@
 \expandafter\def\csname mogosagrade@mid2-2\endcsname{중학교 2학년 2학기}
 \expandafter\def\csname mogosagrade@mid3-1\endcsname{중학교 3학년 1학기}
 \expandafter\def\csname mogosagrade@mid3-2\endcsname{중학교 3학년 2학기}
+\expandafter\def\csname mogosagrade@high1-1\endcsname{고등학교 1학년 1학기}
 \expandafter\def\csname mogosagrade@midkmo\endcsname{KMO 중등부}
 
 % jobname 해석 결과가 올바른 학기 키가 아니면 기본값으로 되돌린다
@@ -59,13 +60,17 @@
 
 % ---- 트랙별 시험 이름 ----
 %   midkmo(영재반) → 「영재반 정기고사」 / 중등 학기(mid1-1~mid3-2) → 「의대반 정기고사」
+%   고등 학기(high1-1) → 「정기고사」 (의대반 표기 없음 — 사용자 지시)
 \def\MogosaKeyKMO{midkmo}
+\def\MogosaKeyHighA{high1-1}
 \ifx\ExamGradeKey\MogosaKeyKMO
   \examname{영재반 정기고사}%
   \examgrade{}% 영재반은 표지·해설에 학년(KMO 중등부) 표기 생략 — 사용자 지시
+\else\ifx\ExamGradeKey\MogosaKeyHighA
+  \examname{정기고사}%
 \else
   \examname{의대반 정기고사}%
-\fi
+\fi\fi
 
 % 회차별 설정 재정의(선택): contents/<학년>/<round>-meta.tex 가 있으면 읽는다
 \IfFileExists{contents/\ExamGradeKey/\ExamRoundFile-meta.tex}%

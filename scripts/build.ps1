@@ -15,7 +15,7 @@ param(
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
-$grades = @("mid1-1", "mid1-2", "mid2-1", "mid2-2", "mid3-1", "mid3-2")
+$grades = @("mid1-1", "mid1-2", "mid2-1", "mid2-2", "mid3-1", "mid3-2", "high1-1")
 $rounds = 1..3
 # 학기를 명시하면 회차 수가 다른 트랙(midkmo)도 담도록 1..12 를 훑는다 — 없는 회차는 아래에서 건너뛴다
 if ($Grade -ne "") { $grades = @($Grade); $rounds = 1..12 }
