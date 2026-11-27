@@ -1,11 +1,12 @@
-# ==========================================================================
+﻿# ==========================================================================
 #  build.ps1 — 정기고사 일괄 빌드 (중등 6개 학기 x 3회 = 18부, + midkmo)
 #  사용법:
 #    scripts\build.ps1                # 중등 6개 학기(18부) 전체 빌드
 #    scripts\build.ps1 mid1-2         # 특정 학기 전부
 #    scripts\build.ps1 mid1-2 3       # 특정 학기 특정 회차만
 #    scripts\build.ps1 midkmo         # 영재반 (있는 회차만 빌드)
-#  결과 PDF는 output\<학기>\<학기>-r<회차>.pdf 로 생성된다.
+#  결과 PDF는 output\<학기>\<학기>-r<회차>.pdf (시험지) 와
+#  output\<학기>\<학기>-r<회차>-답지.pdf (정답표·해설) 로 나뉘어 생성된다.
 # ==========================================================================
 param(
     [string]$Grade = "",
@@ -35,7 +36,11 @@ foreach ($g in $grades) {
         if ($LASTEXITCODE -ne 0) {
             Write-Host "!!!! $job 빌드 실패 — $outdir\$job.log 확인" -ForegroundColor Red
             $fail += $job
+            continue
         }
+        # 답지 분리: $job.pdf → 시험지만, $job-답지.pdf → 정답표·해설
+        python scripts\split_answers.py "$outdir\$job.pdf"
+        if ($LASTEXITCODE -ne 0) { $fail += "$job(답지 분리)" }
     }
 }
 

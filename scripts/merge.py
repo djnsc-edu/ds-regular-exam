@@ -33,7 +33,8 @@ def grade_pdfs(grade: str) -> list[Path]:
     d = OUT / grade
     if not d.is_dir():
         return []
-    return sorted(d.glob(f"{grade}-r*.pdf"))
+    # 답지(<이름>-답지.pdf)는 split_answers.py 가 따로 떼어 낸 파일이므로 시험지 합본에서 뺀다
+    return sorted(p for p in d.glob(f"{grade}-r*.pdf") if not p.stem.endswith("-답지"))
 
 
 def append_padded(writer: PdfWriter, pdf: Path) -> int:

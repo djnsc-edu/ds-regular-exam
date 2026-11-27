@@ -3,7 +3,7 @@
 #  사용법:
 #    scripts\build-placement.ps1            # 일곱 과정 전부 (초등 + 중1-1 ~ 중3-2)
 #    scripts\build-placement.ps1 중2-1      # 한 과정만
-#  결과 PDF는 output\placement\배치고사-<과정>.pdf 로 생성된다.
+#  결과 PDF는 output\placement\배치고사-<과정>.pdf (시험지) 와 배치고사-<과정>-답지.pdf 로 나뉘어 생성된다.
 #  (-output-directory 에 한글 경로를 주면 xelatex 이 putenv 에서 죽으므로 폴더명은 영문으로 둔다)
 # ==========================================================================
 param(
@@ -28,7 +28,11 @@ foreach ($c in $courses) {
     if ($LASTEXITCODE -ne 0) {
         Write-Host "!!!! $job 빌드 실패 — $outdir\$job.log 확인" -ForegroundColor Red
         $fail += $job
+        continue
     }
+    # 답지 분리: $job.pdf → 시험지만, $job-답지.pdf → 정답표·해설
+    python scripts\split_answers.py "$outdir\$job.pdf"
+    if ($LASTEXITCODE -ne 0) { $fail += "$job(답지 분리)" }
 }
 
 if ($fail.Count -gt 0) {

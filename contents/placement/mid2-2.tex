@@ -1,254 +1,737 @@
 % ========================================================================
-%  contents/placement/mid2-2.tex — 도성 배치고사 · 중2-2 과정 (10문항 · 60분 · 100점 만점)
+%  contents/placement/mid2-2.tex — 도성 배치고사 · 중2-2 과정 (30문항 · 80분 · 100점 만점)
 %  대상: 중학교 2학년 2학기 진도까지 나간 학생
-%  교과 범위: 삼각형과 사각형의 성질 · 도형의 닮음 · 피타고라스 정리 · 확률
+%  교과 범위: 삼각형과 사각형의 성질 · 도형의 닮음 · 피타고라스 정리 · 경우의 수와 확률
 %
-%  1~3번  : 교과 범위 자체 출제 — 각 8점 (contents/placement/sources/mid2-2-01~03.tex 를 \input)
-%  4~10번 : KJMO · KMO 중등부 1차 · 성대경시 기출 — 4~8번 각 10점, 9~10번 각 13점
-%           (contents/midkmo 회차 파일의 블록을 그대로 복사, 배점만 변경. 출처는 해설 첫 줄)
-%     4번 : 2021년 한국주니어수학올림피아드(KJMO) 2교시 7번 (기하)  ← midkmo/round03.tex 16번
-%     5번 : 2022년 한국주니어수학올림피아드(KJMO) 13번 (기하)  ← midkmo/round05.tex 15번
-%     6번 : 2022년 한국주니어수학올림피아드(KJMO) 6번 (기하)  ← midkmo/round03.tex 14번
-%     7번 : 2021년 한국주니어수학올림피아드(KJMO) 1교시 3번 (기하)  ← midkmo/round02.tex 13번
-%     8번 : 2023년 한국주니어수학올림피아드(KJMO) 11번 (기하)  ← midkmo/round04.tex 18번
-%     9번 : 2025년 제39회 KMO 중등부 1차 2번 (기하)  ← midkmo/round02.tex 12번
-%    10번 : 2026년 제40회 KMO 중등부 1차 유형 가 19번 (기하)  ← midkmo/round06.tex 19번
-%  정답 : 72 32 17 80 20 15 150 305 78 24
+%  배점은 정기고사와 같은 규격 — 1~3번 2점 (6), 4~17번 3점 (42), 18~30번 4점 (52)
+%  1~27번  : 서울 서초구 중학교 2학년 2학기 기말고사의 고난도 문항만, 문제는 원문 그대로 (변형 없음)
+%            지선형의 보기만 빼고 단답형으로 싣고 해설은 직접 작성 (정답은 학교 정답과 대조함).
+%            6·12·18·26번은 원문대로 비(比)를 답으로 쓴다. 쉬운 문항(학교 난이도 [중] 이하 수준)은 넣지 않았다.
+%            그림은 원본 시험지에서 300dpi 로 캡처한 이미지를 그대로 씀 (figs/<학교><연도>-<번호>.png,
+%            서일중 문항은 hwp 안의 원본 그림)
+%     1번 : 신동 6 [중상]    2번 : 세화 5 [중상]    3번 : 신동 8 [중상]    4번 : 세화 17 [중상]
+%     5번 : 서일 9           6번 : 잠원 5           7번 : 잠원 3           8번 : 세화 6 [중상]
+%     9번 : 신동 4          10번 : 잠원 9          11번 : 신동 5 [중상]   12번 : 잠원 4
+%    13번 : 잠원 11         14번 : 서일 17         15번 : 신동 12 [상]    16번 : 세화 3 [특]
+%    17번 : 서일 12         18번 : 잠원 14         19번 : 서일 10         20번 : 신동 11
+%    21번 : 잠원 13         22번 : 잠원 12         23번 : 신동 13 [상]    24번 : 서일 21
+%    25번 : 세화 4 [상]     26번 : 잠원 7          27번 : 세화 10 [상]
+%            (신동 = 2022 신동중, 세화 = 2021 세화여중, 서일 = 2023 서일중, 잠원 = 2024 잠원중.
+%             [ ]는 학교 정답지의 난이도 표시 — 잠원·서일은 표시 없음)
+%  28~30번 : 같은 범위(경우의 수 · 피타고라스 정리)의 KMO 중등부 1차 기출
+%           (contents/midkmo 회차 파일의 블록을 복사, 배점만 변경. 출처는 해설 첫 줄)
+%    28번 : 2010년 제24회 KMO 중등부 1차 4번 (경우의 수)  ← midkmo/round03.tex 13번 (해설 새로 작성)
+%    29번 : 2025년 제39회 KMO 중등부 1차 2번 (피타고라스 정리)  ← midkmo/round02.tex 12번
+%    30번 : 2025년 제39회 KMO 중등부 1차 4번 (경우의 수)  ← midkmo/round02.tex 16번 (해설을 중2 용어로 다시 씀)
+%  정답 : 18 16 18 | 27/32 3/8 13:14 15 27 49/125 32/5 15/2 7:2 15/8 25/2 9 4 109
+%         | 1:8 1/11 15 18 225/2 135 72 90/11 5:7 120 209 78 48
 % ========================================================================
 
 \providecommand{\kmosqbox}{\framebox[3.0mm]{\rule{0pt}{3.0mm}}}
+% TikZ 그림(경시 문항 해설) 속 글자(점 이름·길이)는 본문보다 크게
+\tikzset{every picture/.append style={font=\large}}
 
-% 1번 [8점] — 교과 범위 자체 출제 (이등변삼각형의 성질)
-\input{contents/placement/sources/mid2-2-01}
-
-% 2번 [8점] — 교과 범위 자체 출제 (닮은 도형의 넓이의 비)
-\input{contents/placement/sources/mid2-2-02}
-
-% 3번 [8점] — 교과 범위 자체 출제 (확률)
-\input{contents/placement/sources/mid2-2-03}
-
-% 4번 [10점] — 2021년 한국주니어수학올림피아드(KJMO) 2교시 7번 (기하)
-\begin{problem}{}
-다음 그림에서 \(\angle ABC = 50^\circ\), \(\angle ACB = 25^\circ\)이고,
-\(\overline{AB} = \overline{CD}\)이다. \(\angle BAD\)는 몇 도(\(^\circ\))인가?
-
-\par\centering
-\begin{tikzpicture}[scale=1.05, line width=0.6pt]
-  \draw (0,0) -- (2.25,2.68) -- (8,0) -- cycle;
-  \draw (2.25,2.68) -- (4.5,0);
-  % 각 표시
-  \draw (0.85,0) arc (0:50:0.85);
-  \node at (1.35,0.4) {$50^\circ$};
-  \draw (6.8,0) arc (180:155:1.2);
-  \node at (6.35,0.33) {$25^\circ$};
-  \draw (2.9412,1.9078) arc (-49.98:-25:1.02);
-  \draw (3.0311,2.0148) arc (-49.98:-25:1.13);
-  % 같은 길이 표시 (AB, CD)
-  \draw (1.0555,1.4335) -- (1.1945,1.2465);
-  \draw (1.1755,1.5335) -- (1.3145,1.3465);
-  \draw (6.15,-0.14) -- (6.15,0.14);
-  \draw (6.35,-0.14) -- (6.35,0.14);
-  \node[below left] at (0,0) {$B$};
-  \node[above] at (2.25,2.68) {$A$};
-  \node[below] at (4.5,0) {$D$};
-  \node[below right] at (8,0) {$C$};
-\end{tikzpicture}
-\par
-\probpoints{10}
+% 1번 [2점] — 2022 신동중 2학년 2학기 기말 6번 (원문 그대로, 학교 난이도 [중상])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/shindong2022-06.png
+\begin{problem}{<2022 신동중 2학년 2학기 기말 \textperiodcentered\ 6번> (중상)}
+그림과 같은 $\triangle\mathrm{ABC}$에서 $\overline{\mathrm{BC}}\,/\!/\,\overline{\mathrm{DE}}$, $\overline{\mathrm{BE}}\,/\!/\,\overline{\mathrm{DF}}$일 때, $\overline{\mathrm{AF}}$의 길이는?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=6cm]{contents/placement/figs/shindong2022-06.png}\par}
+\probpoints{2}
 \vfill
 \answerline
-\Answer{$80$}
+\Answer{$18$}
 \Solution{%
-\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 2교시 7번 (기하)\par
-\textbf{정답풀이 : } \(\angle BAC = 180^\circ - 50^\circ - 25^\circ = 105^\circ\)이다.\\
-선분 \(BC\) 위에 \(\angle AD'B = 50^\circ\)가 되는 점 \(D'\)을 잡자.
-삼각형 \(ABD'\)은 \(\angle ABD' = \angle AD'B = 50^\circ\)인 이등변삼각형이므로
-\(\overline{AD'} = \overline{AB}\)이다.\\
-삼각형 \(AD'C\)에서 \(\angle AD'C = 180^\circ - 50^\circ = 130^\circ\),
-\(\angle ACD' = 25^\circ\)이므로 \(\angle D'AC = 180^\circ - 130^\circ - 25^\circ = 25^\circ\)이다.\\
-즉 삼각형 \(AD'C\)는 \(\angle D'AC = \angle D'CA\)인 이등변삼각형이고
-\(\overline{D'C} = \overline{D'A} = \overline{AB}\)이다.\\
-그런데 선분 \(BC\) 위에서 \(\overline{CD} = \overline{AB}\)인 점 \(D\)는
-\(C\)로부터의 거리로 유일하게 정해지므로 \(D = D'\)이다.\\
-따라서 \(\angle BAD = \angle BAC - \angle DAC = 105^\circ - 25^\circ = 80^\circ\)이다.
-\begin{flushright}
-  정답 $80$
-\end{flushright}
+\textbf{출제의도 : } 삼각형에서 평행선이 만드는 선분의 길이의 비를 두 번 이어서 쓸 수 있는가?\par
+\textbf{정답풀이 : } $\triangle\mathrm{ABC}$에서 $\overline{\mathrm{BC}}\,/\!/\,\overline{\mathrm{DE}}$이므로
+$\overline{\mathrm{AD}}:\overline{\mathrm{AB}}=\overline{\mathrm{AE}}:\overline{\mathrm{AC}}=24:(24+8)=3:4$이다.\\
+$\triangle\mathrm{ABE}$에서 $\overline{\mathrm{BE}}\,/\!/\,\overline{\mathrm{DF}}$이므로
+$\overline{\mathrm{AF}}:\overline{\mathrm{AE}}=\overline{\mathrm{AD}}:\overline{\mathrm{AB}}=3:4$이다.\\
+따라서 $\overline{\mathrm{AF}}=24\times\dfrac34=18\ (\mathrm{cm})$이다.
+\begin{flushright}정답 $18$\end{flushright}
 }
 \end{problem}
 
-% 5번 [10점] — 2022년 한국주니어수학올림피아드(KJMO) 13번 (기하)
-\begin{problem}{}
-다음 그림에서 정사각형 \(ABCD\) 위의 점 \(E\), \(F\)에 대하여
-\(\angle BAE=10^\circ\), \(\angle AFD=55^\circ\)이다. 이때 \(\angle FEC\)는 몇 도(\(^\circ\))인가?
-
-\par\centering
-\begin{tikzpicture}[scale=0.9, line width=0.5pt]
-  \draw (0,0) rectangle (4,4);
-  \draw (0,4) -- (0.71,0) -- (4,1.2) -- cycle;
-  \node[above left] at (0,4) {$A$};
-  \node[above right] at (4,4) {$D$};
-  \node[below left] at (0,0) {$B$};
-  \node[below right] at (4,0) {$C$};
-  \node[below] at (0.71,0) {$E$};
-  \node[right] at (4,1.2) {$F$};
-\end{tikzpicture}
-\par
-\probpoints{10}
+% 2번 [2점] — 2021 세화여중 2학년 2학기 기말 5번 (원문 그대로, 학교 난이도 [중상])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/sehwa2021-05.png (회색 음영 유지)
+\begin{problem}{<2021 세화여중 2학년 2학기 기말 \textperiodcentered\ 5번> (중상)}
+점 $\mathrm{G}$는 $\triangle\mathrm{ABC}$의 무게중심이고, 점 $\mathrm{F}$는 $\overline{\mathrm{BE}}$의 중점이다.
+$\square\mathrm{EFDG}$의 넓이가 $10\ \mathrm{cm}^2$일 때, $\triangle\mathrm{AGC}$의 넓이는?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=5.4cm]{contents/placement/figs/sehwa2021-05.png}\par}
+\probpoints{2}
 \vfill
 \answerline
-\Answer{$20$}
+\Answer{$16$}
 \Solution{%
-\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 13번 (기하)\par
-\textbf{정답풀이 : } \(\angle DAF=90^\circ-55^\circ=35^\circ\)이므로
-\(\angle EAF=90^\circ-10^\circ-35^\circ=45^\circ=\angle BAE+\angle DAF\)이다.\\
-\(\overline{AB}=\overline{AD}\)이므로 \(\triangle ABE\)를 \(AE\)를 접는 선으로,
-\(\triangle ADF\)를 \(AF\)를 접는 선으로 안쪽으로 접으면,
-\(\angle EAG=10^\circ\), \(\angle FAG=35^\circ\)가 되어 \(B\)와 \(D\)는 같은 점 \(G\)로 옮겨진다.\\
-이때 \(\angle AGE=\angle ABE=90^\circ\), \(\angle AGF=\angle ADF=90^\circ\)이므로
-\(E\), \(G\), \(F\)는 한 직선 위에 있다. 즉 \(G\)는 선분 \(EF\) 위의 점이다.\\
-따라서 \(\angle AEF=\angle AEB=90^\circ-10^\circ=80^\circ\)이고,
-\(E\)에서 \(\angle BEA+\angle AEF+\angle FEC=180^\circ\)이므로\\
-\(\angle FEC=180^\circ-80^\circ-80^\circ=20^\circ\)이다.
-\begin{flushright}
-  정답 $20$
-\end{flushright}
+\textbf{출제의도 : } 무게중심과 세 중선으로 나뉜 여섯 삼각형의 넓이가 같음을 이용할 수 있는가?\par
+\textbf{정답풀이 : } $\triangle\mathrm{ABC}$의 넓이를 $S$라 하자. $\mathrm{G}$가 무게중심이므로 $\overline{\mathrm{AD}}$, $\overline{\mathrm{CE}}$는 중선이고
+$\mathrm{D}$, $\mathrm{E}$는 각각 $\overline{\mathrm{BC}}$, $\overline{\mathrm{AB}}$의 중점이다.
+세 중선으로 나뉜 여섯 삼각형의 넓이는 모두 $\dfrac S6$이므로 $\square\mathrm{EBDG}=\dfrac S3$이다.\\
+$\overline{\mathrm{BF}}=\dfrac14\overline{\mathrm{BA}}$, $\overline{\mathrm{BD}}=\dfrac12\overline{\mathrm{BC}}$이므로 $\triangle\mathrm{FBD}=\dfrac14\times\dfrac12\times S=\dfrac S8$이다.\\
+$\square\mathrm{EFDG}=\dfrac S3-\dfrac S8=\dfrac{5}{24}S=10$에서 $S=48$이고, $\triangle\mathrm{AGC}=\dfrac13S=16\ (\mathrm{cm}^2)$이다.
+\begin{flushright}정답 $16$\end{flushright}
 }
 \end{problem}
 
-% 6번 [10점] — 2022년 한국주니어수학올림피아드(KJMO) 6번 (기하)
-\begin{problem}{}
-다음 그림에서 평행사변형 \(ABCD\)의 넓이는 36, \(\triangle ABE\)의 넓이는 6,
-\(\triangle AFD\)의 넓이는 9이다. 이때 \(\triangle AEF\)의 넓이는?
+% 3번 [2점] — 2022 신동중 2학년 2학기 기말 8번 (원문 그대로, 학교 난이도 [중상])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/shindong2022-08.png
+\begin{problem}{<2022 신동중 2학년 2학기 기말 \textperiodcentered\ 8번> (중상)}
+그림과 같은 $\triangle\mathrm{ABC}$에서 $\overline{\mathrm{AD}}$는 $\angle\mathrm{A}$의 내각의 이등분선이고 $\overline{\mathrm{AE}}$는 $\angle\mathrm{A}$의 외각의 이등분선이다.
+이때, $y-x$의 값은?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=9cm]{contents/placement/figs/shindong2022-08.png}\par}
+\probpoints{2}
+\vfill
+\answerline
+\Answer{$18$}
+\Solution{%
+\textbf{출제의도 : } 삼각형의 내각과 외각의 이등분선의 성질을 쓸 수 있는가?\par
+\textbf{정답풀이 : } 내각의 이등분선의 성질에서 $\overline{\mathrm{BD}}:\overline{\mathrm{DC}}=\overline{\mathrm{AB}}:\overline{\mathrm{AC}}=8:6$이므로
+$4:x=4:3$, $x=3$이다. 따라서 $\overline{\mathrm{BC}}=4+3=7$이다.\\
+외각의 이등분선의 성질에서 $\overline{\mathrm{BE}}:\overline{\mathrm{CE}}=\overline{\mathrm{AB}}:\overline{\mathrm{AC}}=4:3$이므로
+$(7+y):y=4:3$, $3(7+y)=4y$, $y=21$이다.\\
+따라서 $y-x=21-3=18$이다.
+\begin{flushright}정답 $18$\end{flushright}
+}
+\end{problem}
 
-\par\centering
-\begin{tikzpicture}[scale=1.0, line width=0.5pt]
-  \draw (0,0) -- (4.6,0) -- (5.6,2) -- (1,2) -- cycle;
-  \draw (1,2) -- (1.53,0) -- (5.1,1) -- cycle;
-  \node[above] at (1,2) {$A$};
-  \node[above] at (5.6,2) {$D$};
-  \node[below left] at (0,0) {$B$};
-  \node[below] at (4.6,0) {$C$};
-  \node[below] at (1.53,0) {$E$};
-  \node[right] at (5.1,1) {$F$};
-\end{tikzpicture}
-\par
-\probpoints{10}
+% 4번 [3점] — 2021 세화여중 2학년 2학기 기말 17번 (원문 그대로, 학교 난이도 [중상])
+\begin{problem}{<2021 세화여중 2학년 2학기 기말 \textperiodcentered\ 17번> (중상)}
+세 번의 경기 중에서 두 번을 먼저 이기면 승리하는 게임이 있다. 한 경기에서 $\mathrm{B}$팀이 $\mathrm{A}$팀을 이길 확률이 $\dfrac34$라 할 때,
+$\mathrm{A}$팀과 $\mathrm{B}$팀의 게임에서 $\mathrm{B}$팀이 승리할 확률은? (단, 비기는 경우는 없다.)
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$\dfrac{27}{32}$}
+\Solution{%
+\textbf{출제의도 : } 승패가 정해지는 경우를 빠짐없이 나누고, 각 경우의 확률을 곱하여 더할 수 있는가?\par
+\textbf{정답풀이 : } $\mathrm{B}$팀이 승리하는 경우는 다음과 같다. (경기마다 $\mathrm{B}$팀이 이길 확률 $\dfrac34$, 질 확률 $\dfrac14$)\\
+$\bullet$ 두 경기 만에 승리 (승, 승) : $\dfrac34\times\dfrac34=\dfrac{9}{16}$\\
+$\bullet$ 세 경기 만에 승리 (패, 승, 승), (승, 패, 승) : $2\times\dfrac14\times\dfrac34\times\dfrac34=\dfrac{9}{32}$\\
+따라서 구하는 확률은 $\dfrac{9}{16}+\dfrac{9}{32}=\dfrac{27}{32}$이다.
+\begin{flushright}정답 $\dfrac{27}{32}$\end{flushright}
+}
+\end{problem}
+
+% 5번 [3점] — 2023 서일중 2학년 2학기 기말 9번 (원문 그대로)
+\begin{problem}{<2023 서일중 2학년 2학기 기말 \textperiodcentered\ 9번> (발전)}
+흰 구슬 $3$개와 검은 구슬 $5$개가 들어있는 주머니에서 갑과 을이 차례대로 구슬을 한 개씩 계속하여 꺼낼 때,
+흰구슬을 먼저 꺼내는 사람이 이기기로 했다. 두 번째 또는 네 번째 차례에서 을이 이길 확률은?
+(단, 꺼낸 공은 다시 넣지 않는다.)
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$\dfrac38$}
+\Solution{%
+\textbf{출제의도 : } 꺼낸 것을 다시 넣지 않는 연속 시행에서 확률의 곱셈을 적용하고, 경우를 나누어 더할 수 있는가?\par
+\textbf{정답풀이 : } 갑이 첫 번째, 을이 두 번째, 갑이 세 번째, 을이 네 번째로 꺼낸다.\\
+두 번째 차례에서 을이 이기는 경우 (검, 흰) : $\dfrac58\times\dfrac37=\dfrac{15}{56}$\\
+네 번째 차례에서 을이 이기는 경우 (검, 검, 검, 흰) : $\dfrac58\times\dfrac47\times\dfrac36\times\dfrac35=\dfrac{3}{28}=\dfrac{6}{56}$\\
+두 경우는 동시에 일어나지 않으므로 구하는 확률은 $\dfrac{15}{56}+\dfrac{6}{56}=\dfrac{21}{56}=\dfrac38$이다.
+\begin{flushright}정답 $\dfrac38$\end{flushright}
+}
+\end{problem}
+
+% 6번 [3점] — 2024 잠원중 2학년 2학기 기말 5번 (원문 그대로 — 답은 비 EF : GH)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/jamwon2024-05.png
+\begin{problem}{<2024 잠원중 2학년 2학기 기말 \textperiodcentered\ 5번> (발전)}
+$\overline{\mathrm{AD}}\,/\!/\,\overline{\mathrm{EF}}\,/\!/\,\overline{\mathrm{GH}}\,/\!/\,\overline{\mathrm{BC}}$이고, $\overline{\mathrm{AD}}=12$, $\overline{\mathrm{AE}}=7$, $\overline{\mathrm{EG}}=3$, $\overline{\mathrm{GB}}=6$, $\overline{\mathrm{BC}}=18$일 때,
+$\overline{\mathrm{EF}}:\overline{\mathrm{GH}}$를 구하여라.
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=5.6cm]{contents/placement/figs/jamwon2024-05.png}\par}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$13:14$}
+\Solution{%
+\textbf{출제의도 : } 사다리꼴에서 보조선을 그어 평행선 사이의 선분의 길이를 구할 수 있는가?\par
+\textbf{정답풀이 : } 점 $\mathrm{A}$를 지나고 $\overline{\mathrm{DC}}$에 평행한 직선이 $\overline{\mathrm{EF}}$, $\overline{\mathrm{GH}}$, $\overline{\mathrm{BC}}$와 만나는 점을 각각 $\mathrm{P}$, $\mathrm{Q}$, $\mathrm{R}$라 하면
+$\overline{\mathrm{PF}}=\overline{\mathrm{QH}}=\overline{\mathrm{RC}}=12$이고 $\overline{\mathrm{BR}}=18-12=6$이다. $\overline{\mathrm{AB}}=7+3+6=16$이다.\\
+$\triangle\mathrm{ABR}$에서 $\overline{\mathrm{EP}}=6\times\dfrac{7}{16}=\dfrac{21}{8}$, \ $\overline{\mathrm{GQ}}=6\times\dfrac{10}{16}=\dfrac{15}{4}$이므로\\
+$\overline{\mathrm{EF}}=12+\dfrac{21}{8}=\dfrac{117}{8}$, \ $\overline{\mathrm{GH}}=12+\dfrac{15}{4}=\dfrac{126}{8}$이다.\\
+따라서 $\overline{\mathrm{EF}}:\overline{\mathrm{GH}}=117:126=13:14$이다.
+\begin{flushright}정답 $13:14$\end{flushright}
+}
+\end{problem}
+
+% 7번 [3점] — 2024 잠원중 2학년 2학기 기말 3번 (원문 그대로)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/jamwon2024-03.png
+\begin{problem}{<2024 잠원중 2학년 2학기 기말 \textperiodcentered\ 3번> (발전)}
+원 $\mathrm{I}$는 $\triangle\mathrm{ABC}$의 내접원이고 $\overline{\mathrm{DE}}$가 점 $\mathrm{I}$를 지난다.
+$\overline{\mathrm{BC}}\,/\!/\,\overline{\mathrm{DE}}$, $\overline{\mathrm{AD}}=8$, $\overline{\mathrm{DB}}=4$, $\overline{\mathrm{AE}}=12$, $\overline{\mathrm{EC}}=6$일 때, $\overline{\mathrm{BC}}$의 길이를 구하여라.
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=5.4cm]{contents/placement/figs/jamwon2024-03.png}\par}
+\probpoints{3}
 \vfill
 \answerline
 \Answer{$15$}
 \Solution{%
-\textbf{출처 : } 2022년 한국주니어수학올림피아드(KJMO) 6번 (기하)\par
-\textbf{정답풀이 : } 변 \(BC\)를 밑변으로 할 때 평행사변형의 높이를 \(h\)라 하면 \(\overline{BC}\times h=36\)이다.\\
-\(\triangle ABE\)의 넓이는 \(\dfrac{1}{2}\overline{BE}\times h=6\)이므로
-\(\overline{BE}\times h=12\), 즉 \(\overline{BE}=\dfrac{1}{3}\overline{BC}\)이고
-\(\overline{EC}=\dfrac{2}{3}\overline{BC}\)이다.\\
-마찬가지로 변 \(CD\)를 밑변으로 하면 \(A\)에서 직선 \(CD\)까지의 거리 \(h'\)에 대해
-\(\overline{CD}\times h'=2\times(\triangle ACD\text{의 넓이})=36\)이고,
-\(\triangle AFD\)의 넓이가 \(\dfrac{1}{2}\overline{FD}\times h'=9\)이므로
-\(\overline{FD}=\dfrac{1}{2}\overline{CD}\), 즉 \(F\)는 \(CD\)의 중점이다.\\
-\(\triangle ECF\)는 \(\triangle BCD\)와 꼭지각 \(C\)를 공유하고 두 변의 비가
-\(\dfrac{2}{3}\), \(\dfrac{1}{2}\)이므로 넓이는
-\(\dfrac{2}{3}\times\dfrac{1}{2}\times(\triangle BCD\text{의 넓이})
-=\dfrac{1}{3}\times18=6\)이다.\\
-따라서 \(\triangle AEF=36-6-9-6=15\)이다.
-\begin{flushright}
-  정답 $15$
-\end{flushright}
+\textbf{출제의도 : } 내심을 지나고 밑변에 평행한 선분의 성질과 평행선에 의한 닮음을 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } 내접원의 중심 $\mathrm{I}$는 내심이므로 $\overline{\mathrm{BI}}$는 $\angle\mathrm{B}$의 이등분선이다.
+$\overline{\mathrm{DE}}\,/\!/\,\overline{\mathrm{BC}}$이므로 $\angle\mathrm{DIB}=\angle\mathrm{IBC}=\angle\mathrm{DBI}$이고 $\overline{\mathrm{DI}}=\overline{\mathrm{DB}}=4$이다.
+같은 방법으로 $\overline{\mathrm{EI}}=\overline{\mathrm{EC}}=6$이므로 $\overline{\mathrm{DE}}=10$이다.\\
+$\triangle\mathrm{ADE}\sim\triangle\mathrm{ABC}$ (AA 닮음)이고 닮음비는 $\overline{\mathrm{AD}}:\overline{\mathrm{AB}}=8:12=2:3$이므로
+$\overline{\mathrm{BC}}=10\times\dfrac32=15$이다.
+\begin{flushright}정답 $15$\end{flushright}
 }
 \end{problem}
 
-% 7번 [10점] — 2021년 한국주니어수학올림피아드(KJMO) 1교시 3번 (기하)
-\begin{problem}{}
-다음 그림에서 \(\angle ABC = \angle CDE = 90^\circ\)이고 \(\overline{AB} = 10\),
-\(\overline{CD} = 30\)일 때, 삼각형 \(BCE\)의 넓이는?
-
-\par\centering
-\begin{tikzpicture}[x=1cm, y=0.5cm, line width=0.6pt]
-  \fill[gray!40] (0,0) -- (1.5,0) -- (6,-4.5) -- cycle;
-  \draw (0,1.5) -- (0,0) -- (6,0);
-  \draw (6,0) -- (6,-4.5);
-  \draw (0,1.5) -- (6,-4.5);
-  \draw (0.22,0) -- (0.22,0.44) -- (0,0.44);
-  \draw (5.78,0) -- (5.78,-0.44) -- (6,-0.44);
-  \node[above] at (0,1.5) {$A$};
-  \node[below left] at (0,0) {$B$};
-  \node[above] at (1.6,0.05) {$C$};
-  \node[above right] at (6,0) {$D$};
-  \node[below right] at (6,-4.5) {$E$};
-\end{tikzpicture}
-\par
-\probpoints{10}
+% 8번 [3점] — 2021 세화여중 2학년 2학기 기말 6번 (원문 그대로, 학교 난이도 [중상])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/sehwa2021-06.png (회색 음영 유지)
+\begin{problem}{<2021 세화여중 2학년 2학기 기말 \textperiodcentered\ 6번> (중상)}
+평행사변형 $\mathrm{ABCD}$에서 점 $\mathrm{M}$, $\mathrm{N}$은 각각 $\overline{\mathrm{BC}}$, $\overline{\mathrm{CD}}$의 중점이고,
+점 $\mathrm{P}$, $\mathrm{Q}$는 각각 $\overline{\mathrm{BD}}$와 $\overline{\mathrm{AM}}$, $\overline{\mathrm{AN}}$의 교점이다.
+$\square\mathrm{ABCD}$의 넓이가 $81\ \mathrm{cm}^2$일 때, 색칠한 부분의 넓이는? (단, $\mathrm{O}$는 두 대각선의 교점이다.)
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=6.6cm]{contents/placement/figs/sehwa2021-06.png}\par}
+\probpoints{3}
 \vfill
 \answerline
-\Answer{$150$}
+\Answer{$27$}
 \Solution{%
-\textbf{출처 : } 2021년 한국주니어수학올림피아드(KJMO) 1교시 3번 (기하)\par
-\textbf{정답풀이 : } 점 \(B\), \(C\), \(D\)는 한 직선 위에 있고 \(A\), \(C\), \(E\)도 한 직선 위에 있다.\\
-삼각형 \(ABC\)와 삼각형 \(EDC\)에서 \(\angle ABC = \angle EDC = 90^\circ\)이고
-\(\angle ACB = \angle ECD\)(맞꼭지각)이므로 두 삼각형은 닮음이다.\\
-따라서 \(\overline{AB} : \overline{BC} = \overline{ED} : \overline{DC}\), 즉\\
-\(\overline{BC} \times \overline{ED} = \overline{AB} \times \overline{DC} = 10 \times 30 = 300\)\\
-이다. 삼각형 \(BCE\)에서 밑변을 \(\overline{BC}\)로 잡으면 \(\overline{DE} \perp \overline{BD}\)이므로
-높이는 \(E\)에서 직선 \(BD\)까지의 거리인 \(\overline{ED}\)이다.\\
-따라서 삼각형 \(BCE\)의 넓이는
-\(\dfrac{1}{2} \times \overline{BC} \times \overline{ED} = \dfrac{1}{2} \times 300 = 150\)이다.
-\begin{flushright}
-  정답 $150$
-\end{flushright}
+\textbf{출제의도 : } 평행사변형의 대각선으로 생기는 삼각형에서 무게중심을 찾아 넓이의 비를 구할 수 있는가?\par
+\textbf{정답풀이 : } 평행사변형의 두 대각선은 서로를 이등분하므로 $\mathrm{O}$는 $\overline{\mathrm{AC}}$의 중점이다.
+$\triangle\mathrm{ABC}$에서 $\overline{\mathrm{AM}}$, $\overline{\mathrm{BO}}$는 중선이므로 $\mathrm{P}$는 $\triangle\mathrm{ABC}$의 무게중심이고
+$\overline{\mathrm{BP}}=\dfrac23\overline{\mathrm{BO}}=\dfrac13\overline{\mathrm{BD}}$이다.
+같은 방법으로 $\mathrm{Q}$는 $\triangle\mathrm{ACD}$의 무게중심이고 $\overline{\mathrm{DQ}}=\dfrac13\overline{\mathrm{BD}}$이다.\\
+$\triangle\mathrm{BCD}=\dfrac{81}{2}$이고
+$\triangle\mathrm{BMP}=\dfrac{\overline{\mathrm{BM}}}{\overline{\mathrm{BC}}}\times\dfrac{\overline{\mathrm{BP}}}{\overline{\mathrm{BD}}}\times\triangle\mathrm{BCD}=\dfrac12\times\dfrac13\times\dfrac{81}{2}=\dfrac{27}{4}$,
+같은 방법으로 $\triangle\mathrm{DNQ}=\dfrac{27}{4}$이다.\\
+따라서 색칠한 부분의 넓이는 $\dfrac{81}{2}-\dfrac{27}{4}-\dfrac{27}{4}=27\ (\mathrm{cm}^2)$이다.
+\begin{flushright}정답 $27$\end{flushright}
 }
 \end{problem}
 
-% 8번 [10점] — 2023년 한국주니어수학올림피아드(KJMO) 11번 (기하)
-\begin{problem}{}
-정사각형 \(ABCD\)의 한 변 \(AB\)에서 점 \(E\)를 잡고, 점 \(A\)와 점 \(C\)에서
-선분 \(DE\)에 내린 수선의 발을 각각 \(P\)와 \(Q\)라 하자.
-\(\overline{AP}=7\), \(\overline{CQ}=16\)일 때, 정사각형 \(ABCD\)의 넓이는 얼마인가?
-
-\par\centering
-\begin{tikzpicture}[x=1.05cm, y=1.05cm, line width=0.5pt]
-  \draw (0,0) rectangle (4.2,4.2);
-  \draw (4.2,4.2) -- (0,2.36);
-  \draw (0,4.2) -- (0.68,2.66);
-  \draw (4.2,0) -- (2.66,3.52);
-  % 직각 표시 (P)
-  \draw (0.845,2.732) -- (0.772,2.897) -- (0.607,2.825);
-  % 직각 표시 (Q)
-  \draw (2.825,3.592) -- (2.897,3.427) -- (2.732,3.435);
-  \node[above left] at (0,4.2) {$A$};
-  \node[above right] at (4.2,4.2) {$D$};
-  \node[below left] at (0,0) {$B$};
-  \node[below right] at (4.2,0) {$C$};
-  \node[left] at (0,2.36) {$E$};
-  \node[below] at (0.72,2.56) {$P$};
-  \node[above] at (2.6,3.66) {$Q$};
-\end{tikzpicture}
-\par
-\probpoints{10}
+% 9번 [3점] — 2022 신동중 2학년 2학기 기말 4번 (원문 그대로)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/shindong2022-04.png
+\begin{problem}{<2022 신동중 2학년 2학기 기말 \textperiodcentered\ 4번> (발전)}
+$\angle\mathrm{A}=90^\circ$인 직각삼각형 $\mathrm{ABC}$에서 점 $\mathrm{D}$는 $\overline{\mathrm{BC}}$의 중점이고 $\overline{\mathrm{AE}}\perp\overline{\mathrm{BC}}$, $\overline{\mathrm{AD}}\perp\overline{\mathrm{EF}}$이다.
+$\overline{\mathrm{AB}}=6\ \mathrm{cm}$, $\overline{\mathrm{AD}}=5\ \mathrm{cm}$일 때, $\overline{\mathrm{DF}}$의 길이는?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=7cm]{contents/placement/figs/shindong2022-04.png}\par}
+\probpoints{3}
 \vfill
 \answerline
-\Answer{$305$}
+\Answer{$\dfrac{49}{125}$}
 \Solution{%
-\textbf{출처 : } 2023년 한국주니어수학올림피아드(KJMO) 11번 (기하)\par
-\textbf{정답풀이 : } 직각삼각형 \(APD\)와 \(DQC\)를 비교하자.\\
-점 \(D\)에서 \(\angle ADE+\angle QDC=\angle ADC=90^\circ\)이고,
-직각삼각형 \(APD\)에서 \(\angle PAD=90^\circ-\angle ADP=\angle QDC\)이다.\\
-빗변에 대하여 \(\overline{AD}=\overline{DC}\)이므로 두 직각삼각형은 합동이고,
-따라서 \(\overline{DP}=\overline{CQ}=16\), \(\overline{DQ}=\overline{AP}=7\)이다.\\
-직각삼각형 \(APD\)에서 피타고라스 정리에 의해\\
-\(\overline{AD}^2=\overline{AP}^2+\overline{PD}^2=7^2+16^2=49+256=305\)\\
-이고, 정사각형 \(ABCD\)의 넓이는 \(\overline{AD}^2=305\)이다.
+\textbf{출제의도 : } 직각삼각형의 외심, 피타고라스 정리, 직각삼각형의 닮음을 차례로 쓸 수 있는가?\par
+\textbf{정답풀이 : } 직각삼각형의 빗변의 중점은 외심이므로 $\overline{\mathrm{BD}}=\overline{\mathrm{CD}}=\overline{\mathrm{AD}}=5$, $\overline{\mathrm{BC}}=10$이다.\\
+$\triangle\mathrm{ABE}\sim\triangle\mathrm{CBA}$ (AA 닮음)이므로 $\overline{\mathrm{AB}}^2=\overline{\mathrm{BE}}\times\overline{\mathrm{BC}}$, $\overline{\mathrm{BE}}=\dfrac{36}{10}=\dfrac{18}{5}$이고
+$\overline{\mathrm{ED}}=5-\dfrac{18}{5}=\dfrac75$이다.\\
+직각삼각형 $\mathrm{AED}$ ($\angle\mathrm{E}=90^\circ$)에서 $\overline{\mathrm{EF}}\perp\overline{\mathrm{AD}}$이므로 $\triangle\mathrm{DFE}\sim\triangle\mathrm{DEA}$ (AA 닮음)이고
+$\overline{\mathrm{DE}}^2=\overline{\mathrm{DF}}\times\overline{\mathrm{DA}}$이다.\\
+따라서 $\overline{\mathrm{DF}}=\dfrac{(7/5)^2}{5}=\dfrac{49}{125}\ (\mathrm{cm})$이다.
+\begin{flushright}정답 $\dfrac{49}{125}$\end{flushright}
+}
+\end{problem}
+
+% 10번 [3점] — 2024 잠원중 2학년 2학기 기말 9번 (원문 그대로, 원문의 「점 G는 … 수선의 발」을 「점 G에서」로 조사만 바로잡음)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/jamwon2024-09.png
+\begin{problem}{<2024 잠원중 2학년 2학기 기말 \textperiodcentered\ 9번> (발전)}
+$\overline{\mathrm{AB}}=\overline{\mathrm{AC}}=20$, $\overline{\mathrm{BC}}=24$인 이등변삼각형 $\mathrm{ABC}$의 무게중심을 $\mathrm{G}$라 하고,
+점 $\mathrm{G}$에서 $\overline{\mathrm{AB}}$에 내린 수선의 발을 $\mathrm{H}$라고 할 때, $\overline{\mathrm{GH}}$의 길이를 구하여라.
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=5.4cm]{contents/placement/figs/jamwon2024-09.png}\par}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$\dfrac{32}{5}$}
+\Solution{%
+\textbf{출제의도 : } 이등변삼각형의 성질, 피타고라스 정리, 무게중심의 성질, 직각삼각형의 닮음을 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } 이등변삼각형의 꼭지각의 이등분선은 밑변을 수직이등분하므로 $\overline{\mathrm{BD}}=12$, $\overline{\mathrm{AD}}\perp\overline{\mathrm{BC}}$이고
+피타고라스 정리에 의해 $\overline{\mathrm{AD}}=\sqrt{20^2-12^2}=16$이다.
+$\overline{\mathrm{AD}}$는 중선이므로 $\overline{\mathrm{AG}}=\dfrac23\times16=\dfrac{32}{3}$이다.\\
+$\triangle\mathrm{AHG}\sim\triangle\mathrm{ADB}$ (AA 닮음)이므로 $\overline{\mathrm{GH}}:\overline{\mathrm{BD}}=\overline{\mathrm{AG}}:\overline{\mathrm{AB}}$,
+$\overline{\mathrm{GH}}=12\times\dfrac{32/3}{20}=\dfrac{32}{5}$이다.
+\begin{flushright}정답 $\dfrac{32}{5}$\end{flushright}
+}
+\end{problem}
+
+% 11번 [3점] — 2022 신동중 2학년 2학기 기말 5번 (원문 그대로, 학교 난이도 [중상])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/shindong2022-05.png
+\begin{problem}{<2022 신동중 2학년 2학기 기말 \textperiodcentered\ 5번> (중상)}
+그림과 같이 $\triangle\mathrm{ABC}$에서 두 점 $\mathrm{D}$, $\mathrm{E}$는 $\overline{\mathrm{BC}}$를 삼등분하는 점이고, 점 $\mathrm{F}$는 $\overline{\mathrm{AB}}$의 중점이다.
+$\overline{\mathrm{CF}}$와 $\overline{\mathrm{AD}}$, $\overline{\mathrm{AE}}$의 교점을 각각 $\mathrm{P}$, $\mathrm{Q}$라 하자. $\overline{\mathrm{FP}}=3\ \mathrm{cm}$일 때, $\overline{\mathrm{CQ}}$의 길이는?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=7.4cm]{contents/placement/figs/shindong2022-05.png}\par}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$\dfrac{15}{2}$}
+\Solution{%
+\textbf{출제의도 : } 삼각형의 두 변의 중점을 연결한 선분의 성질을 두 번 쓰고, 평행선으로 생기는 닮음으로 비를 구할 수 있는가?\par
+\textbf{정답풀이 : } $\triangle\mathrm{ABE}$에서 $\mathrm{F}$, $\mathrm{D}$는 각각 $\overline{\mathrm{AB}}$, $\overline{\mathrm{BE}}$의 중점이므로
+$\overline{\mathrm{FD}}\,/\!/\,\overline{\mathrm{AE}}$, $\overline{\mathrm{FD}}=\dfrac12\overline{\mathrm{AE}}$이다.\\
+$\triangle\mathrm{CDF}$에서 $\mathrm{E}$는 $\overline{\mathrm{CD}}$의 중점이고 $\overline{\mathrm{EQ}}\,/\!/\,\overline{\mathrm{DF}}$이므로
+$\mathrm{Q}$는 $\overline{\mathrm{CF}}$의 중점이고 $\overline{\mathrm{EQ}}=\dfrac12\overline{\mathrm{FD}}=\dfrac14\overline{\mathrm{AE}}$이다.
+따라서 $\overline{\mathrm{AQ}}=\dfrac34\overline{\mathrm{AE}}$이다.\\
+$\overline{\mathrm{FD}}\,/\!/\,\overline{\mathrm{AQ}}$이므로 $\triangle\mathrm{PFD}\sim\triangle\mathrm{PQA}$ (AA 닮음)이고
+$\overline{\mathrm{FP}}:\overline{\mathrm{PQ}}=\overline{\mathrm{FD}}:\overline{\mathrm{QA}}=\dfrac12:\dfrac34=2:3$이다.\\
+즉 $\overline{\mathrm{FP}}=\dfrac25\overline{\mathrm{FQ}}=\dfrac25\times\dfrac12\overline{\mathrm{FC}}=\dfrac15\overline{\mathrm{FC}}=3$이므로 $\overline{\mathrm{FC}}=15$이고,
+$\overline{\mathrm{CQ}}=\dfrac12\overline{\mathrm{FC}}=\dfrac{15}{2}\ (\mathrm{cm})$이다.
+\begin{flushright}정답 $\dfrac{15}{2}$\end{flushright}
+}
+\end{problem}
+
+% 12번 [3점] — 2024 잠원중 2학년 2학기 기말 4번 (원문 그대로 — 답은 비 BC : FC)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/jamwon2024-04.png
+\begin{problem}{<2024 잠원중 2학년 2학기 기말 \textperiodcentered\ 4번> (발전)}
+$\triangle\mathrm{ABC}$에서 $\overline{\mathrm{BA}}=3$이고 $\overline{\mathrm{BA}}$의 연장선 위에 $\overline{\mathrm{AD}}=2$인 점 $\mathrm{D}$를 잡는다.
+점 $\mathrm{D}$와 $\overline{\mathrm{AC}}$의 중점 $\mathrm{E}$를 지나는 직선과 $\overline{\mathrm{BC}}$의 교점을 $\mathrm{F}$라 하자. $\overline{\mathrm{BF}}=4$일 때, $\overline{\mathrm{BC}}:\overline{\mathrm{FC}}$를 구하여라.
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=5cm]{contents/placement/figs/jamwon2024-04.png}\par}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$7:2$}
+\Solution{%
+\textbf{출제의도 : } 보조선(평행선)을 그어 닮음과 합동으로 선분의 길이를 구할 수 있는가?\par
+\textbf{정답풀이 : } 점 $\mathrm{A}$를 지나고 $\overline{\mathrm{BC}}$에 평행한 직선이 $\overline{\mathrm{DF}}$와 만나는 점을 $\mathrm{P}$라 하자.\\
+$\triangle\mathrm{DAP}\sim\triangle\mathrm{DBF}$ (AA 닮음)이므로 $\overline{\mathrm{AP}}:\overline{\mathrm{BF}}=\overline{\mathrm{DA}}:\overline{\mathrm{DB}}=2:5$, $\overline{\mathrm{AP}}=\dfrac85$이다.\\
+$\triangle\mathrm{EAP}$와 $\triangle\mathrm{ECF}$에서 $\overline{\mathrm{EA}}=\overline{\mathrm{EC}}$, $\angle\mathrm{AEP}=\angle\mathrm{CEF}$ (맞꼭지각), $\angle\mathrm{EAP}=\angle\mathrm{ECF}$ (엇각)이므로
+$\triangle\mathrm{EAP}\equiv\triangle\mathrm{ECF}$ (ASA 합동)이고 $\overline{\mathrm{FC}}=\overline{\mathrm{AP}}=\dfrac85$이다.\\
+$\overline{\mathrm{BC}}=4+\dfrac85=\dfrac{28}{5}$이므로 $\overline{\mathrm{BC}}:\overline{\mathrm{FC}}=28:8=7:2$이다.
+\begin{flushright}정답 $7:2$\end{flushright}
+}
+\end{problem}
+
+% 13번 [3점] — 2024 잠원중 2학년 2학기 기말 11번 (원문 그대로)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/jamwon2024-11.png
+\begin{problem}{<2024 잠원중 2학년 2학기 기말 \textperiodcentered\ 11번> (발전)}
+$\angle\mathrm{C}=90^\circ$인 직각삼각형 $\mathrm{ABC}$에서 점 $\mathrm{G}$와 점 $\mathrm{I}$는 각각 $\triangle\mathrm{ABC}$의 무게중심과 내심이다.
+$\overline{\mathrm{AB}}=17$, $\overline{\mathrm{CA}}=15$일 때, $\triangle\mathrm{ADE}$의 넓이를 구하여라.
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=5cm]{contents/placement/figs/jamwon2024-11.png}\par}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$\dfrac{15}{8}$}
+\Solution{%
+\textbf{출제의도 : } 무게중심은 중선 위에, 내심은 각의 이등분선 위에 있음을 이용해 두 점 $\mathrm{D}$, $\mathrm{E}$의 위치를 구할 수 있는가?\par
+\textbf{정답풀이 : } 피타고라스 정리에 의해 $\overline{\mathrm{BC}}=\sqrt{17^2-15^2}=8$이다.\\
+$\overline{\mathrm{AD}}$는 무게중심 $\mathrm{G}$를 지나므로 중선이고 $\overline{\mathrm{DC}}=4$이다.\\
+$\overline{\mathrm{AE}}$는 내심 $\mathrm{I}$를 지나므로 $\angle\mathrm{A}$의 이등분선이고 $\overline{\mathrm{BE}}:\overline{\mathrm{EC}}=\overline{\mathrm{AB}}:\overline{\mathrm{AC}}=17:15$,
+$\overline{\mathrm{EC}}=8\times\dfrac{15}{32}=\dfrac{15}{4}$이다.\\
+$\overline{\mathrm{DE}}=4-\dfrac{15}{4}=\dfrac14$이므로 $\triangle\mathrm{ADE}=\dfrac12\times\dfrac14\times15=\dfrac{15}{8}$이다.
+\begin{flushright}정답 $\dfrac{15}{8}$\end{flushright}
+}
+\end{problem}
+
+% 14번 [3점] — 2023 서일중 2학년 2학기 기말 17번 (원문 그대로)
+%   그림: 원본 hwp 에 들어 있던 그림(BinData BIN000C)을 그대로 씀 — figs/seoil2023-17.png
+\begin{problem}{<2023 서일중 2학년 2학기 기말 \textperiodcentered\ 17번> (심화)}
+$\triangle\mathrm{ABC}$에서 $\overline{\mathrm{BC}}:\overline{\mathrm{AC}}:\overline{\mathrm{AB}}=4:5:6$을 만족하고, $\triangle\mathrm{ABC}$의 넓이는 $10\ \mathrm{cm}^2$이다.
+$\overline{\mathrm{BC}}$의 연장선위에 점 $\mathrm{D}$와 $\mathrm{E}$를 찍고, $\overline{\mathrm{AD}}$와 평행하고 점 $\mathrm{E}$를 지나는 직선위에 점 $\mathrm{F}$를 찍어
+그림과 같이 $\square\mathrm{ABEF}$를 만들었다. $\angle\mathrm{BAC}=\angle\mathrm{AEB}$일 때, $\square\mathrm{ACDF}$의 넓이는?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=6.4cm]{contents/placement/figs/seoil2023-17.png}\par}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$\dfrac{25}{2}$}
+\Solution{%
+\textbf{출제의도 : } 공통인 각을 찾아 닮음을 세우고, 평행선 사이에서 넓이가 같은 삼각형으로 바꿀 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{BC}}=4k$, $\overline{\mathrm{AC}}=5k$, $\overline{\mathrm{AB}}=6k$라 하자.
+$\triangle\mathrm{ABC}$와 $\triangle\mathrm{EBA}$에서 $\angle\mathrm{B}$는 공통, $\angle\mathrm{BAC}=\angle\mathrm{BEA}$이므로 $\triangle\mathrm{ABC}\sim\triangle\mathrm{EBA}$ (AA 닮음)이다.
+$\overline{\mathrm{BC}}:\overline{\mathrm{BA}}=\overline{\mathrm{BA}}:\overline{\mathrm{BE}}$에서 $\overline{\mathrm{BE}}=\dfrac{(6k)^2}{4k}=9k$, $\overline{\mathrm{CE}}=5k$이다.\\
+$\triangle\mathrm{ACE}$와 $\triangle\mathrm{ABC}$는 높이가 같으므로 $\triangle\mathrm{ACE}=10\times\dfrac{5k}{4k}=\dfrac{25}{2}$이다.\\
+$\overline{\mathrm{AD}}\,/\!/\,\overline{\mathrm{FE}}$이므로 $\triangle\mathrm{ADF}=\triangle\mathrm{ADE}$ (밑변 $\overline{\mathrm{AD}}$가 같고 높이가 같다)이다.\\
+따라서 $\square\mathrm{ACDF}=\triangle\mathrm{ACD}+\triangle\mathrm{ADF}=\triangle\mathrm{ACD}+\triangle\mathrm{ADE}=\triangle\mathrm{ACE}=\dfrac{25}{2}\ (\mathrm{cm}^2)$이다.
+\begin{flushright}정답 $\dfrac{25}{2}$\end{flushright}
+}
+\end{problem}
+
+% 15번 [3점] — 2022 신동중 2학년 2학기 기말 12번 (원문 그대로, 학교 난이도 [상])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/shindong2022-12.png
+\begin{problem}{<2022 신동중 2학년 2학기 기말 \textperiodcentered\ 12번> (상)}
+그림에서 $\overline{\mathrm{AC}}$, $\overline{\mathrm{BD}}$는 사각형 $\mathrm{ABCD}$의 두 대각선이고, 네 점 $\mathrm{P}$, $\mathrm{Q}$, $\mathrm{R}$, $\mathrm{S}$는 각각
+$\triangle\mathrm{ABD}$, $\triangle\mathrm{ABC}$, $\triangle\mathrm{BCD}$, $\triangle\mathrm{CDA}$의 무게중심이다.
+$\overline{\mathrm{AB}}=12$, $\overline{\mathrm{BC}}=18$, $\overline{\mathrm{CD}}=15$, $\overline{\mathrm{DA}}=9$일 때, $\overline{\mathrm{PQ}}+\overline{\mathrm{RS}}$의 값은?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=6.4cm]{contents/placement/figs/shindong2022-12.png}\par}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$9$}
+\Solution{%
+\textbf{출제의도 : } 공통인 변의 중점을 잡아, 두 무게중심을 잇는 선분과 나머지 변의 관계를 찾을 수 있는가?\par
+\textbf{정답풀이 : } $\triangle\mathrm{ABD}$와 $\triangle\mathrm{ABC}$는 변 $\mathrm{AB}$를 공유한다. $\overline{\mathrm{AB}}$의 중점을 $\mathrm{M}$이라 하면
+$\mathrm{P}$는 중선 $\mathrm{MD}$ 위에, $\mathrm{Q}$는 중선 $\mathrm{MC}$ 위에 있고 $\overline{\mathrm{MP}}:\overline{\mathrm{MD}}=\overline{\mathrm{MQ}}:\overline{\mathrm{MC}}=1:3$이다.
+따라서 $\triangle\mathrm{MPQ}\sim\triangle\mathrm{MDC}$ (SAS 닮음)이고 $\overline{\mathrm{PQ}}=\dfrac13\overline{\mathrm{DC}}=5$이다.\\
+마찬가지로 $\triangle\mathrm{BCD}$와 $\triangle\mathrm{CDA}$는 변 $\mathrm{CD}$를 공유하므로, $\overline{\mathrm{CD}}$의 중점을 $\mathrm{N}$이라 하면
+$\overline{\mathrm{RS}}=\dfrac13\overline{\mathrm{BA}}=4$이다.\\
+따라서 $\overline{\mathrm{PQ}}+\overline{\mathrm{RS}}=5+4=9$이다.
+\begin{flushright}정답 $9$\end{flushright}
+}
+\end{problem}
+
+% 16번 [3점] — 2021 세화여중 2학년 2학기 기말 3번 (원문 그대로, 학교 난이도 [특])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/sehwa2021-03.png (회색 음영 유지)
+\begin{problem}{<2021 세화여중 2학년 2학기 기말 \textperiodcentered\ 3번> (특)}
+$\overline{\mathrm{AD}}\,/\!/\,\overline{\mathrm{BC}}$인 사다리꼴 $\mathrm{ABCD}$에서 $\overline{\mathrm{AC}}$, $\overline{\mathrm{BD}}$의 교점을 $\mathrm{E}$라고 하자.
+$\overline{\mathrm{EF}}\,/\!/\,\overline{\mathrm{DC}}$이고 $\overline{\mathrm{DE}}:\overline{\mathrm{EB}}=1:3$, 삼각형 $\mathrm{BEF}$의 넓이가 $27\ \mathrm{cm}^2$일 때,
+삼각형 $\mathrm{ADE}$의 넓이는?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=6.4cm]{contents/placement/figs/sehwa2021-03.png}\par}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$4$}
+\Solution{%
+\textbf{출제의도 : } 평행선으로 생기는 닮음의 넓이의 비와, 높이가 같은 삼각형의 넓이의 비를 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } $\triangle\mathrm{BCD}$에서 $\overline{\mathrm{EF}}\,/\!/\,\overline{\mathrm{DC}}$이므로 $\triangle\mathrm{BEF}\sim\triangle\mathrm{BDC}$ (AA 닮음)이고
+닮음비는 $\overline{\mathrm{BE}}:\overline{\mathrm{BD}}=3:4$이다. 넓이의 비는 $9:16$이므로 $\triangle\mathrm{BDC}=27\times\dfrac{16}{9}=48$이다.\\
+$\overline{\mathrm{AD}}\,/\!/\,\overline{\mathrm{BC}}$이므로 $\triangle\mathrm{EAD}\sim\triangle\mathrm{ECB}$ (AA 닮음)이고
+$\overline{\mathrm{AD}}:\overline{\mathrm{CB}}=\overline{\mathrm{DE}}:\overline{\mathrm{EB}}=1:3$이다.\\
+$\triangle\mathrm{ABD}$와 $\triangle\mathrm{BDC}$는 높이(평행한 두 변 사이의 거리)가 같으므로
+$\triangle\mathrm{ABD}=48\times\dfrac13=16$이고,
+$\triangle\mathrm{ADE}=\triangle\mathrm{ABD}\times\dfrac{\overline{\mathrm{DE}}}{\overline{\mathrm{DB}}}=16\times\dfrac14=4\ (\mathrm{cm}^2)$이다.
+\begin{flushright}정답 $4$\end{flushright}
+}
+\end{problem}
+
+% 17번 [3점] — 2023 서일중 2학년 2학기 기말 12번 (원문 그대로)
+%   그림: 원본 hwp 에 들어 있던 그림(BinData BIN0006)을 그대로 씀 — figs/seoil2023-12.png
+\begin{problem}{<2023 서일중 2학년 2학기 기말 \textperiodcentered\ 12번> (발전)}
+삼각뿔의 높이의 $\dfrac17$인 지점을 밑면과 평행하게 잘라 삼각뿔대를 만들었다. 이 삼각뿔대를 높이가 $3$등분이 되도록
+밑면에 평행한 두 평면으로 자를 때 생기는 세 입체도형을 차례로 (가), (나), (다)라고 하자.
+입체도형 (나)의 부피가 $49\ \mathrm{cm}^3$일 때, (다)의 부피는?
+\par\vspace{0.4em}
+{\centering\includegraphics[width=0.78\linewidth]{contents/placement/figs/seoil2023-12.png}\par}
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$109$}
+\Solution{%
+\textbf{출제의도 : } 닮은 입체도형의 부피의 비가 닮음비의 세제곱의 비임을 이용할 수 있는가?\par
+\textbf{정답풀이 : } 그림과 같이 꼭짓점 쪽의 작은 삼각뿔을 잘라 낸다. 처음 삼각뿔의 높이를 $7k$라 하면 잘라 낸 삼각뿔의 높이는 $k$,
+삼각뿔대의 높이는 $6k$이고 (가), (나), (다)의 높이는 각각 $2k$이다. 따라서 각 단면은 꼭짓점으로부터 높이 $k,\,3k,\,5k,\,7k$인 곳에 있다.\\
+꼭짓점으로부터 높이가 $k,\,3k,\,5k,\,7k$인 삼각뿔들은 모두 닮음이고 닮음비가 $1:3:5:7$이므로
+부피의 비는 $1:27:125:343$이다. 이 부피를 각각 $V,\,27V,\,125V,\,343V$라 하면\\
+(나) $=125V-27V=98V$, \quad (다) $=343V-125V=218V$\\
+$98V=49$에서 $V=\dfrac12$이므로 (다)의 부피는 $218\times\dfrac12=109\ (\mathrm{cm}^3)$이다.
+\begin{flushright}정답 $109$\end{flushright}
+}
+\end{problem}
+
+% 18번 [4점] — 2024 잠원중 2학년 2학기 기말 14번 (원문 그대로 — 답은 비 DE : EC, 원문의 「M이가 하고」만 「M이라 하고」로 바로잡음)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/jamwon2024-14.png
+\begin{problem}{<2024 잠원중 2학년 2학기 기말 \textperiodcentered\ 14번> (심화)}
+$\overline{\mathrm{AB}}=6$, $\overline{\mathrm{BC}}=16$인 직사각형 $\mathrm{ABCD}$에서 $\overline{\mathrm{AD}}$의 중점을 $\mathrm{M}$이라 하고 $\angle\mathrm{MBC}$의 이등분선이
+$\overline{\mathrm{CD}}$와 만나는 점을 $\mathrm{E}$라 할 때, $\overline{\mathrm{DE}}:\overline{\mathrm{EC}}$의 길이를 구하여라.
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=7.4cm]{contents/placement/figs/jamwon2024-14.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$1:8$}
+\Solution{%
+\textbf{출제의도 : } 각의 이등분선과 평행선으로 이등변삼각형을 만들고, 닮음으로 비를 구할 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AM}}=8$이므로 피타고라스 정리에 의해 $\overline{\mathrm{BM}}=\sqrt{6^2+8^2}=10$이다.\\
+$\overline{\mathrm{BE}}$의 연장선이 $\overline{\mathrm{AD}}$의 연장선과 만나는 점을 $\mathrm{P}$라 하자. $\overline{\mathrm{AP}}\,/\!/\,\overline{\mathrm{BC}}$이므로
+$\angle\mathrm{MPB}=\angle\mathrm{PBC}=\angle\mathrm{MBP}$ (엇각)이고, $\triangle\mathrm{MBP}$는 이등변삼각형이므로 $\overline{\mathrm{MP}}=\overline{\mathrm{MB}}=10$이다.\\
+$\overline{\mathrm{MD}}=8$이므로 $\overline{\mathrm{DP}}=\overline{\mathrm{MP}}-\overline{\mathrm{MD}}=10-8=2$이다.\\
+$\overline{\mathrm{DP}}\,/\!/\,\overline{\mathrm{CB}}$이므로 $\triangle\mathrm{EDP}\sim\triangle\mathrm{ECB}$ (AA 닮음)이고
+$\overline{\mathrm{DE}}:\overline{\mathrm{EC}}=\overline{\mathrm{DP}}:\overline{\mathrm{CB}}=2:16=1:8$이다.
+\begin{flushright}정답 $1:8$\end{flushright}
+}
+\end{problem}
+
+% 19번 [4점] — 2023 서일중 2학년 2학기 기말 10번 (원문 그대로)
+%   그림: 원본 hwp 에 들어 있던 그림(BinData BIN0005)을 그대로 씀 — figs/seoil2023-10.png
+\begin{problem}{<2023 서일중 2학년 2학기 기말 \textperiodcentered\ 10번> (심화)}
+그림과 같이 $4$개의 점 $\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$, $\mathrm{D}$ 중에 두 점을 연결하여 반직선을 그리려고 한다.
+서로 다른 두 개의 반직선을 그렸을 때, 반직선이 만나지 않을 확률은?
+(단, 어떤 세 점도 한직선 위에 있지 않고, 네 점 중에서 두 점을 연결하여 만든 직선 중 어떤 두 직선을 선택하여도 평행하지 않는다.)
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=4.6cm]{contents/placement/figs/seoil2023-10.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$\dfrac{1}{11}$}
+\Solution{%
+\textbf{출제의도 : } 그릴 수 있는 반직선을 빠짐없이 세고, 그림의 위치 관계를 보고 만나지 않는 경우를 찾을 수 있는가?\par
+\textbf{정답풀이 : } 반직선은 시작점 $4$가지, 지나는 점 $3$가지이므로 $4\times3=12$개이고,
+서로 다른 두 반직선을 고르는 경우의 수는 $\dfrac{12\times11}{2}=66$이다.\\
+시작점이 같은 두 반직선은 시작점에서 만나고, $\overrightarrow{\mathrm{AB}}$와 $\overrightarrow{\mathrm{BA}}$처럼 같은 직선 위의 두 반직선은 겹치므로 만난다.
+나머지 경우는 두 직선이 평행하지 않으므로 한 점에서 만나는데, 그 교점이 두 반직선 위에 모두 있을 때만 반직선이 만난다.
+그림의 위치에서 확인하면 만나지 않는 것은\\
+$(\overrightarrow{\mathrm{AB}},\overrightarrow{\mathrm{CD}})$, $(\overrightarrow{\mathrm{AB}},\overrightarrow{\mathrm{DC}})$, $(\overrightarrow{\mathrm{BA}},\overrightarrow{\mathrm{CD}})$,
+$(\overrightarrow{\mathrm{AC}},\overrightarrow{\mathrm{DB}})$, $(\overrightarrow{\mathrm{CA}},\overrightarrow{\mathrm{DB}})$, $(\overrightarrow{\mathrm{BD}},\overrightarrow{\mathrm{CA}})$\\
+의 $6$가지이다. 따라서 구하는 확률은 $\dfrac{6}{66}=\dfrac{1}{11}$이다.
+\begin{flushright}정답 $\dfrac{1}{11}$\end{flushright}
+}
+\end{problem}
+
+% 20번 [4점] — 2022 신동중 2학년 2학기 기말 11번 (원문 그대로)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/shindong2022-11.png
+\begin{problem}{<2022 신동중 2학년 2학기 기말 \textperiodcentered\ 11번> (발전)}
+삼각형 $\mathrm{ABC}$의 무게중심이 점 $\mathrm{G}$이고, 삼각형 $\mathrm{ABC}$의 내심이 점 $\mathrm{I}$이다.
+$\overline{\mathrm{DE}}\,/\!/\,\overline{\mathrm{BC}}$이고 $\overline{\mathrm{AB}}=18\ \mathrm{cm}$, $\overline{\mathrm{AC}}=12\ \mathrm{cm}$일 때,
+$\overline{\mathrm{BC}}$의 길이를 구하면?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=7.8cm]{contents/placement/figs/shindong2022-11.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$15$}
+\Solution{%
+\textbf{출제의도 : } 무게중심의 성질과, 내심을 지나고 밑변에 평행한 선분의 성질을 함께 쓸 수 있는가?\par
+\textbf{정답풀이 : } 그림에서 $\overline{\mathrm{DE}}$는 두 점 $\mathrm{G}$, $\mathrm{I}$를 지난다.
+$\overline{\mathrm{BC}}$의 중점을 $\mathrm{M}$이라 하면 $\overline{\mathrm{AG}}:\overline{\mathrm{GM}}=2:1$이고
+$\overline{\mathrm{DE}}\,/\!/\,\overline{\mathrm{BC}}$이므로
+$\overline{\mathrm{AD}}:\overline{\mathrm{AB}}=\overline{\mathrm{AE}}:\overline{\mathrm{AC}}=\overline{\mathrm{DE}}:\overline{\mathrm{BC}}=2:3$이다.
+따라서 $\overline{\mathrm{DB}}=6$, $\overline{\mathrm{EC}}=4$이다.\\
+점 $\mathrm{I}$는 내심이므로 $\angle\mathrm{DBI}=\angle\mathrm{IBC}$이고, $\overline{\mathrm{DE}}\,/\!/\,\overline{\mathrm{BC}}$이므로
+$\angle\mathrm{DIB}=\angle\mathrm{IBC}$ (엇각)이다. 즉 $\triangle\mathrm{DBI}$는 이등변삼각형이고 $\overline{\mathrm{DI}}=\overline{\mathrm{DB}}=6$이다.
+같은 방법으로 $\overline{\mathrm{EI}}=\overline{\mathrm{EC}}=4$이다.\\
+따라서 $\overline{\mathrm{DE}}=6+4=10$이고 $\overline{\mathrm{DE}}:\overline{\mathrm{BC}}=2:3$이므로 $\overline{\mathrm{BC}}=15\ (\mathrm{cm})$이다.
+\begin{flushright}정답 $15$\end{flushright}
+}
+\end{problem}
+
+% 21번 [4점] — 2024 잠원중 2학년 2학기 기말 13번 (원문 그대로)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/jamwon2024-13.png
+\begin{problem}{<2024 잠원중 2학년 2학기 기말 \textperiodcentered\ 13번> (발전)}
+$\triangle\mathrm{ABC}$에서 점 $\mathrm{E}$는 $\overline{\mathrm{AC}}$의 중점이고 점 $\mathrm{F}$는 $\overline{\mathrm{AD}}$와 $\overline{\mathrm{BE}}$의 교점이다.
+$\overline{\mathrm{AC}}\perp\overline{\mathrm{BE}}$, $\overline{\mathrm{BD}}=15$, $\overline{\mathrm{CD}}=10$, $\overline{\mathrm{EC}}=7$일 때, $\overline{\mathrm{BF}}$의 길이를 구하여라.
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=7cm]{contents/placement/figs/jamwon2024-13.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$18$}
+\Solution{%
+\textbf{출제의도 : } 피타고라스 정리로 길이를 구한 뒤, 보조선(평행선)을 그어 선분의 길이의 비를 찾을 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{BC}}=15+10=25$이고 $\triangle\mathrm{BEC}$는 직각삼각형이므로
+$\overline{\mathrm{BE}}=\sqrt{25^2-7^2}=24$이다. 또 $\overline{\mathrm{AE}}=\overline{\mathrm{EC}}=7$이다.\\
+점 $\mathrm{D}$를 지나고 $\overline{\mathrm{AC}}$에 평행한 직선이 $\overline{\mathrm{BE}}$와 만나는 점을 $\mathrm{K}$라 하자.
+$\triangle\mathrm{BEC}$에서 $\overline{\mathrm{KD}}\,/\!/\,\overline{\mathrm{EC}}$이므로
+$\overline{\mathrm{BK}}:\overline{\mathrm{BE}}=\overline{\mathrm{KD}}:\overline{\mathrm{EC}}=\overline{\mathrm{BD}}:\overline{\mathrm{BC}}=3:5$이고
+$\overline{\mathrm{KD}}=\dfrac{21}{5}$, $\overline{\mathrm{KE}}=24\times\dfrac25=\dfrac{48}{5}$이다.\\
+$\overline{\mathrm{KD}}\,/\!/\,\overline{\mathrm{AE}}$이므로 $\triangle\mathrm{FKD}\sim\triangle\mathrm{FEA}$ (AA 닮음)이고
+$\overline{\mathrm{KF}}:\overline{\mathrm{FE}}=\overline{\mathrm{KD}}:\overline{\mathrm{EA}}=\dfrac{21}{5}:7=3:5$이다.
+따라서 $\overline{\mathrm{FE}}=\dfrac{48}{5}\times\dfrac58=6$이고 $\overline{\mathrm{BF}}=24-6=18$이다.
+\begin{flushright}정답 $18$\end{flushright}
+}
+\end{problem}
+
+% 22번 [4점] — 2024 잠원중 2학년 2학기 기말 12번 (원문 그대로)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/jamwon2024-12.png
+\begin{problem}{<2024 잠원중 2학년 2학기 기말 \textperiodcentered\ 12번> (발전)}
+$\triangle\mathrm{ABC}$에서 두 중선 $\mathrm{AD}$, $\mathrm{BE}$의 중점을 각각 $\mathrm{F}$, $\mathrm{H}$라 하고, $\overline{\mathrm{AD}}$와 $\overline{\mathrm{BE}}$의 교점을 $\mathrm{G}$라 하자.
+$\triangle\mathrm{ABC}$의 넓이가 $360$일 때, $\square\mathrm{ABHF}$의 넓이를 구하여라.
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=5.6cm]{contents/placement/figs/jamwon2024-12.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$\dfrac{225}{2}$}
+\Solution{%
+\textbf{출제의도 : } 무게중심이 중선을 $2:1$로 나누는 성질로 선분의 비를 구하고, 넓이의 비로 옮길 수 있는가?\par
+\textbf{정답풀이 : } $\mathrm{G}$는 $\triangle\mathrm{ABC}$의 무게중심이므로 $\triangle\mathrm{GAB}=\dfrac13\times360=120$이다.\\
+$\overline{\mathrm{AG}}=\dfrac23\overline{\mathrm{AD}}$, $\overline{\mathrm{AF}}=\dfrac12\overline{\mathrm{AD}}$이므로 $\overline{\mathrm{GF}}=\dfrac16\overline{\mathrm{AD}}=\dfrac14\overline{\mathrm{GA}}$이고,
+같은 방법으로 $\overline{\mathrm{GH}}=\dfrac14\overline{\mathrm{GB}}$이다.\\
+$\triangle\mathrm{GFH}$와 $\triangle\mathrm{GAB}$는 $\angle\mathrm{G}$를 공유하므로 $\triangle\mathrm{GFH}=\dfrac14\times\dfrac14\times120=\dfrac{15}{2}$이다.\\
+따라서 $\square\mathrm{ABHF}=\triangle\mathrm{GAB}-\triangle\mathrm{GFH}=120-\dfrac{15}{2}=\dfrac{225}{2}$이다.
+\begin{flushright}정답 $\dfrac{225}{2}$\end{flushright}
+}
+\end{problem}
+
+% 23번 [4점] — 2022 신동중 2학년 2학기 기말 13번 (원문 그대로, 학교 난이도 [상])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/shindong2022-13.png
+\begin{problem}{<2022 신동중 2학년 2학기 기말 \textperiodcentered\ 13번> (상)}
+$\overline{\mathrm{AB}}=\overline{\mathrm{AC}}$인 이등변삼각형 $\mathrm{ABC}$의 무게중심이 점 $\mathrm{G}$이고, $\triangle\mathrm{GAB}$, $\triangle\mathrm{GCA}$의 무게중심이 각각 점 $\mathrm{P}$, $\mathrm{Q}$이다.
+삼각형 $\mathrm{APQ}$의 넓이가 $25$일 때, 삼각형 $\mathrm{ABC}$의 넓이를 구하면?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=6.8cm]{contents/placement/figs/shindong2022-13.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$135$}
+\Solution{%
+\textbf{출제의도 : } 무게중심이 중선을 $2:1$로 나누는 성질을 두 번 써서 넓이의 비를 구할 수 있는가?\par
+\textbf{정답풀이 : } $\triangle\mathrm{ABC}$의 넓이를 $S$, 높이를 $h$라 하자. $\overline{\mathrm{GB}}$, $\overline{\mathrm{GC}}$의 중점을 각각 $\mathrm{K}$, $\mathrm{L}$이라 하면
+$\mathrm{P}$, $\mathrm{Q}$는 각각 중선 $\mathrm{AK}$, $\mathrm{AL}$ 위에 있고
+$\overline{\mathrm{AP}}:\overline{\mathrm{AK}}=\overline{\mathrm{AQ}}:\overline{\mathrm{AL}}=2:3$이므로
+$\triangle\mathrm{APQ}\sim\triangle\mathrm{AKL}$ (SAS 닮음)이고 $\triangle\mathrm{APQ}=\dfrac49\triangle\mathrm{AKL}$이다.\\
+삼각형의 두 변의 중점을 연결한 선분의 성질에 의해 $\overline{\mathrm{KL}}\,/\!/\,\overline{\mathrm{BC}}$, $\overline{\mathrm{KL}}=\dfrac12\overline{\mathrm{BC}}$이다.
+$\mathrm{G}$는 $\overline{\mathrm{BC}}$로부터 $\dfrac h3$ 높이에 있으므로 $\overline{\mathrm{KL}}$은 $\overline{\mathrm{BC}}$로부터 $\dfrac h6$ 높이에 있고,
+$\mathrm{A}$에서 $\overline{\mathrm{KL}}$까지의 거리는 $h-\dfrac h6=\dfrac{5h}6$이다.\\
+$\triangle\mathrm{AKL}=\dfrac12\times\dfrac12\overline{\mathrm{BC}}\times\dfrac{5h}{6}=\dfrac{5}{12}S$
+\quad 이므로 \quad $\triangle\mathrm{APQ}=\dfrac49\times\dfrac5{12}S=\dfrac{5}{27}S$\\
+$\dfrac5{27}S=25$에서 $S=135$이다.
+\begin{flushright}정답 $135$\end{flushright}
+}
+\end{problem}
+
+% 24번 [4점] — 2023 서일중 2학년 2학기 기말 21번 (원문 그대로)
+%   그림: 원본 hwp 에 들어 있던 그림(BinData BIN0012)을 그대로 씀 — figs/seoil2023-21.png
+\begin{problem}{<2023 서일중 2학년 2학기 기말 \textperiodcentered\ 21번> (심화)}
+평행사변형 $\mathrm{ABCD}$의 두 변 $\mathrm{BC}$, $\mathrm{CD}$의 중점을 각각 $\mathrm{E}$, $\mathrm{F}$라 하자.
+$\square\mathrm{ABCD}$의 넓이가 $180$일 때, 그림과 같이 $5$개의 선분 $\mathrm{AE}$, $\mathrm{ED}$, $\mathrm{DB}$, $\mathrm{BF}$, $\mathrm{FA}$로 만들어지는
+별 모양의 도형의 넓이는?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=6.6cm]{contents/placement/figs/seoil2023-21.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$72$}
+\Solution{%
+\textbf{출제의도 : } 평행선과 연장선으로 닮은 삼각형을 만들어 선분의 비를 구하고, 평행사변형에서 별 바깥 부분의 넓이를 차례로 뺄 수 있는가?\par
+\textbf{정답풀이 : } $\square\mathrm{ABCD}=S=180$이라 하고, 평행사변형 안에서 별 바깥에 있는 다섯 부분의 넓이를 구한다.\\
+\textbf{(1)} $\overline{\mathrm{AE}}$와 $\overline{\mathrm{BD}}$의 교점을 $\mathrm{U}$라 하면 $\overline{\mathrm{AD}}\,/\!/\,\overline{\mathrm{BE}}$, $\overline{\mathrm{BE}}=\dfrac12\overline{\mathrm{AD}}$이므로 $\overline{\mathrm{AU}}:\overline{\mathrm{UE}}=2:1$,
+$\triangle\mathrm{ABU}=\dfrac23\triangle\mathrm{ABE}=\dfrac23\times\dfrac S4=30$.\\
+\textbf{(2)} $\overline{\mathrm{AF}}$와 $\overline{\mathrm{BD}}$의 교점을 $\mathrm{V}$라 하면 $\overline{\mathrm{AB}}\,/\!/\,\overline{\mathrm{DF}}$, $\overline{\mathrm{DF}}=\dfrac12\overline{\mathrm{AB}}$이므로 $\overline{\mathrm{BV}}:\overline{\mathrm{VD}}=2:1$,
+$\triangle\mathrm{AVD}=\dfrac13\triangle\mathrm{ABD}=\dfrac13\times\dfrac S2=30$.\\
+\textbf{(3)} $\overline{\mathrm{AE}}$와 $\overline{\mathrm{BF}}$의 교점을 $\mathrm{X}$라 하자. 직선 $\mathrm{AE}$와 직선 $\mathrm{DC}$의 교점을 $\mathrm{G}$라 하면 $\triangle\mathrm{ABE}\equiv\triangle\mathrm{GCE}$ (ASA 합동)이므로
+$\overline{\mathrm{CG}}=\overline{\mathrm{AB}}$, $\overline{\mathrm{AG}}=2\overline{\mathrm{AE}}$이고 $\overline{\mathrm{FG}}=\dfrac32\overline{\mathrm{AB}}$이다.
+$\overline{\mathrm{AB}}\,/\!/\,\overline{\mathrm{FG}}$이므로 $\overline{\mathrm{AX}}:\overline{\mathrm{XG}}=2:3$, 즉 $\overline{\mathrm{AX}}=\dfrac45\overline{\mathrm{AE}}$이고
+$\triangle\mathrm{BEX}=\dfrac15\triangle\mathrm{ABE}=\dfrac15\times\dfrac S4=9$.\\
+\textbf{(4)} $\overline{\mathrm{ED}}$와 $\overline{\mathrm{BF}}$의 교점을 $\mathrm{Y}$라 하자. 직선 $\mathrm{BF}$와 직선 $\mathrm{AD}$의 교점을 $\mathrm{H}$라 하면 $\triangle\mathrm{FCB}\equiv\triangle\mathrm{FDH}$이므로 $\overline{\mathrm{DH}}=\overline{\mathrm{BC}}$이고,
+$\overline{\mathrm{BE}}\,/\!/\,\overline{\mathrm{DH}}$이므로 $\overline{\mathrm{EY}}:\overline{\mathrm{YD}}=\overline{\mathrm{BE}}:\overline{\mathrm{DH}}=1:2$이다.
+$\triangle\mathrm{DYF}=\dfrac23\times\dfrac12\times\triangle\mathrm{DEC}=\dfrac13\times\dfrac S4=15$이므로 $\square\mathrm{ECFY}=\triangle\mathrm{DEC}-\triangle\mathrm{DYF}=45-15=30$.\\
+\textbf{(5)} $\overline{\mathrm{ED}}$와 $\overline{\mathrm{AF}}$의 교점을 $\mathrm{W}$라 하자. 직선 $\mathrm{AF}$와 직선 $\mathrm{BC}$의 교점을 $\mathrm{I}$라 하면 $\triangle\mathrm{FDA}\equiv\triangle\mathrm{FCI}$이므로 $\overline{\mathrm{CI}}=\overline{\mathrm{AD}}$, $\overline{\mathrm{EI}}=\dfrac32\overline{\mathrm{AD}}$이고,
+$\overline{\mathrm{AD}}\,/\!/\,\overline{\mathrm{EI}}$이므로 $\overline{\mathrm{DW}}:\overline{\mathrm{WE}}=2:3$이다.
+$\triangle\mathrm{DFW}=\dfrac25\times\dfrac12\times\triangle\mathrm{DEC}=\dfrac15\times\dfrac S4=9$.\\
+따라서 별 모양의 도형의 넓이는 $180-(30+30+9+30+9)=72$이다.
+\begin{flushright}정답 $72$\end{flushright}
+}
+\end{problem}
+
+% 25번 [4점] — 2021 세화여중 2학년 2학기 기말 4번 (원문 그대로, 학교 난이도 [상])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/sehwa2021-04.png
+\begin{problem}{<2021 세화여중 2학년 2학기 기말 \textperiodcentered\ 4번> (상)}
+$\overline{\mathrm{AD}}\,/\!/\,\overline{\mathrm{BC}}$인 사다리꼴 $\mathrm{ABCD}$에서 $\overline{\mathrm{AC}}$와 $\overline{\mathrm{BD}}$의 교점 $\mathrm{O}$를 지나면서
+$\overline{\mathrm{AD}}$에 평행한 직선과 $\overline{\mathrm{AB}}$, $\overline{\mathrm{CD}}$의 교점을 각각 $\mathrm{E}$, $\mathrm{F}$라 하고,
+$\overline{\mathrm{BD}}$와 $\overline{\mathrm{CE}}$의 교점 $\mathrm{G}$를 지나면서 $\overline{\mathrm{EF}}$에 평행한 직선과 $\overline{\mathrm{AC}}$의 교점을 $\mathrm{H}$라고 하자.
+$\overline{\mathrm{AD}}=18\ \mathrm{cm}$, $\overline{\mathrm{BC}}=30\ \mathrm{cm}$일 때, $\overline{\mathrm{GH}}$의 길이는?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=7.4cm]{contents/placement/figs/sehwa2021-04.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$\dfrac{90}{11}$}
+\Solution{%
+\textbf{출제의도 : } 평행선이 여러 번 나오는 그림에서 닮은 삼각형을 차례로 찾아 길이의 비를 이어 갈 수 있는가?\par
+\textbf{정답풀이 : } $\overline{\mathrm{AD}}\,/\!/\,\overline{\mathrm{BC}}$이므로 $\triangle\mathrm{OAD}\sim\triangle\mathrm{OCB}$ (AA 닮음)이고
+$\overline{\mathrm{AO}}:\overline{\mathrm{OC}}=18:30=3:5$이다.\\
+$\triangle\mathrm{ABC}$에서 $\overline{\mathrm{EO}}\,/\!/\,\overline{\mathrm{BC}}$이므로
+$\overline{\mathrm{EO}}=30\times\dfrac{3}{8}=\dfrac{45}{4}$이다.\\
+$\overline{\mathrm{EO}}\,/\!/\,\overline{\mathrm{BC}}$이므로 $\triangle\mathrm{GEO}\sim\triangle\mathrm{GCB}$ (AA 닮음)이고
+$\overline{\mathrm{EG}}:\overline{\mathrm{GC}}=\overline{\mathrm{EO}}:\overline{\mathrm{BC}}=\dfrac{45}{4}:30=3:8$이다.\\
+$\triangle\mathrm{CEO}$에서 $\overline{\mathrm{GH}}\,/\!/\,\overline{\mathrm{EO}}$이므로
+$\overline{\mathrm{GH}}=\overline{\mathrm{EO}}\times\dfrac{\overline{\mathrm{CG}}}{\overline{\mathrm{CE}}}=\dfrac{45}{4}\times\dfrac{8}{11}=\dfrac{90}{11}\ (\mathrm{cm})$이다.
+\begin{flushright}정답 $\dfrac{90}{11}$\end{flushright}
+}
+\end{problem}
+
+% 26번 [4점] — 2024 잠원중 2학년 2학기 기말 7번 (원문 그대로 — 답은 비 DE : AF)
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/jamwon2024-07.png
+\begin{problem}{<2024 잠원중 2학년 2학기 기말 \textperiodcentered\ 7번> (심화)}
+정삼각형 $\mathrm{ABC}$ 모양의 종이를 꼭짓점 $\mathrm{A}$가 $\overline{\mathrm{BC}}$와 만나도록 접고 만나는 점을 $\mathrm{E}$라 하자.
+$\overline{\mathrm{EC}}=3\overline{\mathrm{BE}}$, $\overline{\mathrm{DB}}=15$, $\overline{\mathrm{DE}}=13$일 때, $\overline{\mathrm{DE}}:\overline{\mathrm{AF}}$를 구하여라.
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=6.4cm]{contents/placement/figs/jamwon2024-07.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$5:7$}
+\Solution{%
+\textbf{출제의도 : } 접은 도형에서 합동인 부분과 정삼각형의 $60^\circ$를 이용해 닮은 삼각형을 찾고, 둘레의 비로 닮음비를 구할 수 있는가?\par
+\textbf{정답풀이 : } 접었으므로 $\overline{\mathrm{AD}}=\overline{\mathrm{DE}}=13$, $\overline{\mathrm{AF}}=\overline{\mathrm{EF}}$, $\angle\mathrm{DEF}=\angle\mathrm{A}=60^\circ$이다.
+정삼각형의 한 변은 $\overline{\mathrm{AB}}=13+15=28$이고, $\overline{\mathrm{BE}}+\overline{\mathrm{EC}}=4\overline{\mathrm{BE}}=28$에서
+$\overline{\mathrm{BE}}=7$, $\overline{\mathrm{EC}}=21$이다.\\
+$\triangle\mathrm{DBE}$에서 $\angle\mathrm{BDE}+\angle\mathrm{DEB}=180^\circ-60^\circ=120^\circ$이고,
+직선 $\mathrm{BC}$ 위에서 $\angle\mathrm{DEB}+\angle\mathrm{FEC}=180^\circ-60^\circ=120^\circ$이므로 $\angle\mathrm{BDE}=\angle\mathrm{FEC}$이다.
+또 $\angle\mathrm{B}=\angle\mathrm{C}=60^\circ$이므로 $\triangle\mathrm{DBE}\sim\triangle\mathrm{ECF}$ (AA 닮음)이다.\\
+두 삼각형의 둘레는 $15+7+13=35$, \ $\overline{\mathrm{EC}}+(\overline{\mathrm{CF}}+\overline{\mathrm{FE}})=21+(\overline{\mathrm{CF}}+\overline{\mathrm{FA}})=21+28=49$
+이므로 닮음비는 $35:49=5:7$이다.\\
+따라서 $\overline{\mathrm{DE}}:\overline{\mathrm{EF}}=5:7$이고, $\overline{\mathrm{EF}}=\overline{\mathrm{AF}}$이므로 $\overline{\mathrm{DE}}:\overline{\mathrm{AF}}=5:7$이다.
+\begin{flushright}정답 $5:7$\end{flushright}
+}
+\end{problem}
+
+% 27번 [4점] — 2021 세화여중 2학년 2학기 기말 10번 (원문 그대로, 학교 난이도 [상])
+%   그림: 원본 시험지에서 300dpi 로 캡처 — figs/sehwa2021-10.png
+\begin{problem}{<2021 세화여중 2학년 2학기 기말 \textperiodcentered\ 10번> (상)}
+한 변의 길이가 $18\ \mathrm{cm}$인 정사각형 $\mathrm{ABCD}$에서 점 $\mathrm{C}$가 $\overline{\mathrm{AB}}$위의 점 $\mathrm{H}$에 오도록 접었다.
+$\overline{\mathrm{HI}}=10\ \mathrm{cm}$일 때, 사각형 $\mathrm{EHIG}$의 넓이는?
+\par\vspace{0.4em}
+{\centering
+\includegraphics[width=6.2cm]{contents/placement/figs/sehwa2021-10.png}\par}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$120$}
+\Solution{%
+\textbf{출제의도 : } 접은 도형의 합동, 피타고라스 정리, 직각삼각형의 닮음을 차례로 이용해 넓이를 구할 수 있는가?\par
+\textbf{정답풀이 : } 그림에서 접는 선이 $\overline{\mathrm{BC}}$, $\overline{\mathrm{AD}}$와 만나는 점이 각각 $\mathrm{I}$, $\mathrm{G}$이고, $\mathrm{D}$가 옮겨진 점이 $\mathrm{F}$이다.
+접었으므로 $\overline{\mathrm{IC}}=\overline{\mathrm{IH}}=10$이고 $\overline{\mathrm{BI}}=18-10=8$이다.
+$\triangle\mathrm{HBI}$에서 피타고라스 정리에 의해 $\overline{\mathrm{BH}}=\sqrt{10^2-8^2}=6$, $\overline{\mathrm{AH}}=18-6=12$이다.\\
+$\angle\mathrm{IHF}=\angle\mathrm{C}=90^\circ$이므로 $\angle\mathrm{AHE}=90^\circ-\angle\mathrm{BHI}=\angle\mathrm{BIH}$이고
+$\triangle\mathrm{AEH}\sim\triangle\mathrm{BHI}$ (AA 닮음)이다. $\overline{\mathrm{AE}}:\overline{\mathrm{AH}}=\overline{\mathrm{BH}}:\overline{\mathrm{BI}}=6:8$에서
+$\overline{\mathrm{AE}}=9$이고, 피타고라스 정리에 의해 $\overline{\mathrm{EH}}=\sqrt{9^2+12^2}=15$이다.\\
+$\overline{\mathrm{HF}}=\overline{\mathrm{CD}}=18$이므로 $\overline{\mathrm{EF}}=3$이다. $\angle\mathrm{F}=\angle\mathrm{D}=90^\circ$, $\angle\mathrm{FEG}=\angle\mathrm{AEH}$ (맞꼭지각)이므로
+$\triangle\mathrm{FEG}\sim\triangle\mathrm{AEH}$이고 $\overline{\mathrm{FG}}:\overline{\mathrm{EF}}=\overline{\mathrm{AH}}:\overline{\mathrm{AE}}=12:9$에서 $\overline{\mathrm{FG}}=4$이다.\\
+사각형 $\mathrm{HIGF}$는 사각형 $\mathrm{CIGD}$와 합동이므로 넓이는 $\dfrac12\times(10+4)\times18=126$이고,\\
+$\square\mathrm{EHIG}=\square\mathrm{HIGF}-\triangle\mathrm{EFG}=126-\dfrac12\times3\times4=120\ (\mathrm{cm}^2)$이다.
+\begin{flushright}정답 $120$\end{flushright}
+}
+\end{problem}
+
+% 28번 [4점] — 2010년 제24회 KMO 중등부 1차 4번 (경우의 수)  ← midkmo/round03.tex 13번 (해설은 새로 작성)
+\begin{problem}{}
+\(8\)개의 수 \(1,1,1,1,2,3,4,5\) 중 \(4\)개를 택하여 만들 수 있는 네 자리 양의 정수의 개수를 구하여라.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$209$}
+\Solution{%
+\textbf{출처 : } 2010년 제24회 KMO 중등부 1차 4번 (경우의 수)\par
+\textbf{정답풀이 : } 사용하는 \(1\)의 개수로 경우를 나눈다. \(2,3,4,5\)는 한 번씩만 쓸 수 있다.\\
+\(1\)이 \(0\)개 : \(2,3,4,5\)를 모두 써서 일렬로 나열하므로 \(4\times3\times2\times1=24\)개\\
+\(1\)이 \(1\)개 : \(2,3,4,5\) 중 \(3\)개를 고르는 방법 \(4\)가지, 서로 다른 네 수를 나열하는 방법 \(24\)가지이므로 \(4\times24=96\)개\\
+\(1\)이 \(2\)개 : \(2,3,4,5\) 중 \(2\)개를 고르는 방법 \(6\)가지, 네 자리 중 \(1\)이 들어갈 두 자리를 고르는 방법 \(6\)가지,
+남은 두 자리에 고른 두 수를 놓는 방법 \(2\)가지이므로 \(6\times6\times2=72\)개\\
+\(1\)이 \(3\)개 : 나머지 한 수를 고르는 방법 \(4\)가지, 그 수가 들어갈 자리 \(4\)가지이므로 \(4\times4=16\)개\\
+\(1\)이 \(4\)개 : \(1111\)의 \(1\)개\\
+따라서 구하는 개수는 \(24+96+72+16+1=209\)이다.
 \begin{flushright}
-  정답 $305$
+  정답 $209$
 \end{flushright}
 }
 \end{problem}
 
-% 9번 [13점] — 2025년 제39회 KMO 중등부 1차 2번 (기하)
+% 29번 [4점] — 2025년 제39회 KMO 중등부 1차 2번 (기하)
 \begin{problem}{}
 볼록사각형 \(ABCD\)의 네 변의 길이가 각각 \(\overline{AB}=9\), \(\overline{BC}=12\), \(\overline{CD}=13\), \(\overline{DA}=4\)이다.
 \(\angle ABC=90^\circ\)일 때, 사각형 \(ABCD\)의 넓이를 구하여라.
-\probpoints{13}
+\probpoints{4}
 \vfill
 \answerline
 \Answer{$78$}
@@ -289,54 +772,29 @@
 }
 \end{problem}
 
-% 10번 [13점] — 2026년 제40회 KMO 중등부 1차 유형 가 19번 (기하)
+% 30번 [4점] — 2025년 제39회 KMO 중등부 1차 4번 (경우의 수)  ← midkmo/round02.tex 16번 (해설은 중2 용어로 다시 씀)
 \begin{problem}{}
-넓이가 \(54\)인 삼각형 \(\mathrm{ABC}\)의 변 \(\mathrm{AB}\) 위에 점 \(\mathrm{D}\),
-변 \(\mathrm{CA}\) 위에 점 \(\mathrm{E}\)가 있다. 점 \(\mathrm{F}\)는 선분 \(\mathrm{DE}\) 위에 있는
-점으로, 삼각형 \(\mathrm{BDF}\)의 넓이는 \(2\)이고, 삼각형 \(\mathrm{CEF}\)의 넓이는 \(16\)이다.
-삼각형 \(\mathrm{BCF}\)의 넓이를 구하여라.
-\probpoints{13}
+다음 조건을 만족하도록 숫자 \(1,2,3,4,5,6\)를 일렬로 나열하는 경우의 수를 구하여라.
+\begin{conditionbox}
+연속한 세 수의 합이 3의 배수이다.
+\end{conditionbox}
+\probpoints{4}
 \vfill
 \answerline
-\Answer{$24$}
+\Answer{$48$}
 \Solution{%
-\textbf{출처 : } 2026년 제40회 KMO 중등부 1차 유형 가 19번 (기하)\par
-\textbf{정답풀이 : } \([\ \cdot\ ]\)로 넓이를 나타내고\\
-\(p=\dfrac{\overline{\mathrm{BD}}}{\overline{\mathrm{DA}}},\qquad
-  q=\dfrac{\overline{\mathrm{CE}}}{\overline{\mathrm{EA}}},\qquad
-  r=\dfrac{\overline{\mathrm{DF}}}{\overline{\mathrm{FE}}},\qquad S=[\mathrm{ADE}]\)\\
-라 하자. \(\mathrm{F}\)가 \(\overline{\mathrm{DE}}\) 위에 있으므로\\
-\([\mathrm{ADF}]=\dfrac{r}{1+r}S,\qquad [\mathrm{AEF}]=\dfrac{1}{1+r}S\)\\
-이고, 밑변의 비를 이용하면\\
-\([\mathrm{BDF}]=p\,[\mathrm{ADF}]=\dfrac{pr}{1+r}S=2,\qquad
-  [\mathrm{CEF}]=q\,[\mathrm{AEF}]=\dfrac{q}{1+r}S=16\)\\
-이다. 또 \([\mathrm{ABC}]=(1+p)(1+q)S=54\)이므로\\
-\(\dfrac{54}{2}=\dfrac{(1+p)(1+q)(1+r)}{pr}=27,\qquad
-  \dfrac{54}{16}=\dfrac{(1+p)(1+q)(1+r)}{q}=\dfrac{27}{8}\)\\
-이다. 두 식에서 \(q=8pr\)이고 \((1+p)(1+q)(1+r)=27pr\)이므로\\
-\((1+p)(1+r)(1+8pr)=27pr\)\\
-이고, 좌변을 전개하면\\
-\(1+p+r+9pr+8p^2r+8pr^2+8p^2r^2=27pr\)\\
-\(1+p+r+8p^2r+8pr^2+8p^2r^2=18pr\qquad\cdots\ (\ast)\)\\
-이제 \((\ast)\)의 좌변을 아홉 개의 항으로 쪼개어 산술\(\,\)--\(\,\)기하평균 부등식을 적용한다.\\
-\(\dfrac12+\dfrac12+p+r+4p^2r+4p^2r+4pr^2+4pr^2+8p^2r^2
- \ \ge\ 9\sqrt[9]{\dfrac12\cdot\dfrac12\cdot p\cdot r\cdot(4p^2r)^2(4pr^2)^2\cdot8p^2r^2}\)\\
-이고 근호 안은\\
-\(\dfrac14\cdot pr\cdot16p^4r^2\cdot16p^2r^4\cdot8p^2r^2=512\,p^9r^9\)\\
-이므로 우변은 \(9\sqrt[9]{512p^9r^9}=9\cdot2pr=18pr\)이다. 즉 \((\ast)\)의 좌변은 항상 \(18pr\) 이상이고,
-\((\ast)\)가 성립하려면 등호가 성립해야 하므로 아홉 항이 모두 같아야 한다. 즉\\
-\(\dfrac12=p=r=4p^2r=4pr^2=8p^2r^2\ \Longrightarrow\ p=r=\dfrac12,\qquad
-  q=8\cdot\dfrac12\cdot\dfrac12=2\)\\
-이다. 따라서\\
-\(S=\dfrac{54}{(1+p)(1+q)}=\dfrac{54}{\frac32\times3}=12\)\\
-이다. 점 \(\mathrm{F}\)와 둘레
-\(\mathrm{A}\to\mathrm{D}\to\mathrm{B}\to\mathrm{C}\to\mathrm{E}\to\mathrm{A}\)를 이어 만든
-다섯 삼각형의 넓이의 합이 \([\mathrm{ABC}]\)이고
-\([\mathrm{FAD}]+[\mathrm{FEA}]=[\mathrm{ADE}]=S\)이므로\\
-\([\mathrm{ABC}]=S+[\mathrm{BDF}]+[\mathrm{BCF}]+[\mathrm{CEF}]\)\\
-\([\mathrm{BCF}]=54-12-2-16=24\)
+\textbf{출처 : } 2025년 제39회 KMO 중등부 1차 4번 (경우의 수)\par
+\textbf{정답풀이 : } 나열한 수를 차례로 \(a_1,a_2,\dots,a_6\)이라 하자.
+\(a_1+a_2+a_3\)과 \(a_2+a_3+a_4\)가 모두 \(3\)의 배수이므로 그 차 \(a_4-a_1\)도 \(3\)의 배수이다.
+즉 \(a_1\)과 \(a_4\)는 \(3\)으로 나눈 나머지가 같다. 같은 방법으로 \(a_2\)와 \(a_5\), \(a_3\)과 \(a_6\)도 나머지가 같다.\\
+\(1,2,3,4,5,6\)을 \(3\)으로 나눈 나머지로 묶으면 나머지 \(0\): \(\{3,6\}\), 나머지 \(1\): \(\{1,4\}\), 나머지 \(2\): \(\{2,5\}\)로 두 개씩이다.
+따라서 \(a_1,a_2,a_3\)의 나머지는 \(0,1,2\)가 하나씩이어야 하고, 이때 \(a_1+a_2+a_3\)의 나머지의 합은 \(0+1+2=3\)이므로
+연속한 세 수의 합은 항상 \(3\)의 배수가 된다.\\
+앞의 세 자리에 나머지 \(0,1,2\)를 배치하는 방법은 \(3\times2\times1=6\)가지이고,
+각 묶음의 두 수 중 어느 것을 앞(\(a_1\sim a_3\))에 놓을지 정하는 방법이 각각 \(2\)가지이므로\\
+구하는 경우의 수는 \(6\times2\times2\times2=48\)이다.
 \begin{flushright}
-  정답 $24$
+  정답 $48$
 \end{flushright}
 }
 \end{problem}
@@ -347,14 +805,32 @@
 \begin{center}
   \footnotesize
   \renewcommand{\arraystretch}{1.6}%
-  \setlength{\tabcolsep}{4pt}%
+  \setlength{\tabcolsep}{3.5pt}%
   \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
     \hline
     문항 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline
-    출처 & 교과 & 교과 & 교과 & KJMO & KJMO & KJMO & KJMO & KJMO & KMO & KMO \\ \hline
-    배점 & 8 & 8 & 8 & 10 & 10 & 10 & 10 & 10 & 13 & 13 \\ \hline
-    정답 & $72$ & $32$ & $17$ & $80$ & $20$ & $15$ & $150$ & $305$ & $78$ & $24$ \\ \hline
+    출처 & 신동 & 세화 & 신동 & 세화 & 서일 & 잠원 & 잠원 & 세화 & 신동 & 잠원 \\ \hline
+    배점 & 2 & 2 & 2 & 3 & 3 & 3 & 3 & 3 & 3 & 3 \\ \hline
+    정답 & $18$ & $16$ & $18$ & $\dfrac{27}{32}$ & $\dfrac38$ & $13:14$ & $15$ & $27$ & $\dfrac{49}{125}$ & $\dfrac{32}{5}$ \\[2mm] \hline
   \end{tabular}
+  \\[2mm]
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 & 20 \\ \hline
+    출처 & 신동 & 잠원 & 잠원 & 서일 & 신동 & 세화 & 서일 & 잠원 & 서일 & 신동 \\ \hline
+    배점 & 3 & 3 & 3 & 3 & 3 & 3 & 3 & 4 & 4 & 4 \\ \hline
+    정답 & $\dfrac{15}{2}$ & $7:2$ & $\dfrac{15}{8}$ & $\dfrac{25}{2}$ & $9$ & $4$ & $109$ & $1:8$ & $\dfrac{1}{11}$ & $15$ \\[2mm] \hline
+  \end{tabular}
+  \\[2mm]
+  \begin{tabular}{|c||c|c|c|c|c|c|c|c|c|c|}
+    \hline
+    문항 & 21 & 22 & 23 & 24 & 25 & 26 & 27 & 28 & 29 & 30 \\ \hline
+    출처 & 잠원 & 잠원 & 신동 & 서일 & 세화 & 잠원 & 세화 & KMO & KMO & KMO \\ \hline
+    배점 & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4 & 4 \\ \hline
+    정답 & $18$ & $\dfrac{225}{2}$ & $135$ & $72$ & $\dfrac{90}{11}$ & $5:7$ & $120$ & $209$ & $78$ & $48$ \\[2mm] \hline
+  \end{tabular}
+  \\[1mm]
+  {\scriptsize 1$\sim$27번의 출처는 서울 서초구 중학교 2학년 2학기 기말고사 기출(신동중 2022, 세화여중 2021, 서일중 2023, 잠원중 2024)이다.}
 \end{center}
 \bigskip
 \PrintSolutions

@@ -1,0 +1,593 @@
+% ========================================================================
+%  contents/high1-1/round04.tex — 정기고사 고1-1(공통수학1) 제4회
+%  시험 범위: 「기본정석 공통수학1」 1장 다항식의 연산 ~ 15장 이차부등식과 연립이차부등식
+%  30문항 · 80분 · 100점 (1~20번 3점 / 21~30번 4점)
+%
+%  30문항 전부 「기본정석 공통수학1」(홍성대, 2024 개정판) 각 장 「연습문제」 원문 문항이다.
+%  장마다 2문항씩(15장 × 2) 고른 뒤 난이도 순으로 배열했다 — 뒤로 갈수록 어렵다.
+%    1~10번 : 기본 / 11~20번 : 표준 / 21~30번 : 발전
+%  제1회~제4회 사이에 같은 문항은 없다. 문제는 변형 없이 원문 그대로 실었다
+%  (객관식은 선택지까지 원문대로, 소문항이 있는 문항은 소문항 전체). 해설은 직접 썼다.
+%  정답 :
+%  1 ⑤ / 2 ④ / 3 정삼각형 / 4 x=1, y=1, z=2 / 5 (1) 7/5 (2) -9, 7/3 (3) 2, 3/a (4) (√2±√10 i)/6
+%  6 x≤-2 / 7 ④ / 8 ④ / 9 ④ / 10 ④
+%  11 (1) (ac-d)(ab+c+d) (2) (a+b)(b+c)(c+a) (3) (a+b+3c)(a+b-c) / 12 (1) 1 (2) (1-3¹⁰)/2=-29524 / 13 a=4, b=-1 / 14 17 / 15 (1) -α, -ᾱ (2) 1/α, 1/ᾱ
+%  16 ② / 17 12장 / 18 ④ / 19 ⑤ / 20 2≤a≤4
+%  21 √29 / 22 (1) 음수 (2) α<x<β / 23 a=8, b=1, 공통근 1 / 24 a=1±√7 / 25 (1) -4<p<4 (2) p=±2
+%  26 2 / 27 -5<m<-4 / 28 a=0: (x-1)(x⁴+x³+x²+x+1) / a=2: (x+1)(x⁴-x³+x²-x-1) / 29 -1<k<1 또는 k>5/4 / 30 x=-1 또는 x≥(3+√13)/2
+% ========================================================================
+
+%%%%%%%%%%  1번 [3점]  (연습문제 1-12)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 1. 다항식의 연산 \textperiodcentered\ 연습문제 1-12> (기본)}
+$(1-2x+3x^2-4x^3)^2$의 전개식에서 $x^4$의 계수는?
+\probpoints{3}
+\hchoices{$-25$}{$-12$}{$0$}{$12$}{$25$}
+\vfill
+\answerline
+\Answer{\circnum{5}\ $25$}
+\Solution{%
+\textbf{출제의도 : } 전개식에서 특정 항의 계수를 구할 수 있는가?\par
+\textbf{정답풀이 : } $x^4$항은 $x\cdot x^3$, $x^3\cdot x$, $x^2\cdot x^2$에서 나오므로
+계수는 $2\times(-2)\times(-4)+3^2=16+9=25$.\par
+\begin{flushright}정답 \circnum{5}\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  2번 [3점]  (연습문제 1-10)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 1. 다항식의 연산 \textperiodcentered\ 연습문제 1-10> (기본)}
+다음을 만족시키는 $n$의 값은?
+$$(2^2+1)(2^4+1)(2^8+1)(2^{16}+1)(2^{32}+1)=\frac13(2^n-1)$$
+\probpoints{3}
+\hchoices{$31$}{$32$}{$63$}{$64$}{$127$}
+\vfill
+\answerline
+\Answer{\circnum{4}\ $64$}
+\Solution{%
+\textbf{출제의도 : } 곱셈 공식 $(a-b)(a+b)=a^2-b^2$을 연쇄적으로 적용할 수 있는가?\par
+\textbf{정답풀이 : } 좌변에 $2^2-1=3$을 곱하면 $(2^2-1)(2^2+1)=2^4-1$, $(2^4-1)(2^4+1)=2^8-1$, $\cdots$이므로
+$3\times(\text{좌변})=2^{64}-1$.\\
+따라서 좌변 $=\dfrac13(2^{64}-1)$, $n=64$.\par
+\begin{flushright}정답 \circnum{4}\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  3번 [3점]  (연습문제 2-11)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 2. 인수분해 \textperiodcentered\ 연습문제 2-11> (기본)}
+삼각형의 세 변의 길이 $a$, $b$, $c$가 $a^3+b^3+c^3=3abc$를 만족시킬 때,
+이 삼각형은 어떤 삼각형인가?
+\probpoints{3}
+\vfill
+\answerline
+\Answer{정삼각형}
+\Solution{%
+\textbf{출제의도 : } $a^3+b^3+c^3-3abc$의 인수분해를 활용할 수 있는가?\par
+\textbf{정답풀이 : } $a^3+b^3+c^3-3abc=\dfrac12(a+b+c)\{(a-b)^2+(b-c)^2+(c-a)^2\}=0$이고
+$a+b+c>0$이므로 $(a-b)^2+(b-c)^2+(c-a)^2=0$, 곧 $a=b=c$.\\
+따라서 정삼각형이다.\par
+\begin{flushright}정답 정삼각형\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  4번 [3점]  (연습문제 3-2)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 3. 항등식과 미정계수법 \textperiodcentered\ 연습문제 3-2> (기본)}
+등식 $(k^2+k)x-(k^2-k)y-(k-1)z=2$가 $k$의 값에 관계없이 성립할 때,
+상수 $x$, $y$, $z$의 값을 구하시오.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$x=1$, $y=1$, $z=2$}
+\Solution{%
+\textbf{출제의도 : } $k$에 대한 항등식의 계수를 비교할 수 있는가?\par
+\textbf{정답풀이 : } $k$에 대하여 정리하면 $(x-y)k^2+(x+y-z)k+z-2=0$.\\
+$k$에 대한 항등식이므로 $x-y=0$, $x+y-z=0$, $z-2=0$.\\
+따라서 $x=1$, $y=1$, $z=2$.\par
+\begin{flushright}정답 $x=1$, $y=1$, $z=2$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  5번 [3점]  (연습문제 7-1)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 7. 일차·이차방정식 \textperiodcentered\ 연습문제 7-1> (기본)}
+다음 $x$에 관한 방정식을 푸시오. 단, $a$는 $0$이 아닌 상수이다.\par
+(1) $2|x-1|=5-3x$ \hspace{28mm} (2) $|1+2x|-|5-x|=3$\par
+(3) $ax^2+6=(2a+3)x$ \hspace{21mm} (4) $3x^2-\sqrt2\,x+1=0$
+\probpoints{3}
+\vfill
+\answerlines{4}
+\Answer{(1) $x=\dfrac75$\quad (2) $x=-9$ 또는 $x=\dfrac73$\quad (3) $x=2$ 또는 $x=\dfrac3a$\quad (4) $x=\dfrac{\sqrt2\pm\sqrt{10}\,i}{6}$}
+\Solution{%
+\textbf{출제의도 : } 절댓값 기호를 포함한 방정식과 이차방정식을 풀 수 있는가?\par
+\textbf{정답풀이 : } (1) $x\ge1$: $2x-2=5-3x$, $x=\dfrac75$ (적합). $x<1$: $-2x+2=5-3x$, $x=3$ (부적합). $\therefore x=\dfrac75$.\\
+(2) $x<-\dfrac12$: $-x-6=3$, $x=-9$. $-\dfrac12\le x<5$: $3x-4=3$, $x=\dfrac73$.
+$x\ge5$: $x+6=3$ (부적합). $\therefore x=-9$ 또는 $x=\dfrac73$.\\
+(3) $ax^2-(2a+3)x+6=(ax-3)(x-2)=0$이므로 $x=2$ 또는 $x=\dfrac3a$.\\
+(4) $x=\dfrac{\sqrt2\pm\sqrt{2-12}}{6}=\dfrac{\sqrt2\pm\sqrt{10}\,i}{6}$.\par
+\begin{flushright}정답 (1) $x=\dfrac75$\quad (2) $x=-9$ 또는 $x=\dfrac73$\quad (3) $x=2$ 또는 $x=\dfrac3a$\quad (4) $x=\dfrac{\sqrt2\pm\sqrt{10}\,i}{6}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  6번 [3점]  (연습문제 14-3)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 14. 일차부등식과 연립일차부등식 \textperiodcentered\ 연습문제 14-3> (기본)}
+일차부등식 $ax+b>0$의 해가 $x<3$일 때, $x$에 관한 일차부등식
+$(b-a)x+a+3b\le0$을 푸시오. 단, $a$, $b$는 상수이다.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$x\le-2$}
+\Solution{%
+\textbf{출제의도 : } 해로부터 계수의 부호와 관계를 읽을 수 있는가?\par
+\textbf{정답풀이 : } $ax>-b$의 해가 $x<3$이므로 $a<0$, $-\dfrac ba=3$, 곧 $b=-3a$.\\
+$(-4a)x-8a\le0$에서 $-4a>0$이므로 $x\le-2$.\par
+\begin{flushright}정답 $x\le-2$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  7번 [3점]  (연습문제 13-5)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 13. 연립방정식 \textperiodcentered\ 연습문제 13-5> (기본)}
+$a$보다 크지 않은 최대 정수를 $[a]$로 나타낼 때,
+$$y=2[x]+3,\quad y=3[x-2]+5$$
+를 동시에 만족시키는 실수 $x$, $y$에 대하여 $[x+y]$의 값은?
+\probpoints{3}
+\hchoices{$12$}{$13$}{$14$}{$15$}{$16$}
+\vfill
+\answerline
+\Answer{\circnum{4}\ $15$}
+\Solution{%
+\textbf{출제의도 : } $[x-n]=[x]-n$을 이용하여 연립방정식을 풀 수 있는가?\par
+\textbf{정답풀이 : } $[x-2]=[x]-2$이므로 $2[x]+3=3[x]-1$, $[x]=4$, $y=11$.\\
+$4\le x<5$이므로 $15\le x+y<16$, $[x+y]=15$.\par
+\begin{flushright}정답 \circnum{4}\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  8번 [3점]  (연습문제 11-15)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 11. 최대와 최소 \textperiodcentered\ 연습문제 11-15> (기본)}
+어떤 물품을 파는데, 한 개에 $300$원을 받으면 매일 $500$개가 팔리고, 한
+개당 가격을 $5$원씩 올리면 $10$개씩 덜 팔린다고 한다. 이 물품의 원가가 $200$원
+일 때, 최대 이익을 얻기 위한 한 개당 가격은?
+\probpoints{3}
+\hchoices{360원}{365원}{370원}{375원}{380원}
+\vfill
+\answerline
+\Answer{\circnum{4}\ 375원}
+\Solution{%
+\textbf{출제의도 : } 활용 문제에서 이익을 이차함수로 나타낼 수 있는가?\par
+\textbf{정답풀이 : } 가격을 $5n$원 올리면 이익은 $(100+5n)(500-10n)=50(20+n)(50-n)=-50(n-15)^2+\cdots$.\\
+$n=15$일 때 최대이므로 가격은 $300+75=375$(원).\par
+\begin{flushright}정답 \circnum{4}\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  9번 [3점]  (연습문제 10-6)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 10. 이차방정식과 이차함수 \textperiodcentered\ 연습문제 10-6> (기본)}
+포물선 $y=x^2-(a^2-4a+3)x+a^2-9$와 직선 $y=x$의 두 교점의 $x$좌표가
+절댓값이 같고 부호가 서로 다를 때, 상수 $a$의 값은?
+\probpoints{3}
+\hchoices{$-4$}{$-2$}{$0$}{$2$}{$4$}
+\vfill
+\answerline
+\Answer{\circnum{4}\ $2$}
+\Solution{%
+\textbf{출제의도 : } 교점의 $x$좌표를 이차방정식의 근으로 볼 수 있는가?\par
+\textbf{정답풀이 : } $x^2-(a^2-4a+4)x+a^2-9=0$의 두 근의 합이 $0$이고 곱이 음수여야 하므로
+$(a-2)^2=0$, $a^2-9<0$. 따라서 $a=2$.\par
+\begin{flushright}정답 \circnum{4}\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  10번 [3점]  (연습문제 9-16)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 9. 이차방정식의 근과 계수의 관계 \textperiodcentered\ 연습문제 9-16> (기본)}
+$x$에 관한 이차방정식 $x^2+mx-12=0$의 두 근이 모두 정수가 되도록 하는
+모든 양의 정수 $m$의 값의 합은?
+\probpoints{3}
+\hchoices{$5$}{$12$}{$15$}{$16$}{$20$}
+\vfill
+\answerline
+\Answer{\circnum{4}\ $16$}
+\Solution{%
+\textbf{출제의도 : } 정수근 조건을 근과 계수의 관계로 다룰 수 있는가?\par
+\textbf{정답풀이 : } 두 근의 곱이 $-12$, 합이 $-m<0$이므로 두 정수근은 $(1,-12)$, $(2,-6)$, $(3,-4)$.\\
+$m=11$, $4$, $1$이므로 합은 $16$.\par
+\begin{flushright}정답 \circnum{4}\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  11번 [3점]  (연습문제 2-2)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 2. 인수분해 \textperiodcentered\ 연습문제 2-2> (표준)}
+다음 식을 인수분해하시오.\par
+(1) $a^2bc+ac^2+acd-abd-cd-d^2$\par
+(2) $a^2(b+c)+b^2(c+a)+c^2(a+b)+2abc$\par
+(3) $a^2+b^2-3c^2+2bc+2ca+2ab$
+\probpoints{3}
+\vfill
+\answerlines{3}
+\Answer{(1) $(ac-d)(ab+c+d)$\quad (2) $(a+b)(b+c)(c+a)$\quad (3) $(a+b+3c)(a+b-c)$}
+\Solution{%
+\textbf{출제의도 : } 여러 문자를 포함한 식을 한 문자에 대하여 정리하여 인수분해할 수 있는가?\par
+\textbf{정답풀이 : } (1) $b$에 대하여 정리하면 $ab(ac-d)+(ac^2+acd-cd-d^2)=ab(ac-d)+(ac-d)(c+d)$
+$=(ac-d)(ab+c+d)$.\\
+(2) $a$에 대하여 정리하면 $(b+c)a^2+(b+c)^2a+bc(b+c)=(b+c)(a^2+(b+c)a+bc)$
+$=(a+b)(b+c)(c+a)$.\\
+(3) $(a+b)^2+2c(a+b)-3c^2=(a+b+3c)(a+b-c)$.\par
+\begin{flushright}정답 (1) $(ac-d)(ab+c+d)$\quad (2) $(a+b)(b+c)(c+a)$\quad (3) $(a+b+3c)(a+b-c)$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  12번 [3점]  (연습문제 3-3)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 3. 항등식과 미정계수법 \textperiodcentered\ 연습문제 3-3> (표준)}
+등식 $(1-x+x^2)^{10}=a_0+a_1x+a_2x^2+\cdots+a_{20}x^{20}$이 $x$의 값에 관계없이
+성립할 때, 다음 값을 구하시오. 단, $a_0$, $a_1$, $a_2$, $\cdots$, $a_{20}$은 상수이다.\par
+(1) $a_0+a_1+a_2+\cdots+a_{20}$ \qquad\qquad (2) $a_1+a_3+a_5+\cdots+a_{19}$
+\probpoints{3}
+\vfill
+\answerlines{2}
+\Answer{(1) $1$\quad (2) $\dfrac{1-3^{10}}{2}\ (=-29524)$}
+\Solution{%
+\textbf{출제의도 : } 항등식에 적당한 수를 대입하여 계수의 합을 구할 수 있는가?\par
+\textbf{정답풀이 : } (1) $x=1$을 대입하면 $a_0+a_1+\cdots+a_{20}=1$.\\
+(2) $x=-1$을 대입하면 $a_0-a_1+a_2-\cdots+a_{20}=3^{10}$.\\
+(1)의 식에서 빼면 $2(a_1+a_3+\cdots+a_{19})=1-3^{10}$이므로
+$a_1+a_3+\cdots+a_{19}=\dfrac{1-3^{10}}2=-29524$.\par
+\begin{flushright}정답 (1) $1$\quad (2) $\dfrac{1-3^{10}}{2}\ (=-29524)$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  13번 [3점]  (연습문제 5-10)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 5. 실수 \textperiodcentered\ 연습문제 5-10> (표준)}
+무리수 $\sqrt5-1$의 소수부분이 $x$에 관한 이차방정식 $x^2+ax+b=0$의 해일 때,
+유리수 $a$, $b$의 값을 구하시오.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$a=4$, $b=-1$}
+\Solution{%
+\textbf{출제의도 : } 계수가 유리수인 이차방정식의 켤레근을 활용할 수 있는가?\par
+\textbf{정답풀이 : } $2<\sqrt5<3$이므로 $1<\sqrt5-1<2$, 소수부분은 $\sqrt5-2$.\\
+$x=\sqrt5-2$이면 $x+2=\sqrt5$, $x^2+4x+4=5$, 곧 $x^2+4x-1=0$.\\
+$a$, $b$가 유리수이므로 $a=4$, $b=-1$.\par
+\begin{flushright}정답 $a=4$, $b=-1$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  14번 [3점]  (연습문제 4-5)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 4. 나머지 정리 \textperiodcentered\ 연습문제 4-5> (표준)}
+다항식 $f(x)=x^3+x^2+2x+1$에 대하여 $f(x)$를 $x-a$로 나눈 나머지를
+$R_1$, $f(x)$를 $x+a$로 나눈 나머지를 $R_2$라고 하자. $R_1+R_2=6$일 때, $f(x)$를
+$x-a^2$으로 나눈 나머지를 구하시오. 단, $a$는 상수이다.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$17$}
+\Solution{%
+\textbf{출제의도 : } 나머지 정리를 이용하여 미지수를 구할 수 있는가?\par
+\textbf{정답풀이 : } $R_1=f(a)=a^3+a^2+2a+1$, $R_2=f(-a)=-a^3+a^2-2a+1$이므로
+$R_1+R_2=2a^2+2=6$, $a^2=2$.\\
+구하는 나머지는 $f(a^2)=f(2)=8+4+4+1=17$.\par
+\begin{flushright}정답 $17$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  15번 [3점]  (연습문제 7-4)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 7. 일차·이차방정식 \textperiodcentered\ 연습문제 7-4> (표준)}
+$0$이 아닌 세 실수 $a$, $b$, $c$에 대하여 허수 $\alpha$가 $x$에 관한 이차방정식
+$ax^2+bx+c=0$의 해일 때, 다음 이차방정식의 해를 $\alpha$, $\overline\alpha$로 나타내시오.\par
+(1) $ax^2-bx+c=0$ \hspace{30mm} (2) $cx^2+bx+a=0$
+\probpoints{3}
+\vfill
+\answerlines{2}
+\Answer{(1) $-\alpha$, $-\overline\alpha$\quad (2) $\dfrac1\alpha$, $\dfrac1{\overline\alpha}$}
+\Solution{%
+\textbf{출제의도 : } 계수가 실수인 이차방정식의 허근은 켤레로 짝지어 나옴을 활용할 수 있는가?\par
+\textbf{정답풀이 : } 계수가 실수이므로 $ax^2+bx+c=0$의 두 근은 $\alpha$, $\overline\alpha$.\\
+(1) $a(-x)^2+b(-x)+c=0$과 같으므로 $-x=\alpha,\ \overline\alpha$, 곧 $x=-\alpha$, $-\overline\alpha$.\\
+(2) $x\neq0$이고 양변을 $x^2$으로 나누면 $a\left(\dfrac1x\right)^2+b\cdot\dfrac1x+c=0$이므로
+$\dfrac1x=\alpha,\ \overline\alpha$, 곧 $x=\dfrac1\alpha$, $\dfrac1{\overline\alpha}$.\par
+\begin{flushright}정답 (1) $-\alpha$, $-\overline\alpha$\quad (2) $\dfrac1\alpha$, $\dfrac1{\overline\alpha}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  16번 [3점]  (연습문제 9-5)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 9. 이차방정식의 근과 계수의 관계 \textperiodcentered\ 연습문제 9-5> (표준)}
+$x$에 관한 이차방정식 $2x^2-6x-k=0$의 두 실근의 절댓값의 합이 $7$일 때,
+상수 $k$의 값은?
+\probpoints{3}
+\hchoices{$18$}{$20$}{$22$}{$24$}{$26$}
+\vfill
+\answerline
+\Answer{\circnum{2}\ $20$}
+\Solution{%
+\textbf{출제의도 : } 두 근의 부호를 판단하고 근과 계수의 관계를 쓸 수 있는가?\par
+\textbf{정답풀이 : } $\alpha+\beta=3$이므로 두 근의 부호가 같다면 절댓값의 합이 $3$이 되어 모순. 따라서 $\alpha\beta<0$이고
+$(|\alpha|+|\beta|)^2=(\alpha-\beta)^2=(\alpha+\beta)^2-4\alpha\beta=9+2k=49$.\\
+따라서 $k=20$ (이때 $\alpha\beta=-10<0$).\par
+\begin{flushright}정답 \circnum{2}\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  17번 [3점]  (연습문제 14-9)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 14. 일차부등식과 연립일차부등식 \textperiodcentered\ 연습문제 14-9> (표준)}
+어느 인터넷 쇼핑몰에서 동아리 단체 티셔츠를 구입하려고 한다. 이 쇼
+핑몰에서 티셔츠는 한 장에 $6000$원이고, $50000$원 이상 구입할 경우 $5000$원
+할인 쿠폰과 $7\,\%$ 할인 쿠폰 중 하나를 선택하여 사용할 수 있다. $7\,\%$ 할인 쿠
+폰을 사용하는 것이 더 유리하기 위해서는 몇 장 이상의 티셔츠를 구입해야
+하는지 구하시오. 단, 할인은 구입 총액에 대한 할인이다.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$12$장}
+\Solution{%
+\textbf{출제의도 : } 활용 문제를 일차부등식으로 세울 수 있는가?\par
+\textbf{정답풀이 : } $x$장을 사면 $6000x\ge50000$에서 $x\ge9$.\\
+$6000x\times0.07>5000$에서 $420x>5000$, $x>11.9\cdots$.\\
+따라서 $12$장 이상.\par
+\begin{flushright}정답 $12$장\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  18번 [3점]  (연습문제 5-6)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 5. 실수 \textperiodcentered\ 연습문제 5-6> (표준)}
+$x=\sqrt{\dfrac{3-\sqrt2}{2}}$일 때, $\dfrac{x}{\sqrt{3-x^2}}+\dfrac{\sqrt{3-x^2}}{x}$의 값은?
+\probpoints{3}
+\hchoices{$\dfrac{3\sqrt7}{7}$}{$\dfrac{4\sqrt7}{7}$}{$\dfrac{5\sqrt7}{7}$}{$\dfrac{6\sqrt7}{7}$}{$\sqrt7$}
+\vfill
+\answerline
+\Answer{\circnum{4}\ $\dfrac{6\sqrt7}{7}$}
+\Solution{%
+\textbf{출제의도 : } 식을 통분·정리한 뒤 값을 대입할 수 있는가?\par
+\textbf{정답풀이 : } $x^2=\dfrac{3-\sqrt2}2$, $3-x^2=\dfrac{3+\sqrt2}2$.\\
+(주어진 식)$=\dfrac{x^2+(3-x^2)}{x\sqrt{3-x^2}}=\dfrac{3}{\sqrt{x^2(3-x^2)}}
+=\dfrac{3}{\sqrt{7/4}}=\dfrac6{\sqrt7}=\dfrac{6\sqrt7}7$.\par
+\begin{flushright}정답 \circnum{4}\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  19번 [3점]  (연습문제 8-7)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 8. 이차방정식의 판별식 \textperiodcentered\ 연습문제 8-7> (표준)}
+이차식 $f(x)=ax^2+bx+c$에 대하여 다음 중 옳은 것만을 있는 대로 고른
+것은? 단, $a$, $b$, $c$는 실수이다.
+\begin{conditionbox}
+ㄱ. $ac<0$이면 $f(x)=0$은 서로 다른 두 실근을 가진다.\par
+ㄴ. $ax^2+2bx+c=0$이 허근을 가지면 $f(x)=0$은 허근을 가진다.\par
+ㄷ. $f(x)=0$이 실근을 가지면 $f(x)=a$는 서로 다른 두 실근을 가진다.
+\end{conditionbox}
+\probpoints{3}
+\hchoices{ㄱ}{ㄱ, ㄴ}{ㄱ, ㄷ}{ㄴ, ㄷ}{ㄱ, ㄴ, ㄷ}
+\vfill
+\answerline
+\Answer{\circnum{5}\ ㄱ, ㄴ, ㄷ}
+\Solution{%
+\textbf{출제의도 : } 판별식의 부호를 조건에서 판단할 수 있는가?\par
+\textbf{정답풀이 : } ㄱ. $D=b^2-4ac>0$ (참).\\
+ㄴ. $b^2-ac<0$이면 $ac>b^2\ge0$이고 $D=b^2-4ac<ac-4ac=-3ac<0$ (참).\\
+ㄷ. $ax^2+bx+c-a=0$의 판별식은 $b^2-4ac+4a^2>0$ ($b^2-4ac\ge0$, $a\neq0$) (참).\par
+\begin{flushright}정답 \circnum{5}\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  20번 [3점]  (연습문제 11-7)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 11. 최대와 최소 \textperiodcentered\ 연습문제 11-7> (표준)}
+$0\le x\le a$일 때, 함수 $y=x^2-4x+5$의 최댓값이 $5$, 최솟값이 $1$이다.
+이때, 실수 $a$의 값의 범위를 구하시오.
+\probpoints{3}
+\vfill
+\answerline
+\Answer{$2\le a\le4$}
+\Solution{%
+\textbf{출제의도 : } 제한된 범위에서 이차함수의 최대·최소를 판단할 수 있는가?\par
+\textbf{정답풀이 : } $y=(x-2)^2+1$이고 $x=0$일 때 $y=5$.\\
+최솟값이 $1$이려면 꼭짓점의 $x$좌표 $2$가 범위에 있어야 하므로 $a\ge2$.\\
+최댓값이 $5$이려면 $(a-2)^2+1\le5$, $0\le a\le4$.\\
+따라서 $2\le a\le4$.\par
+\begin{flushright}정답 $2\le a\le4$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  21번 [4점]  (연습문제 6-15)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 6. 복소수 \textperiodcentered\ 연습문제 6-15> (발전)}
+복소수 $z$가 다음 두 조건을 만족시킬 때, $\dfrac12(z+\overline z)$의 값을 구하시오.
+\begin{conditionbox}
+(가) $z+(5-2i)$는 양의 실수이다. \hfill (나) $z\overline z=33$ \hspace*{10mm}
+\end{conditionbox}
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$\sqrt{29}$}
+\Solution{%
+\textbf{출제의도 : } 복소수를 $a+bi$ 꼴로 놓고 조건을 해석할 수 있는가?\par
+\textbf{정답풀이 : } $z=a+bi$라 하면 (가)에서 $b-2=0$, $a+5>0$이므로 $z=a+2i$, $a>-5$.\\
+(나)에서 $a^2+4=33$, $a=\pm\sqrt{29}$이고 $-\sqrt{29}<-5$이므로 $a=\sqrt{29}$.\\
+따라서 $\dfrac12(z+\overline z)=a=\sqrt{29}$.\par
+\begin{flushright}정답 $\sqrt{29}$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  22번 [4점]  (연습문제 15-3)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 15. 이차부등식과 연립이차부등식 \textperiodcentered\ 연습문제 15-3> (발전)}
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+오른쪽 그림은 두 함수
+$$y=ax^2+bx+c,\quad y=mx+n$$
+의 그래프이다. 단, $a$, $b$, $c$, $m$, $n$은 상수이다.\par
+(1) $am^2+bm+c$의 부호를 조사하시오.\par
+(2) $x$에 관한 부등식 $ax^2+(b-m)x+c-n>0$을 푸시오.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=6.5mm, y=6.5mm, line width=0.6pt]
+  \draw[-{Stealth[length=2mm]}] (-0.6,0) -- (6.2,0) node[right] {$x$};
+  \draw[-{Stealth[length=2mm]}] (0,-1.6) -- (0,3.6) node[left] {$y$};
+  \node[below left] at (0,0) {O};
+  \draw[line width=0.9pt, domain=-0.05:5.45, samples=60] plot (\x, {-0.5*(\x-0.3)*(\x-5)});
+  \draw[domain=-0.3:5.9] plot (\x, {-0.45*\x+2.25});
+  \draw[dashed] (1.2,0) -- (1.2,1.71);
+  \node[below] at (1.2,0) {$\alpha$};
+  \node[below left=-1pt] at (5,0) {$\beta$};
+  \node[above] at (3.6,2.85) {\small $y=ax^2+bx+c$};
+  \node at (3.3,-1.0) {\small $y=mx+n$};
+\end{tikzpicture}
+\end{minipage}\par
+\probpoints{4}
+\vfill
+\answerlines{2}
+\Answer{(1) $am^2+bm+c<0$ (음수)\quad (2) $\alpha<x<\beta$}
+\Solution{%
+\textbf{출제의도 : } 그래프의 위치 관계로 이차부등식을 풀 수 있는가?\par
+\textbf{정답풀이 : } (1) 직선이 오른쪽 아래로 향하므로 $m<0$.
+$f(x)=ax^2+bx+c$는 $x<0$에서 음수이므로(그래프가 원점의 오른쪽에서 $x$축과 만난다) $f(m)=am^2+bm+c<0$.\\
+(2) $ax^2+(b-m)x+c-n>0 \iff ax^2+bx+c>mx+n$, 곧 포물선이 직선보다 위에 있는
+$x$의 범위이므로 $\alpha<x<\beta$.\par
+\begin{flushright}정답 (1) $am^2+bm+c<0$ (음수)\quad (2) $\alpha<x<\beta$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  23번 [4점]  (연습문제 13-12)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 13. 연립방정식 \textperiodcentered\ 연습문제 13-12> (발전)}
+$x$에 관한 두 이차방정식 $3x^2-ax+5b=0$, $x^2+ax-9b=0$이 공통근을
+가질 때, $10$보다 작은 자연수 $a$, $b$의 값과 공통근을 구하시오.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$a=8$, $b=1$, 공통근 $1$}
+\Solution{%
+\textbf{출제의도 : } 두 방정식을 더하고 빼서 공통근을 구할 수 있는가?\par
+\textbf{정답풀이 : } 공통근을 $\alpha$라 하면 두 식을 더해 $4\alpha^2-4b=0$, $\alpha^2=b$.\\
+둘째 식의 $3$배에서 첫째 식을 빼면 $4a\alpha-32b=0$, $\alpha=\dfrac{8b}a$.\\
+$\dfrac{64b^2}{a^2}=b$에서 $a^2=64b$, $a<10$이므로 $a=8$, $b=1$, $\alpha=1$.\par
+\begin{flushright}정답 $a=8$, $b=1$, 공통근 $1$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  24번 [4점]  (연습문제 12-2)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 12. 삼차방정식과 사차방정식 \textperiodcentered\ 연습문제 12-2> (발전)}
+$(x^2+2x-1)(x^2+2x-3)-15$가 $x$에 관한 일차식 $x+a$로 나누어떨어질 때,
+실수 $a$의 값을 구하시오.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$a=1\pm\sqrt7$}
+\Solution{%
+\textbf{출제의도 : } 공통부분을 치환하여 인수분해하고 인수 정리를 쓸 수 있는가?\par
+\textbf{정답풀이 : } $x^2+2x=t$라 하면 $(t-1)(t-3)-15=t^2-4t-12=(t-6)(t+2)$
+$=(x^2+2x-6)(x^2+2x+2)$.\\
+$x=-a$가 실수인 근이어야 하고 $x^2+2x+2=0$은 실근이 없으므로
+$x^2+2x-6=0$에서 $-a=-1\pm\sqrt7$, 곧 $a=1\pm\sqrt7$.\par
+\begin{flushright}정답 $a=1\pm\sqrt7$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  25번 [4점]  (연습문제 8-5)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 8. 이차방정식의 판별식 \textperiodcentered\ 연습문제 8-5> (발전)}
+$x$에 관한 이차방정식 $x^2-px+4=0$이 허근을 가질 때,\par
+(1) 실수 $p$의 값의 범위를 구하시오.\par
+(2) 한 허근의 세제곱이 실수일 때, 실수 $p$의 값을 구하시오.
+\probpoints{4}
+\vfill
+\answerlines{2}
+\Answer{(1) $-4<p<4$\quad (2) $p=\pm2$}
+\Solution{%
+\textbf{출제의도 : } 판별식과 허근의 거듭제곱을 다룰 수 있는가?\par
+\textbf{정답풀이 : } (1) $D=p^2-16<0$에서 $-4<p<4$.\\
+(2) 허근 $\alpha$에 대하여 $\alpha^2=p\alpha-4$이므로
+$\alpha^3=p\alpha^2-4\alpha=(p^2-4)\alpha-4p$.\\
+$\alpha$가 허수이므로 $\alpha^3$이 실수이려면 $p^2-4=0$, $p=\pm2$ ((1)의 범위에 적합).\par
+\begin{flushright}정답 (1) $-4<p<4$\quad (2) $p=\pm2$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  26번 [4점]  (연습문제 6-3)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 6. 복소수 \textperiodcentered\ 연습문제 6-3> (발전)}
+실수 $x$가
+$$\sqrt{x-2}\,\sqrt{x-5}=-\sqrt{(x-2)(x-5)},\qquad \frac{\sqrt x}{\sqrt{x-4}}=-\sqrt{\frac{x}{x-4}}$$
+를 동시에 만족시킬 때, $|x|+|x-2|$를 간단히 하시오.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$2$}
+\Solution{%
+\textbf{출제의도 : } 음수의 제곱근의 성질에서 부호 조건을 읽을 수 있는가?\par
+\textbf{정답풀이 : } 첫 식에서 $x-2\le0$, $x-5\le0$ (또는 $x=5$)이고, 둘째 식에서 $x\ge0$, $x-4<0$이다.\\
+동시에 만족시키는 범위는 $0\le x\le2$.\\
+따라서 $|x|+|x-2|=x+(2-x)=2$.\par
+\begin{flushright}정답 $2$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  27번 [4점]  (연습문제 12-10)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 12. 삼차방정식과 사차방정식 \textperiodcentered\ 연습문제 12-10> (발전)}
+$x$에 관한 사차방정식 $x^4+(m+2)x^2+m+5=0$이 서로 다른 네 실근을
+가지기 위한 실수 $m$의 값의 범위를 구하시오.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$-5<m<-4$}
+\Solution{%
+\textbf{출제의도 : } 복이차방정식을 치환하여 근의 조건을 세울 수 있는가?\par
+\textbf{정답풀이 : } $x^2=t$라 하면 $t^2+(m+2)t+m+5=0$이 서로 다른 두 양의 실근을 가져야 한다.\\
+$D=(m+2)^2-4(m+5)=m^2-16>0$, 두 근의 합 $-(m+2)>0$, 곱 $m+5>0$.\\
+$m<-4$ 또는 $m>4$, $m<-2$, $m>-5$이므로 $-5<m<-4$.\par
+\begin{flushright}정답 $-5<m<-4$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  28번 [4점]  (연습문제 4-18)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 4. 나머지 정리 \textperiodcentered\ 연습문제 4-18> (발전)}
+다항식 $f(x)=x^5-ax-1$이 계수가 정수인 일차식을 인수로 가지도록
+정수 $a$의 값을 정하고, $f(x)$를 인수분해하시오.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$a=0$일 때 $(x-1)(x^4+x^3+x^2+x+1)$,\ $a=2$일 때 $(x+1)(x^4-x^3+x^2-x-1)$}
+\Solution{%
+\textbf{출제의도 : } 인수 정리로 가능한 정수 근을 찾을 수 있는가?\par
+\textbf{정답풀이 : } 최고차항의 계수가 $1$, 상수항이 $-1$이므로 계수가 정수인 일차 인수는 $x-1$ 또는 $x+1$.\\
+$f(1)=-a=0$이면 $a=0$이고 $f(x)=x^5-1=(x-1)(x^4+x^3+x^2+x+1)$.\\
+$f(-1)=-2+a=0$이면 $a=2$이고 $f(x)=x^5-2x-1=(x+1)(x^4-x^3+x^2-x-1)$.\par
+\begin{flushright}정답 $a=0$일 때 $(x-1)(x^4+x^3+x^2+x+1)$,\ $a=2$일 때 $(x+1)(x^4-x^3+x^2-x-1)$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  29번 [4점]  (연습문제 10-14)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 10. 이차방정식과 이차함수 \textperiodcentered\ 연습문제 10-14> (발전)}
+$x$에 관한 방정식 $|x^2-1|=x+k$가 서로 다른 두 실근을 가질 때, 실수 $k$의
+값의 범위를 구하시오.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$-1<k<1$ 또는 $k>\dfrac54$}
+\Solution{%
+\textbf{출제의도 : } 그래프의 교점 개수로 실근의 개수를 판단할 수 있는가?\par
+\textbf{정답풀이 : } $y=|x^2-1|$의 그래프와 직선 $y=x+k$의 교점이 $2$개인 경우를 찾는다.\\
+직선이 점 $(1,0)$을 지날 때 $k=-1$, 점 $(-1,0)$을 지날 때 $k=1$,
+$y=1-x^2\,(-1\le x\le1)$에 접할 때 $x^2+x+k-1=0$에서 $D=0$, $k=\dfrac54$.\\
+교점의 개수는 $k<-1$에서 $0$, $k=-1$에서 $1$, $-1<k<1$에서 $2$, $k=1$에서 $3$,
+$1<k<\dfrac54$에서 $4$, $k=\dfrac54$에서 $3$, $k>\dfrac54$에서 $2$.\\
+따라서 $-1<k<1$ 또는 $k>\dfrac54$.\par
+\begin{flushright}정답 $-1<k<1$ 또는 $k>\dfrac54$\end{flushright}
+}
+\end{problem}
+
+%%%%%%%%%%  30번 [4점]  (연습문제 15-6)
+\begin{problem}{<기본정석 공통수학1 \textperiodcentered\ 15. 이차부등식과 연립이차부등식 \textperiodcentered\ 연습문제 15-6> (발전)}
+$f(x)=x^2-3x-4$에 대하여 부등식 $|f(x)|-f(|x|)\le6$을 푸시오.
+\probpoints{4}
+\vfill
+\answerline
+\Answer{$x=-1$ 또는 $x\ge\dfrac{3+\sqrt{13}}{2}$}
+\Solution{%
+\textbf{출제의도 : } 범위를 나누어 절댓값이 있는 이차부등식을 풀 수 있는가?\par
+\textbf{정답풀이 : } $f(x)=(x+1)(x-4)$.\\
+(i) $x\ge4$: $f(x)\ge0$이므로 좌변 $=0\le6$ (성립).\\
+(ii) $0\le x<4$: 좌변 $=-2f(x)\le6$, $x^2-3x-1\ge0$에서 $\dfrac{3+\sqrt{13}}2\le x<4$.\\
+(iii) $-1<x<0$: 좌변 $=-(x^2-3x-4)-(x^2+3x-4)=-2x^2+8\le6$, $x^2\ge1$ (해 없음).\\
+(iv) $x\le-1$: 좌변 $=(x^2-3x-4)-(x^2+3x-4)=-6x\le6$, $x\ge-1$이므로 $x=-1$.\\
+따라서 $x=-1$ 또는 $x\ge\dfrac{3+\sqrt{13}}2$.\par
+\begin{flushright}정답 $x=-1$ 또는 $x\ge\dfrac{3+\sqrt{13}}{2}$\end{flushright}
+}
+\end{problem}
+
+%% ---------------- 정답 및 해설 ----------------
+\answersheetheader
+% 정답에 식·범위가 섞여 있어 기본 5단 정답표 대신 3단으로 찍는다
+\begin{center}{\large\bfseries 정답표}\end{center}
+\begin{multicols}{3}\small\raggedright
+  \setlength{\parindent}{0pt}\MogosaAnswers
+\end{multicols}
+\bigskip
+\PrintSolutions
